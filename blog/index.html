@@ -6,7 +6,7 @@
   <title>AI engineering blog: MCP, agents, RAG and governance | Praveendhra Rajkumar</title>
   <meta name="description" content="Notes on building AI systems for real engineering orgs: MCP servers, agents, RAG, LLM cost and governance, from work in production.">
   <meta name="author" content="Praveendhra Rajkumar">
-  <meta name="theme-color" content="#0b0f1a">
+  <meta name="theme-color" content="#f6f6f2">
   <link rel="canonical" href="https://portfolio.praveendhra.com/blog/">
   <meta property="og:site_name" content="Praveendhra Rajkumar">
   <meta property="og:title" content="AI engineering blog: MCP, agents, RAG and governance | Praveendhra Rajkumar">
@@ -16,12 +16,8 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Praveendhra Rajkumar: AI engineering notes", "description": "Notes on building AI systems for real engineering orgs: MCP servers, agents, RAG, LLM cost and governance, from work in production.", "url": "https://portfolio.praveendhra.com/blog/", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "blogPost": [{"@type": "BlogPosting", "headline": "Your MCP server should never forward the user's token", "url": "https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "128 tools is a cliff, not a budget", "url": "https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "A coding agent in CI/CD: three permission traps", "url": "https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "One agent or two? When multi-agent is worth the tokens", "url": "https://portfolio.praveendhra.com/blog/single-agent-vs-multi-agent/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "You don't need a vector database (yet)", "url": "https://portfolio.praveendhra.com/blog/you-dont-need-a-vector-database-yet/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "Fine-tuning's real bill is the hosting meter", "url": "https://portfolio.praveendhra.com/blog/fine-tuning-real-bill-is-the-hosting-meter/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "MCP went stateless: what changes behind a gateway", "url": "https://portfolio.praveendhra.com/blog/mcp-went-stateless/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "Tool descriptions are code: a governance checklist for MCP", "url": "https://portfolio.praveendhra.com/blog/tool-descriptions-are-code/", "datePublished": "2026-12-02"}]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css?v=7">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -30,25 +26,16 @@
     gtag('config', 'G-PFGXN2TVCC');
   </script>
 </head>
-<body class="blog-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="nav scrolled" id="top">
-    <div class="nav-inner container">
-      <a class="brand" href="/" aria-label="Praveendhra Rajkumar, home">
-        <span class="brand-mark" aria-hidden="true">PR</span>
-        <span class="brand-name">Praveendhra Rajkumar</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
       <nav aria-label="Primary">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/#projects">Projects</a></li>
-          <li><a href="/blog/" aria-current="true">Blog</a></li>
-          <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#skills">Skills</a></li>
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
           <li><a href="/#contact">Contact</a></li>
-          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="/res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
         </ul>
       </nav>
     </div>
@@ -114,7 +101,7 @@
   </main>
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
       <ul class="footer-links">
         <li><a href="/">Home</a></li>
         <li><a href="/blog/">Blog</a></li>
@@ -123,6 +110,6 @@
       </ul>
     </div>
   </footer>
-  <script src="/main.js?v=5" defer></script>
+  <script src="/main.js?v=7" defer></script>
 </body>
 </html>

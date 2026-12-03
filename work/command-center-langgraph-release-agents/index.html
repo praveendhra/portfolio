@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Command Center: LangGraph agents for releases — Case study | Praveendhra Rajkumar</title>
+  <meta name="description" content="Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Command Center: LangGraph agents for releases — Case study | Praveendhra Rajkumar">
+  <meta property="og:description" content="Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Command Center: LangGraph agents for releases", "description": "Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.", "datePublished": "2026-12-02", "url": "https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/", "mainEntityOfPage": "https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/", "author": {"@id": "https://portfolio.praveendhra.com/#me"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/#work">← All work</a></p>
+      <header class="article-head">
+        <p class="post-meta">Case study · Bright Horizons</p>
+        <h1>Command Center: LangGraph agents for releases</h1>
+        <p class="article-lead">a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.</p>
+        <ul class="chips" aria-label="Topics"><li>LangGraph</li><li>Agents</li><li>Evals</li></ul>
+      </header>
+      <div class="prose">
+<h2>Summary</h2>
+<ul>
+<li><strong>What:</strong> a release dashboard for 60 repositories across two GitHub orgs, with two LangGraph agents on top of its data.</li>
+<li><strong>My role:</strong> I built it at Bright Horizons: the collector, the dashboard and both agents.</li>
+<li><strong>Evaluation:</strong> the read-only "Ask" agent passes 34 of 34 questions in its golden set.</li>
+</ul>
+
+<h2>Context</h2>
+<p>The org ships a production release every two weeks. Each release touches a different set of repositories, and someone has to work out which pipelines it must deploy, which hotfixes still need back-merging and which approvals are pending. That was manual work spread across GitHub and Azure DevOps.</p>
+
+<h2>Design</h2>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="Collector feeds Command Center data; a release agent and an Ask agent work over it; pipeline runs need human approval" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="13">
+<defs><marker id="cca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b82"/></marker></defs>
+<g fill="none" stroke="#5b6b82" stroke-width="1.25">
+<path d="M140 55H170" marker-end="url(#cca)"/><path d="M300 55H330" marker-end="url(#cca)"/><path d="M460 55H490" marker-end="url(#cca)"/><path d="M620 55H650" marker-end="url(#cca)"/>
+<path d="M395 80V130" marker-start="url(#cca)" marker-end="url(#cca)"/><path d="M235 80V155H330" marker-end="url(#cca)"/>
+<rect x="0" y="30" width="140" height="50" rx="8"/><rect x="170" y="30" width="130" height="50" rx="8"/><rect x="330" y="30" width="130" height="50" rx="8"/><rect x="330" y="130" width="130" height="50" rx="8"/><rect x="650" y="30" width="70" height="50" rx="8"/>
+</g>
+<rect x="490" y="30" width="130" height="50" rx="8" fill="rgba(15,107,69,0.12)" stroke="#0f6b45" stroke-width="2"/>
+<g fill="#16181d" text-anchor="middle" font-weight="700">
+<text x="70" y="52">GitHub and</text><text x="70" y="68">Azure DevOps</text><text x="235" y="60">Collector + data</text><text x="395" y="60">Release agent</text><text x="555" y="60">Human approval</text><text x="685" y="60">Run</text><text x="395" y="160">Ask agent</text>
+</g>
+<g fill="#50555f" font-size="11.5" text-anchor="middle"><text x="235" y="100">every 2 hours</text><text x="430" y="110">hand-off</text><text x="395" y="196">read-only</text></g>
+</svg>
+<figcaption>Code works out the facts. Agents answer and propose. A person approves every run.</figcaption>
+</figure>
+<ol>
+<li><strong>Collector.</strong> A Python job reads the GitHub and Azure DevOps APIs every 2 hours. From the git diff and the pipeline triggers it works out which pipelines a release must deploy, and it tracks hotfix back-merges, each work item's path to production and pending approvals.</li>
+<li><strong>Release agent.</strong> A LangGraph agent on Azure AI Foundry answers release questions over that data and turns a plain-words request, such as "deploy this release to the test environment", into a pipeline run. A scheduled run posts a briefing and back-merge proposals to the team every 2 hours through Power Automate.</li>
+<li><strong>Ask agent.</strong> A read-only LangGraph agent over a KPI dashboard covering code, pull requests, delivery metrics, work items and Copilot spend. The two agents hand work to each other.</li>
+<li><strong>Retrieval.</strong> Lightweight RAG over a JSON-backed vector store.</li>
+</ol>
+
+<h2>Decisions and trade-offs</h2>
+<ol>
+<li><strong>Code computes, the model explains.</strong> Which pipelines a release needs comes from the git diff and pipeline triggers, worked out by the collector. The agent reads that result; it doesn't guess it.</li>
+<li><strong>Nothing runs without a person.</strong> A request becomes a pipeline run only after a human approves it.</li>
+<li><strong>Two agents with different powers.</strong> The Ask agent can only read. The release agent can propose actions. Keeping them separate keeps the question-answering path unable to start anything.</li>
+<li><strong>An evaluation set before trust.</strong> The Ask agent is scored against a golden set of 34 questions and passes all 34.</li>
+<li><strong>No vector database.</strong> At this scale a JSON-backed store is cheap and effective.</li>
+</ol>
+
+<h2>Related writing</h2>
+<ul>
+<li><a href="/blog/single-agent-vs-multi-agent/">One agent or two? When multi-agent is worth the tokens</a></li>
+<li><a href="/blog/you-dont-need-a-vector-database-yet/">You don't need a vector database (yet)</a></li>
+</ul>
+
+        <p class="fineprint">Details are generalised. No proprietary code, names or data.</p>
+      </div>
+      <aside class="cta-card">
+        <h2>Want the deeper version?</h2>
+        <p>I'm happy to walk through the design and what I'd change.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

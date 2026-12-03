@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MCP servers with OAuth On-Behalf-Of — Case study | Praveendhra Rajkumar</title>
+  <meta name="description" content="Case study: MCP servers that let an engineer&#x27;s agent reach GitHub, Azure DevOps and Dynatrace as that engineer, from one sign-in.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/work/mcp-servers-oauth-on-behalf-of/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="MCP servers with OAuth On-Behalf-Of — Case study | Praveendhra Rajkumar">
+  <meta property="og:description" content="Case study: MCP servers that let an engineer&#x27;s agent reach GitHub, Azure DevOps and Dynatrace as that engineer, from one sign-in.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/work/mcp-servers-oauth-on-behalf-of/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MCP servers with OAuth On-Behalf-Of", "description": "Case study: MCP servers that let an engineer's agent reach GitHub, Azure DevOps and Dynatrace as that engineer, from one sign-in.", "datePublished": "2026-12-02", "url": "https://portfolio.praveendhra.com/work/mcp-servers-oauth-on-behalf-of/", "mainEntityOfPage": "https://portfolio.praveendhra.com/work/mcp-servers-oauth-on-behalf-of/", "author": {"@id": "https://portfolio.praveendhra.com/#me"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/#work">← All work</a></p>
+      <header class="article-head">
+        <p class="post-meta">Case study · Bright Horizons</p>
+        <h1>MCP servers with OAuth On-Behalf-Of</h1>
+        <p class="article-lead">MCP servers that let an engineer&#x27;s agent reach GitHub, Azure DevOps and Dynatrace as that engineer, from one sign-in.</p>
+        <ul class="chips" aria-label="Topics"><li>MCP</li><li>OAuth</li><li>Azure</li></ul>
+      </header>
+      <div class="prose">
+<h2>Summary</h2>
+<ul>
+<li><strong>What:</strong> MCP servers that give an engineer's AI agent one authenticated path into GitHub, Azure DevOps and Dynatrace.</li>
+<li><strong>My role:</strong> I built them, in TypeScript, at Bright Horizons, including the sign-in and token exchange.</li>
+<li><strong>Status:</strong> in production and in use across the engineering org. Tools diagnose failed pipelines, audit who approved production deployments and query Dynatrace logs.</li>
+</ul>
+
+<h2>Context</h2>
+<p>Engineers were starting to use agents in VS Code, and the useful questions cross systems: a work item in Azure DevOps, the pull request in GitHub, the error trend in Dynatrace. The agent needed to reach all three. It also had to do it as the person asking, so that it could never see or change more than that person can.</p>
+
+<h2>Design</h2>
+<p>The engineer signs in once with Azure AD (Entra ID). Requests pass through Azure API Management to the MCP server. For each downstream system, the server exchanges the engineer's token for a separate one using the OAuth 2.0 On-Behalf-Of flow. AD security groups decide who can reach the servers at all.</p>
+<p>Step through one call:</p>
+
+<section class="trace" tabindex="0" aria-label="Step-through replay of an MCP tool call">
+<p class="trace-note">Replay of a sanitised trace with made-up values, not a live system. Use the buttons or the arrow keys.</p>
+<svg viewBox="0 0 720 150" role="img" aria-label="Agent, API gateway, MCP server, Entra ID and Azure DevOps">
+<path d="M130 100H170"/><path d="M300 100H340"/><path d="M405 75V55"/><path d="M470 100H550"/>
+<rect data-node="agent" x="0" y="75" width="130" height="50" rx="8"/><text x="65" y="105">Engineer + agent</text>
+<rect data-node="gateway" x="170" y="75" width="130" height="50" rx="8"/><text x="235" y="105">API gateway</text>
+<rect data-node="server" x="340" y="75" width="130" height="50" rx="8"/><text x="405" y="105">MCP server</text>
+<rect data-node="idp" x="340" y="5" width="130" height="50" rx="8"/><text x="405" y="35">Entra ID</text>
+<rect data-node="api" x="550" y="75" width="170" height="50" rx="8"/><text x="635" y="105">Azure DevOps API</text>
+</svg>
+<ol class="trace-steps">
+<li data-nodes="agent"><h3>The engineer asks</h3><p>The engineer is already signed in through Entra ID, so the agent holds a token issued for the MCP server and nothing else.</p><pre><code>"Which work items are still open in this sprint?"</code></pre></li>
+<li data-nodes="agent gateway"><h3>The agent picks a tool</h3><p>The model reads the tool descriptions and chooses one. The call leaves the editor as a JSON-RPC request.</p><pre><code>{"method": "tools/call",
+ "params": {"name": "search_work_items",
+            "arguments": {"state": "open", "iteration": "current"}}}</code></pre></li>
+<li data-nodes="gateway"><h3>The gateway checks who is calling</h3><p>API Management sits in front of every server. A caller outside the allowed security groups never reaches the tools.</p><pre><code>Authorization: Bearer &lt;token for the MCP server&gt;
+group check: member of allowed group  -> forward</code></pre></li>
+<li data-nodes="server"><h3>The server validates the token</h3><p>The server accepts only tokens whose audience is the server itself. A token minted for any other service is rejected here.</p><pre><code>aud = api://mcp-server      -> accept
+aud = anything else         -> 401</code></pre></li>
+<li data-nodes="server idp"><h3>On-Behalf-Of exchange</h3><p>The server trades the engineer's token for a new one scoped to the downstream API. The original token is never forwarded.</p><pre><code>POST /oauth2/v2.0/token
+grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
+requested_token_use=on_behalf_of
+assertion=&lt;engineer's token&gt;
+scope=&lt;Azure DevOps scope&gt;</code></pre></li>
+<li data-nodes="server api"><h3>A scoped call downstream</h3><p>The API sees the engineer, not a service account, and applies that engineer's own permissions.</p><pre><code>GET /_apis/wit/wiql ...
+Authorization: Bearer &lt;new token, audience = Azure DevOps&gt;</code></pre></li>
+<li data-nodes="agent server"><h3>The answer comes back</h3><p>The result returns to the agent. It could only ever contain what the engineer is allowed to see.</p><pre><code>{"content": [{"type": "text", "text": "7 open work items ..."}]}</code></pre></li>
+</ol>
+<div class="trace-controls" hidden><button class="btn btn-ghost" type="button" data-dir="-1">Back</button><button class="btn btn-primary" type="button" data-dir="1">Next step</button><span class="trace-count" aria-live="polite"></span></div>
+</section>
+
+<h2>Decisions and trade-offs</h2>
+<ol>
+<li><strong>On-Behalf-Of, not a shared service account.</strong> A service account is simpler to set up, but every call then runs with the same broad access and the audit trail shows one identity. With On-Behalf-Of, permissions and audit stay per person.</li>
+<li><strong>Never forward the incoming token.</strong> Passing the client's token straight to a downstream API is the quickest build, and the MCP specification forbids it. The server accepts only tokens issued for itself and requests a new one for each API.</li>
+<li><strong>A gateway in front.</strong> Putting API Management ahead of the servers gives one place for access checks and logging, instead of repeating them in every server.</li>
+<li><strong>Groups decide access.</strong> Access is managed where the organisation already manages it, in AD security groups, not in a list inside the server.</li>
+<li><strong>Watch the tool count.</strong> VS Code allows 128 tools per chat request and agents pick worse long before that, so the team guide I wrote covers switching tools on per task.</li>
+</ol>
+
+<h2>Related writing</h2>
+<ul>
+<li><a href="/blog/mcp-server-never-forward-user-token/">Your MCP server should never forward the user's token</a></li>
+<li><a href="/blog/128-tools-is-a-cliff/">128 tools is a cliff, not a budget</a></li>
+<li><a href="/blog/mcp-went-stateless/">MCP went stateless: what changes behind a gateway</a></li>
+<li><a href="/blog/tool-descriptions-are-code/">Tool descriptions are code: a governance checklist for MCP</a></li>
+</ul>
+
+        <p class="fineprint">Details are generalised. No proprietary code, names or data.</p>
+      </div>
+      <aside class="cta-card">
+        <h2>Want the deeper version?</h2>
+        <p>I'm happy to walk through the design and what I'd change.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <title>Your MCP server should never forward the user&#x27;s token | Praveendhra Rajkumar</title>
   <meta name="description" content="Why the MCP spec forbids token passthrough, and the On-Behalf-Of pattern for reaching GitHub, Azure DevOps and Dynatrace from one sign-in.">
   <meta name="author" content="Praveendhra Rajkumar">
-  <meta name="theme-color" content="#eef1f6">
+  <meta name="theme-color" content="#f6f6f2">
   <link rel="canonical" href="https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/">
   <meta property="og:site_name" content="Praveendhra Rajkumar">
   <meta property="og:title" content="Your MCP server should never forward the user&#x27;s token | Praveendhra Rajkumar">
@@ -15,11 +15,9 @@
   <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your MCP server should never forward the user's token", "description": "Why the MCP spec forbids token passthrough, and the On-Behalf-Of pattern for reaching GitHub, Azure DevOps and Dynatrace from one sign-in.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "MCP, Security, OAuth", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "publisher": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your MCP server should never forward the user's token", "description": "Why the MCP spec forbids token passthrough, and the On-Behalf-Of pattern for reaching GitHub, Azure DevOps and Dynatrace from one sign-in.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "MCP, Security, OAuth", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css?v=7">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -35,10 +33,9 @@
       <a class="brand" href="/">Praveendhra Rajkumar</a>
       <nav aria-label="Primary">
         <ul class="top-links">
-          <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#contributions">Contributions</a></li>
-          <li><a class="keep" href="/blog/" aria-current="page">Blog</a></li>
-          <li><a class="keep" href="/#contact">Contact</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -72,7 +69,7 @@
 </ol>
 
 <figure class="diagram">
-<svg viewBox="0 0 760 290" role="img" aria-label="The MCP server swaps tokens and never forwards them" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13">
+<svg viewBox="0 0 760 290" role="img" aria-label="The MCP server swaps tokens and never forwards them" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="13">
 <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b82"/></marker></defs>
 <g fill="none" stroke="#5b6b82" stroke-width="1.25">
 <path d="M175 180H205" marker-end="url(#arw)"/><path d="M355 180H385" marker-end="url(#arw)"/>
@@ -82,12 +79,12 @@
 <rect x="350" y="42" width="220" height="48" rx="8"/>
 <rect x="580" y="100" width="150" height="40" rx="8"/><rect x="580" y="160" width="150" height="40" rx="8"/><rect x="580" y="220" width="150" height="40" rx="8"/>
 </g>
-<rect x="385" y="156" width="150" height="48" rx="8" fill="rgba(36,87,245,0.10)" stroke="#2457f5" stroke-width="2"/>
-<g fill="#0e1b2c" text-anchor="middle" font-weight="600">
+<rect x="385" y="156" width="150" height="48" rx="8" fill="rgba(15,107,69,0.12)" stroke="#0f6b45" stroke-width="2"/>
+<g fill="#16181d" text-anchor="middle" font-weight="600">
 <text x="100" y="184">Engineer</text><text x="280" y="184">API gateway</text><text x="460" y="184">MCP server</text><text x="460" y="70">Entra ID (Azure AD)</text>
 </g>
-<g fill="#0e1b2c" text-anchor="middle"><text x="655" y="124">GitHub</text><text x="655" y="184">Azure DevOps</text><text x="655" y="244">Dynatrace</text></g>
-<g fill="#42526b" font-size="11.5" text-anchor="middle">
+<g fill="#16181d" text-anchor="middle"><text x="655" y="124">GitHub</text><text x="655" y="184">Azure DevOps</text><text x="655" y="244">Dynatrace</text></g>
+<g fill="#50555f" font-size="11.5" text-anchor="middle">
 <text x="225" y="58">SSO sign-in</text><text x="392" y="128">On-Behalf-Of exchange</text><text x="655" y="88">separate token per API</text>
 <text x="280" y="224">groups gate access</text><text x="460" y="224">accepts only tokens</text><text x="460" y="240">issued for itself</text>
 </g>
@@ -115,7 +112,7 @@
         <h2>Building something like this?</h2>
         <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="/#contact">Get in touch</a>
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
           <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </aside>
@@ -133,5 +130,6 @@
       </ul>
     </div>
   </footer>
+  <script src="/main.js?v=7" defer></script>
 </body>
 </html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>/ai-cherry-pick: a coding agent in CI/CD — Case study | Praveendhra Rajkumar</title>
+  <meta name="description" content="Case study: a pull-request comment that hands a merged change to the GitHub Copilot coding agent, with a human approval gate.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/work/ai-cherry-pick-copilot-agent/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="/ai-cherry-pick: a coding agent in CI/CD — Case study | Praveendhra Rajkumar">
+  <meta property="og:description" content="Case study: a pull-request comment that hands a merged change to the GitHub Copilot coding agent, with a human approval gate.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/work/ai-cherry-pick-copilot-agent/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "/ai-cherry-pick: a coding agent in CI/CD", "description": "Case study: a pull-request comment that hands a merged change to the GitHub Copilot coding agent, with a human approval gate.", "datePublished": "2026-12-02", "url": "https://portfolio.praveendhra.com/work/ai-cherry-pick-copilot-agent/", "mainEntityOfPage": "https://portfolio.praveendhra.com/work/ai-cherry-pick-copilot-agent/", "author": {"@id": "https://portfolio.praveendhra.com/#me"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/#work">← All work</a></p>
+      <header class="article-head">
+        <p class="post-meta">Case study · Bright Horizons</p>
+        <h1>/ai-cherry-pick: a coding agent in CI/CD</h1>
+        <p class="article-lead">a pull-request comment that hands a merged change to the GitHub Copilot coding agent, with a human approval gate.</p>
+        <ul class="chips" aria-label="Topics"><li>Agents</li><li>CI/CD</li><li>GitHub Copilot</li></ul>
+      </header>
+      <div class="prose">
+<h2>Summary</h2>
+<ul>
+<li><strong>What:</strong> a <code>/ai-cherry-pick</code> comment on a pull request hands the change to the GitHub Copilot coding agent, which prepares it for the target branch.</li>
+<li><strong>My role:</strong> I built the workflow at Bright Horizons as part of moving an engineering org from Azure DevOps to GitHub.</li>
+<li><strong>Status:</strong> in production.</li>
+</ul>
+
+<h2>Context</h2>
+<p>The org works across several long-lived branches, so a change merged into one often has to land in another. Cherry-picks are routine work that still needs care when branches have drifted. That makes them a good job for an agent, as long as a person still reviews the result.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>A developer comments <code>/ai-cherry-pick</code> on a merged pull request.</li>
+<li>A GitHub Actions workflow picks up the comment and assigns the Copilot coding agent through GitHub's GraphQL API.</li>
+<li>The agent prepares the change on its own branch and opens a pull request against the target branch.</li>
+<li>A person reviews and merges it.</li>
+</ol>
+
+<h2>Decisions and trade-offs</h2>
+<ol>
+<li><strong>Which identity starts the agent.</strong> The workflow's built-in <code>GITHUB_TOKEN</code> couldn't do the hand-off, so I worked through the choice between it and a personal access token. That choice decides whose name is on the agent's work.</li>
+<li><strong>Who may bypass branch rules.</strong> The agent's branch has to get past the org's rulesets. I configured a bypass actor for that, which is a governance decision and needs to stay as narrow as the job allows.</li>
+<li><strong>A human approves.</strong> The agent proposes and a person decides. GitHub enforces part of this itself: the person who asked the agent for a pull request can't be the one whose approval counts.</li>
+</ol>
+
+<h2>Related writing</h2>
+<ul>
+<li><a href="/blog/coding-agent-ci-cd-permission-traps/">A coding agent in CI/CD: three permission traps</a></li>
+</ul>
+
+        <p class="fineprint">Details are generalised. No proprietary code, names or data.</p>
+      </div>
+      <aside class="cta-card">
+        <h2>Want the deeper version?</h2>
+        <p>I'm happy to walk through the design and what I'd change.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the static blog, sitemap.xml and robots.txt.
+"""Generate the blog, case studies, feed.xml, sitemap.xml, robots.txt and the home Writing list.
 
 Run from the repo root:  python3 tools/build_blog.py
 Add a post by appending to POSTS, then re-run and commit the output.
@@ -12,11 +12,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://portfolio.praveendhra.com"
 AUTHOR = "Praveendhra Rajkumar"
-ASSET_V = "6"
+ASSET_V = "7"
 
 AUTH_DIAGRAM = """
 <figure class="diagram">
-<svg viewBox="0 0 760 290" role="img" aria-label="The MCP server swaps tokens and never forwards them" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13">
+<svg viewBox="0 0 760 290" role="img" aria-label="The MCP server swaps tokens and never forwards them" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="13">
 <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b82"/></marker></defs>
 <g fill="none" stroke="#5b6b82" stroke-width="1.25">
 <path d="M175 180H205" marker-end="url(#arw)"/><path d="M355 180H385" marker-end="url(#arw)"/>
@@ -26,12 +26,12 @@ AUTH_DIAGRAM = """
 <rect x="350" y="42" width="220" height="48" rx="8"/>
 <rect x="580" y="100" width="150" height="40" rx="8"/><rect x="580" y="160" width="150" height="40" rx="8"/><rect x="580" y="220" width="150" height="40" rx="8"/>
 </g>
-<rect x="385" y="156" width="150" height="48" rx="8" fill="rgba(36,87,245,0.10)" stroke="#2457f5" stroke-width="2"/>
-<g fill="#0e1b2c" text-anchor="middle" font-weight="600">
+<rect x="385" y="156" width="150" height="48" rx="8" fill="rgba(15,107,69,0.12)" stroke="#0f6b45" stroke-width="2"/>
+<g fill="#16181d" text-anchor="middle" font-weight="600">
 <text x="100" y="184">Engineer</text><text x="280" y="184">API gateway</text><text x="460" y="184">MCP server</text><text x="460" y="70">Entra ID (Azure AD)</text>
 </g>
-<g fill="#0e1b2c" text-anchor="middle"><text x="655" y="124">GitHub</text><text x="655" y="184">Azure DevOps</text><text x="655" y="244">Dynatrace</text></g>
-<g fill="#42526b" font-size="11.5" text-anchor="middle">
+<g fill="#16181d" text-anchor="middle"><text x="655" y="124">GitHub</text><text x="655" y="184">Azure DevOps</text><text x="655" y="244">Dynatrace</text></g>
+<g fill="#50555f" font-size="11.5" text-anchor="middle">
 <text x="225" y="58">SSO sign-in</text><text x="392" y="128">On-Behalf-Of exchange</text><text x="655" y="88">separate token per API</text>
 <text x="280" y="224">groups gate access</text><text x="460" y="224">accepts only tokens</text><text x="460" y="240">issued for itself</text>
 </g>
@@ -381,7 +381,7 @@ def page(title, desc, path, og_type, json_ld, main):
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
   <meta name="author" content="{AUTHOR}">
-  <meta name="theme-color" content="#eef1f6">
+  <meta name="theme-color" content="#f6f6f2">
   <link rel="canonical" href="{url}">
   <meta property="og:site_name" content="{AUTHOR}">
   <meta property="og:title" content="{esc(title)}">
@@ -391,9 +391,7 @@ def page(title, desc, path, og_type, json_ld, main):
   <meta property="og:type" content="{og_type}">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{json.dumps(json_ld)}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="alternate" type="application/atom+xml" title="{AUTHOR}: AI engineering notes" href="/feed.xml">
   <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
   <script>
@@ -410,10 +408,9 @@ def page(title, desc, path, og_type, json_ld, main):
       <a class="brand" href="/">{AUTHOR}</a>
       <nav aria-label="Primary">
         <ul class="top-links">
-          <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#contributions">Contributions</a></li>
-          <li><a class="keep" href="/blog/" aria-current="page">Blog</a></li>
-          <li><a class="keep" href="/#contact">Contact</a></li>
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -432,6 +429,7 @@ def page(title, desc, path, og_type, json_ld, main):
       </ul>
     </div>
   </footer>
+  <script src="/main.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -463,8 +461,7 @@ def build_post(p, i):
         "mainEntityOfPage": url,
         "image": f"{SITE}/res/profile.jpg",
         "keywords": ", ".join(p["tags"]),
-        "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "/"},
-        "publisher": {"@type": "Person", "name": AUTHOR, "url": SITE + "/"},
+        "author": {"@id": SITE + "/#me", "@type": "Person", "name": AUTHOR, "url": SITE + "/"},
     }
     sources = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in p["sources"])
     nxt = POSTS[(i + 1) % len(POSTS)]
@@ -484,7 +481,7 @@ def build_post(p, i):
         <h2>Building something like this?</h2>
         <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="/#contact">Get in touch</a>
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
           <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </aside>
@@ -523,11 +520,248 @@ def build_index():
 
 
 def build_sitemap():
-    urls = [("/", POSTS[0]["date"]), ("/blog/", POSTS[0]["date"])] + [(f"/blog/{p['slug']}/", p["date"]) for p in POSTS]
+    urls = [("/", POSTS[0]["date"]), ("/blog/", POSTS[0]["date"])] + [(f"/work/{w['slug']}/", w["date"]) for w in WORK] + [(f"/blog/{p['slug']}/", p["date"]) for p in POSTS]
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
+
+# ---------- case studies (/work/) ----------
+TRACE = """
+<section class="trace" tabindex="0" aria-label="Step-through replay of an MCP tool call">
+<p class="trace-note">Replay of a sanitised trace with made-up values, not a live system. Use the buttons or the arrow keys.</p>
+<svg viewBox="0 0 720 150" role="img" aria-label="Agent, API gateway, MCP server, Entra ID and Azure DevOps">
+<path d="M130 100H170"/><path d="M300 100H340"/><path d="M405 75V55"/><path d="M470 100H550"/>
+<rect data-node="agent" x="0" y="75" width="130" height="50" rx="8"/><text x="65" y="105">Engineer + agent</text>
+<rect data-node="gateway" x="170" y="75" width="130" height="50" rx="8"/><text x="235" y="105">API gateway</text>
+<rect data-node="server" x="340" y="75" width="130" height="50" rx="8"/><text x="405" y="105">MCP server</text>
+<rect data-node="idp" x="340" y="5" width="130" height="50" rx="8"/><text x="405" y="35">Entra ID</text>
+<rect data-node="api" x="550" y="75" width="170" height="50" rx="8"/><text x="635" y="105">Azure DevOps API</text>
+</svg>
+<ol class="trace-steps">
+<li data-nodes="agent"><h3>The engineer asks</h3><p>The engineer is already signed in through Entra ID, so the agent holds a token issued for the MCP server and nothing else.</p><pre><code>"Which work items are still open in this sprint?"</code></pre></li>
+<li data-nodes="agent gateway"><h3>The agent picks a tool</h3><p>The model reads the tool descriptions and chooses one. The call leaves the editor as a JSON-RPC request.</p><pre><code>{"method": "tools/call",
+ "params": {"name": "search_work_items",
+            "arguments": {"state": "open", "iteration": "current"}}}</code></pre></li>
+<li data-nodes="gateway"><h3>The gateway checks who is calling</h3><p>API Management sits in front of every server. A caller outside the allowed security groups never reaches the tools.</p><pre><code>Authorization: Bearer &lt;token for the MCP server&gt;
+group check: member of allowed group  -> forward</code></pre></li>
+<li data-nodes="server"><h3>The server validates the token</h3><p>The server accepts only tokens whose audience is the server itself. A token minted for any other service is rejected here.</p><pre><code>aud = api://mcp-server      -> accept
+aud = anything else         -> 401</code></pre></li>
+<li data-nodes="server idp"><h3>On-Behalf-Of exchange</h3><p>The server trades the engineer's token for a new one scoped to the downstream API. The original token is never forwarded.</p><pre><code>POST /oauth2/v2.0/token
+grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
+requested_token_use=on_behalf_of
+assertion=&lt;engineer's token&gt;
+scope=&lt;Azure DevOps scope&gt;</code></pre></li>
+<li data-nodes="server api"><h3>A scoped call downstream</h3><p>The API sees the engineer, not a service account, and applies that engineer's own permissions.</p><pre><code>GET /_apis/wit/wiql ...
+Authorization: Bearer &lt;new token, audience = Azure DevOps&gt;</code></pre></li>
+<li data-nodes="agent server"><h3>The answer comes back</h3><p>The result returns to the agent. It could only ever contain what the engineer is allowed to see.</p><pre><code>{"content": [{"type": "text", "text": "7 open work items ..."}]}</code></pre></li>
+</ol>
+<div class="trace-controls" hidden><button class="btn btn-ghost" type="button" data-dir="-1">Back</button><button class="btn btn-primary" type="button" data-dir="1">Next step</button><span class="trace-count" aria-live="polite"></span></div>
+</section>
+"""
+
+WORK = [
+    {
+        "slug": "mcp-servers-oauth-on-behalf-of",
+        "title": "MCP servers with OAuth On-Behalf-Of",
+        "desc": "Case study: MCP servers that let an engineer's agent reach GitHub, Azure DevOps and Dynatrace as that engineer, from one sign-in.",
+        "date": "2026-12-02",
+        "tags": ["MCP", "OAuth", "Azure"],
+        "body": """
+<h2>Summary</h2>
+<ul>
+<li><strong>What:</strong> MCP servers that give an engineer's AI agent one authenticated path into GitHub, Azure DevOps and Dynatrace.</li>
+<li><strong>My role:</strong> I built them, in TypeScript, at Bright Horizons, including the sign-in and token exchange.</li>
+<li><strong>Status:</strong> in production and in use across the engineering org. Tools diagnose failed pipelines, audit who approved production deployments and query Dynatrace logs.</li>
+</ul>
+
+<h2>Context</h2>
+<p>Engineers were starting to use agents in VS Code, and the useful questions cross systems: a work item in Azure DevOps, the pull request in GitHub, the error trend in Dynatrace. The agent needed to reach all three. It also had to do it as the person asking, so that it could never see or change more than that person can.</p>
+
+<h2>Design</h2>
+<p>The engineer signs in once with Azure AD (Entra ID). Requests pass through Azure API Management to the MCP server. For each downstream system, the server exchanges the engineer's token for a separate one using the OAuth 2.0 On-Behalf-Of flow. AD security groups decide who can reach the servers at all.</p>
+<p>Step through one call:</p>
+""" + TRACE + """
+<h2>Decisions and trade-offs</h2>
+<ol>
+<li><strong>On-Behalf-Of, not a shared service account.</strong> A service account is simpler to set up, but every call then runs with the same broad access and the audit trail shows one identity. With On-Behalf-Of, permissions and audit stay per person.</li>
+<li><strong>Never forward the incoming token.</strong> Passing the client's token straight to a downstream API is the quickest build, and the MCP specification forbids it. The server accepts only tokens issued for itself and requests a new one for each API.</li>
+<li><strong>A gateway in front.</strong> Putting API Management ahead of the servers gives one place for access checks and logging, instead of repeating them in every server.</li>
+<li><strong>Groups decide access.</strong> Access is managed where the organisation already manages it, in AD security groups, not in a list inside the server.</li>
+<li><strong>Watch the tool count.</strong> VS Code allows 128 tools per chat request and agents pick worse long before that, so the team guide I wrote covers switching tools on per task.</li>
+</ol>
+
+<h2>Related writing</h2>
+<ul>
+<li><a href="/blog/mcp-server-never-forward-user-token/">Your MCP server should never forward the user's token</a></li>
+<li><a href="/blog/128-tools-is-a-cliff/">128 tools is a cliff, not a budget</a></li>
+<li><a href="/blog/mcp-went-stateless/">MCP went stateless: what changes behind a gateway</a></li>
+<li><a href="/blog/tool-descriptions-are-code/">Tool descriptions are code: a governance checklist for MCP</a></li>
+</ul>
+""",
+    },
+    {
+        "slug": "ai-cherry-pick-copilot-agent",
+        "title": "/ai-cherry-pick: a coding agent in CI/CD",
+        "desc": "Case study: a pull-request comment that hands a merged change to the GitHub Copilot coding agent, with a human approval gate.",
+        "date": "2026-12-02",
+        "tags": ["Agents", "CI/CD", "GitHub Copilot"],
+        "body": """
+<h2>Summary</h2>
+<ul>
+<li><strong>What:</strong> a <code>/ai-cherry-pick</code> comment on a pull request hands the change to the GitHub Copilot coding agent, which prepares it for the target branch.</li>
+<li><strong>My role:</strong> I built the workflow at Bright Horizons as part of moving an engineering org from Azure DevOps to GitHub.</li>
+<li><strong>Status:</strong> in production.</li>
+</ul>
+
+<h2>Context</h2>
+<p>The org works across several long-lived branches, so a change merged into one often has to land in another. Cherry-picks are routine work that still needs care when branches have drifted. That makes them a good job for an agent, as long as a person still reviews the result.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>A developer comments <code>/ai-cherry-pick</code> on a merged pull request.</li>
+<li>A GitHub Actions workflow picks up the comment and assigns the Copilot coding agent through GitHub's GraphQL API.</li>
+<li>The agent prepares the change on its own branch and opens a pull request against the target branch.</li>
+<li>A person reviews and merges it.</li>
+</ol>
+
+<h2>Decisions and trade-offs</h2>
+<ol>
+<li><strong>Which identity starts the agent.</strong> The workflow's built-in <code>GITHUB_TOKEN</code> couldn't do the hand-off, so I worked through the choice between it and a personal access token. That choice decides whose name is on the agent's work.</li>
+<li><strong>Who may bypass branch rules.</strong> The agent's branch has to get past the org's rulesets. I configured a bypass actor for that, which is a governance decision and needs to stay as narrow as the job allows.</li>
+<li><strong>A human approves.</strong> The agent proposes and a person decides. GitHub enforces part of this itself: the person who asked the agent for a pull request can't be the one whose approval counts.</li>
+</ol>
+
+<h2>Related writing</h2>
+<ul>
+<li><a href="/blog/coding-agent-ci-cd-permission-traps/">A coding agent in CI/CD: three permission traps</a></li>
+</ul>
+""",
+    },
+    {
+        "slug": "command-center-langgraph-release-agents",
+        "title": "Command Center: LangGraph agents for releases",
+        "desc": "Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.",
+        "date": "2026-12-02",
+        "tags": ["LangGraph", "Agents", "Evals"],
+        "body": """
+<h2>Summary</h2>
+<ul>
+<li><strong>What:</strong> a release dashboard for 60 repositories across two GitHub orgs, with two LangGraph agents on top of its data.</li>
+<li><strong>My role:</strong> I built it at Bright Horizons: the collector, the dashboard and both agents.</li>
+<li><strong>Evaluation:</strong> the read-only "Ask" agent passes 34 of 34 questions in its golden set.</li>
+</ul>
+
+<h2>Context</h2>
+<p>The org ships a production release every two weeks. Each release touches a different set of repositories, and someone has to work out which pipelines it must deploy, which hotfixes still need back-merging and which approvals are pending. That was manual work spread across GitHub and Azure DevOps.</p>
+
+<h2>Design</h2>
+<figure class="diagram">
+<svg viewBox="0 0 720 200" role="img" aria-label="Collector feeds Command Center data; a release agent and an Ask agent work over it; pipeline runs need human approval" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="13">
+<defs><marker id="cca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b82"/></marker></defs>
+<g fill="none" stroke="#5b6b82" stroke-width="1.25">
+<path d="M140 55H170" marker-end="url(#cca)"/><path d="M300 55H330" marker-end="url(#cca)"/><path d="M460 55H490" marker-end="url(#cca)"/><path d="M620 55H650" marker-end="url(#cca)"/>
+<path d="M395 80V130" marker-start="url(#cca)" marker-end="url(#cca)"/><path d="M235 80V155H330" marker-end="url(#cca)"/>
+<rect x="0" y="30" width="140" height="50" rx="8"/><rect x="170" y="30" width="130" height="50" rx="8"/><rect x="330" y="30" width="130" height="50" rx="8"/><rect x="330" y="130" width="130" height="50" rx="8"/><rect x="650" y="30" width="70" height="50" rx="8"/>
+</g>
+<rect x="490" y="30" width="130" height="50" rx="8" fill="rgba(15,107,69,0.12)" stroke="#0f6b45" stroke-width="2"/>
+<g fill="#16181d" text-anchor="middle" font-weight="700">
+<text x="70" y="52">GitHub and</text><text x="70" y="68">Azure DevOps</text><text x="235" y="60">Collector + data</text><text x="395" y="60">Release agent</text><text x="555" y="60">Human approval</text><text x="685" y="60">Run</text><text x="395" y="160">Ask agent</text>
+</g>
+<g fill="#50555f" font-size="11.5" text-anchor="middle"><text x="235" y="100">every 2 hours</text><text x="430" y="110">hand-off</text><text x="395" y="196">read-only</text></g>
+</svg>
+<figcaption>Code works out the facts. Agents answer and propose. A person approves every run.</figcaption>
+</figure>
+<ol>
+<li><strong>Collector.</strong> A Python job reads the GitHub and Azure DevOps APIs every 2 hours. From the git diff and the pipeline triggers it works out which pipelines a release must deploy, and it tracks hotfix back-merges, each work item's path to production and pending approvals.</li>
+<li><strong>Release agent.</strong> A LangGraph agent on Azure AI Foundry answers release questions over that data and turns a plain-words request, such as "deploy this release to the test environment", into a pipeline run. A scheduled run posts a briefing and back-merge proposals to the team every 2 hours through Power Automate.</li>
+<li><strong>Ask agent.</strong> A read-only LangGraph agent over a KPI dashboard covering code, pull requests, delivery metrics, work items and Copilot spend. The two agents hand work to each other.</li>
+<li><strong>Retrieval.</strong> Lightweight RAG over a JSON-backed vector store.</li>
+</ol>
+
+<h2>Decisions and trade-offs</h2>
+<ol>
+<li><strong>Code computes, the model explains.</strong> Which pipelines a release needs comes from the git diff and pipeline triggers, worked out by the collector. The agent reads that result; it doesn't guess it.</li>
+<li><strong>Nothing runs without a person.</strong> A request becomes a pipeline run only after a human approves it.</li>
+<li><strong>Two agents with different powers.</strong> The Ask agent can only read. The release agent can propose actions. Keeping them separate keeps the question-answering path unable to start anything.</li>
+<li><strong>An evaluation set before trust.</strong> The Ask agent is scored against a golden set of 34 questions and passes all 34.</li>
+<li><strong>No vector database.</strong> At this scale a JSON-backed store is cheap and effective.</li>
+</ol>
+
+<h2>Related writing</h2>
+<ul>
+<li><a href="/blog/single-agent-vs-multi-agent/">One agent or two? When multi-agent is worth the tokens</a></li>
+<li><a href="/blog/you-dont-need-a-vector-database-yet/">You don't need a vector database (yet)</a></li>
+</ul>
+""",
+    },
+]
+
+GOVERNING = {"mcp-went-stateless", "tool-descriptions-are-code", "coding-agent-ci-cd-permission-traps"}
+ME = {"@id": SITE + "/#me"}
+
+
+def build_work(w):
+    url = f"{SITE}/work/{w['slug']}/"
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": w["title"], "description": w["desc"],
+          "datePublished": w["date"], "url": url, "mainEntityOfPage": url, "author": ME}
+    main = f"""    <article class="container article">
+      <p class="crumbs"><a href="/#work">← All work</a></p>
+      <header class="article-head">
+        <p class="post-meta">Case study · Bright Horizons</p>
+        <h1>{esc(w['title'])}</h1>
+        <p class="article-lead">{esc(w['desc'].split(': ', 1)[1])}</p>
+        {tags_html(w['tags'])}
+      </header>
+      <div class="prose">{w['body']}
+        <p class="fineprint">Details are generalised. No proprietary code, names or data.</p>
+      </div>
+      <aside class="cta-card">
+        <h2>Want the deeper version?</h2>
+        <p>I'm happy to walk through the design and what I'd change.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+    </article>"""
+    out = ROOT / "work" / w["slug"]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(
+        page(f"{w['title']} — Case study | {AUTHOR}", w["desc"], f"/work/{w['slug']}/", "article", ld, main), encoding="utf-8")
+
+
+def post_row(p):
+    return (f'        <li><a href="/blog/{p["slug"]}/">{esc(p["title"])}</a>'
+            f'<span class="meta"><time datetime="{p["date"]}">{nice_date(p["date"])}</time>, {read_minutes(p["body"])} min</span></li>')
+
+
+def inject_home_posts():
+    """Keep the home page's Writing list in step with POSTS."""
+    path = ROOT / "index.html"
+    text = path.read_text(encoding="utf-8")
+    start, end = "<!-- posts:start (generated by tools/build_blog.py) -->", "<!-- posts:end -->"
+    assert start in text and end in text, "home page markers missing"
+    groups = [("Building", [p for p in POSTS if p["slug"] not in GOVERNING]),
+              ("Governing", [p for p in POSTS if p["slug"] in GOVERNING])]
+    block = "".join(f'\n      <h3 class="sub">{name}</h3>\n      <ul class="plain posts">\n'
+                    + "\n".join(post_row(p) for p in posts) + "\n      </ul>" for name, posts in groups)
+    head, rest = text.split(start, 1)
+    path.write_text(head + start + block + "\n      " + end + rest.split(end, 1)[1], encoding="utf-8")
+
+
+def build_feed():
+    entries = "".join(
+        f"  <entry><title>{esc(p['title'])}</title><link href=\"{SITE}/blog/{p['slug']}/\"/>"
+        f"<id>{SITE}/blog/{p['slug']}/</id><updated>{p['date']}T00:00:00Z</updated>"
+        f"<summary>{esc(p['desc'])}</summary></entry>\n" for p in POSTS)
+    (ROOT / "feed.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f"  <title>{AUTHOR}: AI engineering notes</title><link href=\"{SITE}/blog/\"/>"
+        f"<link rel=\"self\" href=\"{SITE}/feed.xml\"/><id>{SITE}/blog/</id>"
+        f"<updated>{POSTS[0]['date']}T00:00:00Z</updated><author><name>{AUTHOR}</name></author>\n{entries}</feed>\n",
+        encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -537,6 +771,11 @@ if __name__ == "__main__":
         assert len(p["desc"]) <= 160, f"description too long for search results: {p['slug']}"
     for i, p in enumerate(POSTS):
         build_post(p, i)
+    for w in WORK:
+        assert len(w["desc"]) <= 160, w["slug"]
+        build_work(w)
     build_index()
     build_sitemap()
+    build_feed()
+    inject_home_posts()
     print(f"built {len(POSTS)} posts")

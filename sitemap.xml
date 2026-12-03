@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://portfolio.praveendhra.com/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://portfolio.praveendhra.com/blog/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://portfolio.praveendhra.com/work/mcp-servers-oauth-on-behalf-of/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://portfolio.praveendhra.com/work/ai-cherry-pick-copilot-agent/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/</loc><lastmod>2026-12-02</lastmod></url>

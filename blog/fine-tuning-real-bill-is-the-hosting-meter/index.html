@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fine-tuning&#x27;s real bill is the hosting meter | Praveendhra Rajkumar</title>
+  <meta name="description" content="Managed fine-tuned deployments on Azure bill $1.70 an hour whether or not anyone calls them. How that shaped a self-managed open-weight fine-tune.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/fine-tuning-real-bill-is-the-hosting-meter/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Fine-tuning&#x27;s real bill is the hosting meter | Praveendhra Rajkumar">
+  <meta property="og:description" content="Managed fine-tuned deployments on Azure bill $1.70 an hour whether or not anyone calls them. How that shaped a self-managed open-weight fine-tune.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/fine-tuning-real-bill-is-the-hosting-meter/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fine-tuning's real bill is the hosting meter", "description": "Managed fine-tuned deployments on Azure bill $1.70 an hour whether or not anyone calls them. How that shaped a self-managed open-weight fine-tune.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://portfolio.praveendhra.com/blog/fine-tuning-real-bill-is-the-hosting-meter/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/fine-tuning-real-bill-is-the-hosting-meter/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "LLMOps, Fine-tuning, Cost", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "publisher": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav scrolled" id="top">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Praveendhra Rajkumar, home">
+        <span class="brand-mark" aria-hidden="true">PR</span>
+        <span class="brand-name">Praveendhra Rajkumar</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/blog/" aria-current="true">Blog</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="/res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-02">Dec 2, 2026</time> · 1 min read · Praveendhra Rajkumar</p>
+        <h1>Fine-tuning&#x27;s real bill is the hosting meter</h1>
+        <p class="article-lead">Managed fine-tuned deployments on Azure bill $1.70 an hour whether or not anyone calls them. How that shaped a self-managed open-weight fine-tune.</p>
+        <ul class="chips" aria-label="Topics"><li>LLMOps</li><li>Fine-tuning</li><li>Cost</li></ul>
+      </header>
+      <div class="prose">
+<p>Training is the number everyone quotes for fine-tuning. Hosting is the one that keeps charging.</p>
+
+<h2>The meter</h2>
+<p>A fine-tuned Azure OpenAI model on a Standard deployment carries a $1.70 per hour hosting fee on top of per-token charges, and Microsoft's cost guidance is clear that it accrues whether or not the model is called. Over a 730-hour month that's about $1,241 before a single request. A deployment left inactive for more than 15 days is deleted, though the model itself stays and can be redeployed.</p>
+
+<h2>What I chose</h2>
+<p>When I fine-tuned an open-weight model (Qwen, 9B class) on internal data, I ran it on self-managed Azure GPU VMs instead of managed fine-tuning. Cost was the reason. The trade is money for operations work: you own the environment, the checkpoints and the serving endpoint.</p>
+
+<h2>Prompt, retrieve, then tune</h2>
+<p>Fine-tuning should be the last of three steps, not the first:</p>
+<ol>
+<li><strong>Prompting</strong> fixes instructions and format problems. Try it first; it costs nothing to change.</li>
+<li><strong>Retrieval</strong> fixes missing or fast-changing facts. Anything that changes weekly belongs in an index, not in weights.</li>
+<li><strong>Fine-tuning</strong> earns its keep for stable style, structure and domain language, or when a small tuned model can replace a large general one at volume.</li>
+</ol>
+
+<h2>Questions to answer before you tune</h2>
+<ul>
+<li>What does hosting cost per month at zero traffic?</li>
+<li>At your real volume, where does per-token pricing cross self-hosting?</li>
+<li>Who retrains when the base model or the data changes?</li>
+<li>How will you know the tuned model is better? Have the evaluation set before the training run.</li>
+</ul>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning-cost-management" target="_blank" rel="noopener">Microsoft Learn: Fine-tuning cost management</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/manage-costs" target="_blank" rel="noopener">Microsoft Learn: Plan and manage costs for Foundry</a></li></ul>
+      </div>
+      <aside class="cta-card glass">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/mcp-went-stateless/">MCP went stateless: what changes behind a gateway</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=5" defer></script>
+</body>
+</html>

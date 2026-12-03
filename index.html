@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Praveendhra Rajkumar — AI &amp; App Developer, DevOps Engineer</title>
-  <meta name="description" content="Praveendhra Rajkumar builds AI developer tools and apps and ships them to production. DevOps engineer at Bright Horizons, Greater Boston.">
+  <title>Praveendhra Rajkumar — AI engineering: MCP servers, agents &amp; LLM tooling</title>
+  <meta name="description" content="Praveendhra Rajkumar builds production MCP servers, LangGraph agents and LLM tooling, and writes about AI engineering and governance. Greater Boston.">
   <meta name="theme-color" content="#0b0f1a">
   <link rel="canonical" href="https://portfolio.praveendhra.com/">
-  <meta property="og:title" content="Praveendhra Rajkumar — AI &amp; App Developer">
-  <meta property="og:description" content="I build AI developer tools and apps, and ship them to production.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Praveendhra Rajkumar — AI engineering: MCP servers, agents &amp; LLM tooling">
+  <meta property="og:description" content="Production MCP servers, LangGraph agents and LLM tooling, plus notes on AI engineering and governance.">
   <meta property="og:url" content="https://portfolio.praveendhra.com/">
   <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://portfolio.praveendhra.com/#me","name":"Praveendhra Rajkumar","alternateName":"Pravii","url":"https://portfolio.praveendhra.com/","image":"https://portfolio.praveendhra.com/res/profile.jpg","jobTitle":"DevOps Engineer","worksFor":{"@type":"Organization","name":"Bright Horizons"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Massachusetts Boston"}],"address":{"@type":"PostalAddress","addressRegion":"MA","addressCountry":"US"},"sameAs":["https://linkedin.com/in/praveendhra","https://github.com/praveendhra"],"knowsAbout":["Model Context Protocol","AI agents","LangGraph","Retrieval-augmented generation","LLM fine-tuning","GitHub Copilot","AI governance","Azure","Kubernetes","Terraform","CI/CD"]},{"@type":"WebSite","url":"https://portfolio.praveendhra.com/","name":"Praveendhra Rajkumar","author":{"@id":"https://portfolio.praveendhra.com/#me"}}]}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +26,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </noscript>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <link rel="preload" as="image" href="res/profile-480.webp" type="image/webp" imagesrcset="res/profile-480.webp 480w, res/profile.webp 720w" imagesizes="(max-width: 860px) 250px, 420px" fetchpriority="high">
 
   <!-- Google Analytics -->
@@ -49,6 +53,7 @@
       <nav aria-label="Primary">
         <ul class="nav-links" id="nav-links">
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#writing">Blog</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
@@ -69,7 +74,7 @@
           <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> DevOps engineer → AI &amp; app developer</p>
           <h1 id="hero-title">Praveendhra Rajkumar</h1>
           <p class="hero-lead">I build AI developer tools and apps, and ship them to production.</p>
-          <p class="hero-sub">DevOps Engineer at Bright Horizons, building MCP servers, GitHub Copilot agents and LLM tooling at work, and Flutter and web apps on my own time. Greater Boston, open to remote.</p>
+          <p class="hero-sub">DevOps Engineer at Bright Horizons, building MCP servers, LangGraph multi-agent systems, GitHub Copilot agents and LLM tooling at work, and Flutter and web apps on my own time. Greater Boston, open to remote.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#projects">See my work <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -186,8 +191,18 @@
           </article>
           <article class="mini-card glass reveal">
             <i class="fa-solid fa-brain" aria-hidden="true"></i>
-            <h4>LLM fine-tuning study</h4>
-            <p>Scoped tuning an open-weight model on runbooks and incidents on Azure GPU VMs.</p>
+            <h4>Open-weight LLM fine-tuning</h4>
+            <p>Fine-tuned Qwen on internal data on self-managed Azure GPU VMs, chosen over managed fine-tuning for cost.</p>
+          </article>
+          <article class="mini-card glass reveal">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            <h4>Command Center</h4>
+            <p>A LangGraph multi-agent system: a release agent and an Ask agent hand work to each other, with lightweight RAG over a JSON vector store.</p>
+          </article>
+          <article class="mini-card glass reveal">
+            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+            <h4>Azure DevOps → GitHub migration</h4>
+            <p>7 Python migration scripts, GitHub Actions automation and org-wide rulesets.</p>
           </article>
         </div>
 
@@ -201,6 +216,35 @@
             <li><strong>Arduino Driveway Lights</strong> — motion and ambient-light sensors that switch lights on only when needed.</li>
           </ul>
         </details>
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section class="section" id="writing" aria-labelledby="writing-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Blog</p>
+          <h2 id="writing-title">How I think about AI systems</h2>
+          <p class="section-lead">Notes from building MCP servers, agents and LLM tooling for a real engineering org: security, cost, architecture and governance.</p>
+        </div>
+        <div class="post-grid">
+          <article class="post-card reveal">
+            <p class="post-meta">MCP · Security</p>
+            <h3><a href="/blog/mcp-server-never-forward-user-token/">Your MCP server should never forward the user's token</a></h3>
+            <p>Why the spec forbids token passthrough, and the On-Behalf-Of pattern that replaces it.</p>
+          </article>
+          <article class="post-card reveal">
+            <p class="post-meta">Agents · Architecture</p>
+            <h3><a href="/blog/single-agent-vs-multi-agent/">One agent or two? When multi-agent is worth the tokens</a></h3>
+            <p>Anthropic measured a 90.2% gain. Cognition said don't. The deciding factor is shared state.</p>
+          </article>
+          <article class="post-card reveal">
+            <p class="post-meta">Governance · MCP</p>
+            <h3><a href="/blog/tool-descriptions-are-code/">Tool descriptions are code: a governance checklist</a></h3>
+            <p>An agent treats every tool description as instructions. Eight controls for rolling MCP out across an org.</p>
+          </article>
+        </div>
+        <p class="more-posts reveal"><a class="btn btn-ghost" href="/blog/">All 8 posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
       </div>
     </section>
 
@@ -245,7 +289,7 @@
                 <li>99%+ of bi-weekly releases on schedule; MTTR down 30%; configuration drift down 45% with Terraform.</li>
               </ul>
               <ul class="chips" aria-label="Stack">
-                <li>TypeScript</li><li>Python</li><li>MCP</li><li>GitHub Copilot</li><li>Azure</li><li>Kubernetes</li><li>Terraform</li>
+                <li>TypeScript</li><li>Python</li><li>MCP</li><li>LangGraph</li><li>GitHub Copilot</li><li>Azure</li><li>Kubernetes</li><li>Terraform</li>
               </ul>
             </article>
           </li>
@@ -318,7 +362,7 @@
         <div class="skill-grid">
           <div class="skill-group glass reveal">
             <h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI &amp; LLM</h3>
-            <ul class="chips"><li>MCP servers</li><li>GitHub Copilot agents</li><li>LLM applications</li><li>Prompt engineering</li><li>Azure AI Foundry</li><li>Fine-tuning</li></ul>
+            <ul class="chips"><li>MCP servers</li><li>LangGraph</li><li>Multi-agent systems</li><li>RAG</li><li>GitHub Copilot agents</li><li>LLM applications</li><li>Prompt engineering</li><li>Azure AI Foundry</li><li>Fine-tuning</li></ul>
           </div>
           <div class="skill-group glass reveal">
             <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3>
@@ -384,6 +428,7 @@
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
       <ul class="footer-links">
+        <li><a href="/blog/">Blog</a></li>
         <li><a href="https://momentum.praveendhra.com" target="_blank" rel="noopener">Momentum</a></li>
         <li><a href="https://task.praveendhra.com" target="_blank" rel="noopener">Task Tracker</a></li>
         <li><a href="res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé</a></li>
@@ -391,6 +436,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=4" defer></script>
+  <script src="main.js?v=5" defer></script>
 </body>
 </html>

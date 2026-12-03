@@ -126,6 +126,7 @@
   }
 
   function initGraph() {
+    if (!canvas || !motionBtn) return; /* blog pages have no hero */
     var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
     if (!ctx) { motionBtn.hidden = true; return; }
 
@@ -136,10 +137,11 @@
       ["Apps", "apps", 6], ["Momentum", "apps", 4], ["Task Tracker", "apps", 4], ["Cadence", "apps", 3.5], ["Flutter", "apps", 3], ["Supabase", "apps", 3],
       ["Cloud", "cloud", 6], ["Azure", "cloud", 4], ["AWS", "cloud", 3], ["Kubernetes", "cloud", 3.5], ["Terraform", "cloud", 3], ["GitHub Actions", "cloud", 3.5],
       ["Data", "data", 5], ["PostgreSQL", "data", 3], ["SQL Server", "data", 3], ["Kafka", "data", 2.5],
-      ["TypeScript", "ai", 3], ["Python", "data", 3.5], ["Java", "cloud", 3]
+      ["TypeScript", "ai", 3], ["Python", "data", 3.5], ["Java", "cloud", 3],
+      ["LangGraph", "ai", 4], ["RAG", "ai", 3]
     ];
     var links = [[0,1],[0,6],[0,12],[0,18],[1,2],[1,3],[1,4],[1,5],[2,22],[3,17],[4,13],[6,7],[6,8],[6,9],[6,10],[6,11],
-                 [7,11],[8,10],[9,10],[12,13],[12,14],[12,15],[12,16],[12,17],[18,19],[18,20],[18,21],[11,19],[2,13],[23,1],[23,18],[24,12],[22,6],[20,13]];
+                 [7,11],[8,10],[9,10],[12,13],[12,14],[12,15],[12,16],[12,17],[18,19],[18,20],[18,21],[11,19],[2,13],[23,1],[23,18],[24,12],[22,6],[20,13],[25,1],[26,1],[25,26]];
     var filler = isSmall ? 22 : 80;
     var nodes = notes.map(function (n) { return { label: n[0], group: n[1], r: n[2], x: 0, y: 0, vx: 0, vy: 0 }; });
     var groups = ["ai", "apps", "cloud", "data"];

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>One agent or two? When multi-agent is worth the tokens | Praveendhra Rajkumar</title>
+  <meta name="description" content="Anthropic measured a 90.2% gain from multi-agent research. Cognition said don&#x27;t build multi-agents. Both are right, and the deciding factor is shared state.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/single-agent-vs-multi-agent/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="One agent or two? When multi-agent is worth the tokens | Praveendhra Rajkumar">
+  <meta property="og:description" content="Anthropic measured a 90.2% gain from multi-agent research. Cognition said don&#x27;t build multi-agents. Both are right, and the deciding factor is shared state.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/single-agent-vs-multi-agent/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One agent or two? When multi-agent is worth the tokens", "description": "Anthropic measured a 90.2% gain from multi-agent research. Cognition said don't build multi-agents. Both are right, and the deciding factor is shared state.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://portfolio.praveendhra.com/blog/single-agent-vs-multi-agent/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/single-agent-vs-multi-agent/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Agents, LangGraph, Architecture", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "publisher": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav scrolled" id="top">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Praveendhra Rajkumar, home">
+        <span class="brand-mark" aria-hidden="true">PR</span>
+        <span class="brand-name">Praveendhra Rajkumar</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/blog/" aria-current="true">Blog</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="/res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-02">Dec 2, 2026</time> · 2 min read · Praveendhra Rajkumar</p>
+        <h1>One agent or two? When multi-agent is worth the tokens</h1>
+        <p class="article-lead">Anthropic measured a 90.2% gain from multi-agent research. Cognition said don&#x27;t build multi-agents. Both are right, and the deciding factor is shared state.</p>
+        <ul class="chips" aria-label="Topics"><li>Agents</li><li>LangGraph</li><li>Architecture</li></ul>
+      </header>
+      <div class="prose">
+<p>In June 2025 two respected teams published opposite advice a day apart. Anthropic reported that a lead agent with subagents beat a single agent by 90.2% on its internal research evaluation. Cognition published "Don't Build Multi-Agents".</p>
+
+<h2>Both are right</h2>
+<p>Anthropic's own numbers carry the caveat: agents use roughly 4&times; the tokens of a chat, and multi-agent systems roughly 15&times;. Cognition's argument is about context. Split a task across agents and each one decides with only part of the picture, so their outputs conflict.</p>
+<p>The line between the two cases is shared state:</p>
+<ul>
+<li><strong>Parallel, read-heavy work</strong> such as research and search fans out well. Subagents explore independently and return summaries.</li>
+<li><strong>Work that writes to one artifact</strong> goes badly when split. Two agents editing the same thing need the same context, and at that point you want one agent.</li>
+</ul>
+
+<h2>How I apply it</h2>
+<p>Command Center, a system I built with LangGraph, has two agents: a release agent and an "Ask" agent that hand work to each other. Answering questions and running a release are different jobs with different tools, which is the kind of split that holds up. If two agents ever needed to edit the same release, I would merge them.</p>
+
+<h2>The line that matters isn't a prompt</h2>
+<p>When an agent can take real actions, the important design choice is where a human steps in. In LangGraph that's <code>interrupt()</code>, which pauses a run and waits for a decision. It only works with a checkpointer and a <code>thread_id</code>, because the graph has to save its state to resume. An in-memory checkpointer is fine for a demo. Production wants a durable one, such as Postgres, so an approval can arrive an hour later on a different instance.</p>
+
+<h2>A quick test before you split</h2>
+<ol>
+<li>Can the subtasks run without seeing each other's work?</li>
+<li>Is the extra quality worth several times the tokens?</li>
+<li>Can you trace one request across every agent it touched?</li>
+</ol>
+<p>Three yeses: split. Otherwise stay with one agent and better tools.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic: How we built our multi-agent research system</a></li><li><a href="https://cognition.ai/blog/dont-build-multi-agents" target="_blank" rel="noopener">Cognition: Don&#x27;t Build Multi-Agents</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">LangGraph docs: Interrupts</a></li></ul>
+      </div>
+      <aside class="cta-card glass">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/you-dont-need-a-vector-database-yet/">You don&#x27;t need a vector database (yet)</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=5" defer></script>
+</body>
+</html>

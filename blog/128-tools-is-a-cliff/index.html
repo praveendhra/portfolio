@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>128 tools is a cliff, not a budget | Praveendhra Rajkumar</title>
+  <meta name="description" content="VS Code caps a chat request at 128 tools, but agents get worse at picking tools long before that. How to design MCP servers and team config around it.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="128 tools is a cliff, not a budget | Praveendhra Rajkumar">
+  <meta property="og:description" content="VS Code caps a chat request at 128 tools, but agents get worse at picking tools long before that. How to design MCP servers and team config around it.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "128 tools is a cliff, not a budget", "description": "VS Code caps a chat request at 128 tools, but agents get worse at picking tools long before that. How to design MCP servers and team config around it.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "MCP, Agents, GitHub Copilot", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "publisher": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav scrolled" id="top">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Praveendhra Rajkumar, home">
+        <span class="brand-mark" aria-hidden="true">PR</span>
+        <span class="brand-name">Praveendhra Rajkumar</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/blog/" aria-current="true">Blog</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="/res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-02">Dec 2, 2026</time> · 1 min read · Praveendhra Rajkumar</p>
+        <h1>128 tools is a cliff, not a budget</h1>
+        <p class="article-lead">VS Code caps a chat request at 128 tools, but agents get worse at picking tools long before that. How to design MCP servers and team config around it.</p>
+        <ul class="chips" aria-label="Topics"><li>MCP</li><li>Agents</li><li>GitHub Copilot</li></ul>
+      </header>
+      <div class="prose">
+<p>A chat request in VS Code can have at most 128 tools enabled. Go over and the request fails with <code>Cannot have more than 128 tools per request</code>. Every MCP server you switch on adds its whole tool list, and built-in and extension tools count too.</p>
+
+<h2>The cap isn't the real problem</h2>
+<p>Tool selection degrades well before 128. Anthropic's guidance puts the slip at somewhere past 30 to 50 tools. When they added tool search, so the model loads tool definitions only when it needs them, accuracy on their MCP evaluations rose from 49% to 74% on Claude Opus 4 and from 79.5% to 88.1% on Opus 4.5. GitHub reached the same conclusion for Copilot and built "virtual tools" that group related tools behind one entry the agent expands on demand.</p>
+<p>The model reads every tool description you give it, including the ones it never picks. Each one costs context and adds a wrong answer it could choose.</p>
+
+<h2>What goes in the team guide</h2>
+<p>I wrote my team's guide for managing MCP servers in Copilot agent mode. The rules that mattered:</p>
+<ul>
+<li>Shared servers live in the repo's <code>.vscode/mcp.json</code> and are reviewed like code. Personal ones stay in user config.</li>
+<li>Switch tools off per task in <strong>Configure Tools</strong> instead of running everything all the time.</li>
+<li>For large sets, <code>github.copilot.chat.virtualTools.threshold</code> lets VS Code group tools automatically.</li>
+</ul>
+
+<h2>What it means for server design</h2>
+<ul>
+<li>Fewer, coarser tools. One <code>search_work_items</code> with filters beats five narrow variants.</li>
+<li>Names and descriptions written for the model: what the tool does, when to use it, what it returns.</li>
+<li>Split servers by job so a team enables only what its work needs.</li>
+</ul>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://code.visualstudio.com/docs/copilot/chat/chat-tools" target="_blank" rel="noopener">VS Code: Use tools in chat</a></li><li><a href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener">Anthropic: Advanced tool use</a></li><li><a href="https://github.blog/ai-and-ml/githubcopilot/how-were-making-github-copilot-smarter-with-fewer-tools/" target="_blank" rel="noopener">GitHub: Making Copilot smarter with fewer tools</a></li></ul>
+      </div>
+      <aside class="cta-card glass">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/coding-agent-ci-cd-permission-traps/">A coding agent in CI/CD: three permission traps</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=5" defer></script>
+</body>
+</html>

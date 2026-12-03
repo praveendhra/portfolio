@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Praveendhra Rajkumar — AI engineering: MCP servers, agents &amp; LLM tooling</title>
   <meta name="description" content="Praveendhra Rajkumar builds production MCP servers, LangGraph agents and LLM tooling, and writes about AI engineering and governance. Greater Boston.">
-  <meta name="theme-color" content="#0b0f1a">
-  <link rel="canonical" href="https://portfolio.praveendhra.com/">
   <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#eef1f6">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/">
   <meta property="og:site_name" content="Praveendhra Rajkumar">
   <meta property="og:title" content="Praveendhra Rajkumar — AI engineering: MCP servers, agents &amp; LLM tooling">
   <meta property="og:description" content="Production MCP servers, LangGraph agents and LLM tooling, plus notes on AI engineering and governance.">
@@ -19,15 +19,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  </noscript>
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="preload" as="image" href="res/profile-480.webp" type="image/webp" imagesrcset="res/profile-480.webp 480w, res/profile.webp 720w" imagesizes="(max-width: 860px) 250px, 420px" fetchpriority="high">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="preload" as="image" href="res/profile-480.webp" type="image/webp">
 
   <!-- Google Analytics -->
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
@@ -41,401 +35,278 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav" id="top">
-    <div class="nav-inner container">
-      <a class="brand" href="#top" aria-label="Praveendhra Rajkumar, back to top">
-        <span class="brand-mark" aria-hidden="true">PR</span>
-        <span class="brand-name">Praveendhra Rajkumar</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="#main">Praveendhra Rajkumar</a>
       <nav aria-label="Primary">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#writing">Blog</a></li>
-          <li><a href="#about">About</a></li>
+        <ul class="top-links">
+          <li><a href="#education">Education</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+          <li><a href="#contributions">Contributions</a></li>
+          <li><a class="keep" href="/blog/">Blog</a></li>
+          <li><a class="keep" href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> DevOps engineer → AI &amp; app developer</p>
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <p class="tag tag-run">Open to AI engineering and platform roles, Greater Boston or remote</p>
           <h1 id="hero-title">Praveendhra Rajkumar</h1>
-          <p class="hero-lead">I build AI developer tools and apps, and ship them to production.</p>
-          <p class="hero-sub">DevOps Engineer at Bright Horizons, building MCP servers, LangGraph multi-agent systems, GitHub Copilot agents and LLM tooling at work, and Flutter and web apps on my own time. Greater Boston, open to remote.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#projects">See my work <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-            <a class="btn btn-ghost" href="#contact">Get in touch</a>
-          </div>
-          <ul class="stats" aria-label="Highlights">
-            <li><strong>5+</strong><span>years shipping production systems</span></li>
-            <li><strong>99%+</strong><span>releases on schedule</span></li>
-            <li><strong>30%</strong><span>faster incident recovery</span></li>
-            <li><strong>3</strong><span>apps built end to end</span></li>
-          </ul>
-        </div>
-        <div class="hero-visual">
-          <div class="photo-card tilt" data-tilt-max="10">
-            <div class="photo-ring" aria-hidden="true"></div>
-            <div class="photo-frame">
-              <picture>
-                <source srcset="res/profile-480.webp 480w, res/profile.webp 720w" sizes="(max-width: 860px) 250px, 420px" type="image/webp">
-                <img src="res/profile.jpg" width="720" height="720" alt="Portrait of Praveendhra Rajkumar" fetchpriority="high" decoding="async">
-              </picture>
-              <span class="cp-grade" aria-hidden="true"></span>
-              <span class="cp-glitch cp-glitch-a" aria-hidden="true"></span>
-              <span class="cp-glitch cp-glitch-b" aria-hidden="true"></span>
-              <span class="cp-scan" aria-hidden="true"></span>
-              <span class="cp-hud cp-hud-tl" aria-hidden="true"></span>
-              <span class="cp-hud cp-hud-tr" aria-hidden="true"></span>
-              <span class="cp-hud cp-hud-bl" aria-hidden="true"></span>
-              <span class="cp-hud cp-hud-br" aria-hidden="true"></span>
-              <span class="cp-tag" aria-hidden="true">ID://PRAVEENDHRA_R · SYS ONLINE</span>
-            </div>
-            <div class="photo-badge glass">
-              <span class="dot-live" aria-hidden="true"></span>
-              <span>Open to AI &amp; software roles</span>
-            </div>
+          <p class="lead">I build the AI systems engineering teams run on: MCP servers, agents, and the pipelines and guardrails around them.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:prvn9021@gmail.com">Email me</a>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
           </div>
         </div>
+        <picture>
+          <source srcset="res/profile-480.webp 480w, res/profile.webp 720w" sizes="(max-width: 900px) 220px, 300px" type="image/webp">
+          <img class="portrait" src="res/profile.jpg" width="720" height="720" alt="Portrait of Praveendhra Rajkumar" fetchpriority="high" decoding="async">
+        </picture>
       </div>
-      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause background animation">
-        <i class="fa-solid fa-pause" aria-hidden="true"></i><span class="motion-label">Pause motion</span>
-      </button>
+
+      <ol class="run" aria-label="How this page is organised">
+        <li style="--i:0"><a href="#education"><span class="run-step">Stage 1</span><strong>Education</strong><span class="run-note">B.E. and M.S. in Computer Science</span></a></li>
+        <li style="--i:1"><a href="#experience"><span class="run-step">Stage 2</span><strong>Experience</strong><span class="run-note">Zoho, UMass Boston, Bright Horizons</span></a></li>
+        <li style="--i:2"><a href="#contributions"><span class="run-step">Stage 3</span><strong>Contributions</strong><span class="run-note">6 AI systems, 3 apps, 8 articles</span></a></li>
+        <li style="--i:3"><a href="#contact"><span class="run-step">Stage 4</span><strong>Your team</strong><span class="run-note">Waiting on you</span></a></li>
+      </ol>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section section-alt" id="projects" aria-labelledby="proj-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Projects</p>
-          <h2 id="proj-title">Apps I've built</h2>
-          <p class="section-lead">Built, deployed and run end to end. Try the live ones.</p>
-        </div>
+    <div class="layout container">
+      <nav class="rail" aria-label="Stages">
+        <ol>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contributions">Contributions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
 
-        <div class="proj-grid">
-          <article class="proj-card tilt reveal" data-tilt-max="8">
-            <div class="proj-top">
-              <span class="proj-icon" aria-hidden="true"><i class="fa-solid fa-chart-simple"></i></span>
-              <span class="status status-live"><span class="dot-live" aria-hidden="true"></span>Live</span>
-            </div>
-            <h3>Momentum</h3>
-            <p>A self-improvement tracker for workouts, habits, skills and mood, with a GitHub-style progress graph. Supabase auth and Postgres, deployed through GitHub Actions on a custom domain.</p>
-            <ul class="chips" aria-label="Stack"><li>JavaScript</li><li>Supabase</li><li>PostgreSQL</li><li>GitHub Actions</li></ul>
-            <div class="proj-links">
-              <a class="btn btn-primary btn-sm" href="https://momentum.praveendhra.com" target="_blank" rel="noopener">Open live app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/praveendhra/Momentum" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Source</a>
-            </div>
-          </article>
+      <div class="stages">
+        <!-- STAGE 1 -->
+        <section class="stage" id="education" aria-labelledby="edu-title">
+          <header>
+            <h2 id="edu-title">Education</h2>
+            <p class="stage-note">Two computer science degrees, with research and certifications along the way.</p>
+          </header>
 
-          <article class="proj-card tilt reveal" data-tilt-max="8">
-            <div class="proj-top">
-              <span class="proj-icon proj-icon-img" aria-hidden="true"><img src="res/logo/task-192.webp" width="40" height="40" alt=""></span>
-              <span class="status status-live"><span class="dot-live" aria-hidden="true"></span>Live · iOS in progress</span>
-            </div>
-            <h3>Task Tracker: Step by Step</h3>
-            <p>A Flutter task app for breaking work into steps and tracking progress across devices. Pushes to the source repo build the app and publish it to a second repo on GitHub Pages.</p>
-            <ul class="chips" aria-label="Stack"><li>Flutter</li><li>Dart</li><li>GitHub Pages</li><li>GitHub Actions</li></ul>
-            <div class="proj-links">
-              <a class="btn btn-primary btn-sm" href="https://task.praveendhra.com" target="_blank" rel="noopener">Open live app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/praveendhra/task_tracker_app" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Source</a>
+          <article class="entry">
+            <div class="entry-when"><span>2016 – 2020</span><span class="tag tag-pass">Completed</span></div>
+            <div>
+              <h3>B.E. Computer Science</h3>
+              <p class="org">St. Joseph's College of Engineering, Anna University · Chennai, India</p>
+              <ul class="points">
+                <li>Published research: a Random Forest model for heart disease prediction at 96% accuracy. <a href="https://drive.google.com/file/d/1ZRPt7LMR6alSG_GPH1cDCgwEGZjAzL2j/view" target="_blank" rel="noopener">Read the paper</a></li>
+                <li>Built a number-plate recognition parking system with OpenCV and sensor-driven driveway lighting on Arduino.</li>
+              </ul>
             </div>
           </article>
 
-          <article class="proj-card tilt reveal" data-tilt-max="8">
-            <div class="proj-top">
-              <span class="proj-icon" aria-hidden="true"><i class="fa-solid fa-bell"></i></span>
-              <span class="status status-build"><i class="fa-solid fa-person-digging" aria-hidden="true"></i>Under construction</span>
-            </div>
-            <h3>Cadence: Interval Alarm</h3>
-            <p>A Flutter alarm app that rings at set intervals between a start and end time, with pre-ring reminders, custom audio import and preloaded tunes I synthesized in code. Testing on TestFlight ahead of the App Store.</p>
-            <ul class="chips" aria-label="Stack"><li>Flutter</li><li>Dart</li><li>iOS</li><li>Local notifications</li></ul>
-            <div class="proj-links">
-              <span class="btn btn-disabled btn-sm" aria-disabled="true" title="Not on the App Store yet">App Store: coming soon</span>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/praveendhra/interval_alarm_app" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Source</a>
+          <article class="entry">
+            <div class="entry-when"><span>2022 – 2024</span><span class="tag tag-pass">Completed</span></div>
+            <div>
+              <h3>M.S. Computer Science</h3>
+              <p class="org">University of Massachusetts Boston · Boston, MA</p>
+              <ul class="points">
+                <li>Worked part-time as a platform engineer for the university's IT Services while studying.</li>
+                <li>Built a church management app in Flask and PostgreSQL with Stripe payments and Document AI OCR.</li>
+              </ul>
             </div>
           </article>
-        </div>
 
-        <div class="subhead reveal">
-          <h3>AI tooling I've built at work</h3>
-          <p>Internal to Bright Horizons, so no public links. Happy to walk through any of them.</p>
-        </div>
-        <div class="mini-grid">
-          <article class="mini-card glass reveal">
-            <i class="fa-solid fa-plug" aria-hidden="true"></i>
-            <h4>MCP servers</h4>
-            <p>One SSO-authenticated path into GitHub, Azure DevOps and Dynatrace for every engineer.</p>
+          <article class="entry">
+            <div class="entry-when"><span>2025 – 2026</span><span class="tag tag-pass">Completed</span></div>
+            <div>
+              <h3>Certifications</h3>
+              <ul class="points">
+                <li>HashiCorp Terraform Associate (004), Aug 2026</li>
+                <li>Microsoft Azure AI Fundamentals, Aug 2026</li>
+                <li>AWS DevOps on AWS Specialization, Mar 2025</li>
+                <li>AWS Containerized Applications on AWS, Mar 2025</li>
+              </ul>
+            </div>
           </article>
-          <article class="mini-card glass reveal">
-            <i class="fa-solid fa-robot" aria-hidden="true"></i>
-            <h4>AI cherry-pick agent</h4>
-            <p>Comment on a PR and the Copilot coding agent prepares the cherry-pick.</p>
-          </article>
-          <article class="mini-card glass reveal">
-            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
-            <h4>Copilot metrics</h4>
-            <p>Adoption tooling on Azure and PostgreSQL, plus custom developer agents.</p>
-          </article>
-          <article class="mini-card glass reveal">
-            <i class="fa-solid fa-brain" aria-hidden="true"></i>
-            <h4>Open-weight LLM fine-tuning</h4>
-            <p>Fine-tuned Qwen on internal data on self-managed Azure GPU VMs, chosen over managed fine-tuning for cost.</p>
-          </article>
-          <article class="mini-card glass reveal">
-            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
-            <h4>Command Center</h4>
-            <p>A LangGraph multi-agent system: a release agent and an Ask agent hand work to each other, with lightweight RAG over a JSON vector store.</p>
-          </article>
-          <article class="mini-card glass reveal">
-            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
-            <h4>Azure DevOps → GitHub migration</h4>
-            <p>7 Python migration scripts, GitHub Actions automation and org-wide rulesets.</p>
-          </article>
-        </div>
+        </section>
 
-        <details class="earlier reveal">
-          <summary>Earlier projects <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-          <ul class="earlier-list">
-            <li><strong>Intelligent Heart Disease Prediction</strong> — Random Forest model with 96% accuracy; published research. <a href="https://drive.google.com/file/d/1ZRPt7LMR6alSG_GPH1cDCgwEGZjAzL2j/view" target="_blank" rel="noopener">Read the paper</a></li>
-            <li><strong>Meeting App</strong> — Flask and PostgreSQL church management tool with Stripe payments and Document AI OCR (UMass Boston).</li>
-            <li><strong>Inventory Comparison Service</strong> — Java tool comparing primary and DR inventories before failover drills (Zoho).</li>
-            <li><strong>ANPR Parking System</strong> — OpenCV number-plate recognition for automated parking entry and exit.</li>
-            <li><strong>Arduino Driveway Lights</strong> — motion and ambient-light sensors that switch lights on only when needed.</li>
-          </ul>
-        </details>
-      </div>
-    </section>
+        <!-- STAGE 2 -->
+        <section class="stage" id="experience" aria-labelledby="exp-title">
+          <header>
+            <h2 id="exp-title">Experience</h2>
+            <p class="stage-note">From a cloud console at Zoho to AI tooling used across an engineering org, oldest first.</p>
+          </header>
 
-    <!-- WRITING -->
-    <section class="section" id="writing" aria-labelledby="writing-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Blog</p>
-          <h2 id="writing-title">How I think about AI systems</h2>
-          <p class="section-lead">Notes from building MCP servers, agents and LLM tooling for a real engineering org: security, cost, architecture and governance.</p>
-        </div>
-        <div class="post-grid">
-          <article class="post-card reveal">
-            <p class="post-meta">MCP · Security</p>
-            <h3><a href="/blog/mcp-server-never-forward-user-token/">Your MCP server should never forward the user's token</a></h3>
-            <p>Why the spec forbids token passthrough, and the On-Behalf-Of pattern that replaces it.</p>
-          </article>
-          <article class="post-card reveal">
-            <p class="post-meta">Agents · Architecture</p>
-            <h3><a href="/blog/single-agent-vs-multi-agent/">One agent or two? When multi-agent is worth the tokens</a></h3>
-            <p>Anthropic measured a 90.2% gain. Cognition said don't. The deciding factor is shared state.</p>
-          </article>
-          <article class="post-card reveal">
-            <p class="post-meta">Governance · MCP</p>
-            <h3><a href="/blog/tool-descriptions-are-code/">Tool descriptions are code: a governance checklist</a></h3>
-            <p>An agent treats every tool description as instructions. Eight controls for rolling MCP out across an org.</p>
-          </article>
-        </div>
-        <p class="more-posts reveal"><a class="btn btn-ghost" href="/blog/">All 8 posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="reveal">
-          <p class="section-kicker">About</p>
-          <h2 id="about-title">I build the systems that let teams ship with confidence.</h2>
-        </div>
-        <div class="about-body reveal">
-          <p>Then I automate the parts nobody wants to do. I'm a DevOps engineer at Bright Horizons, and most of what I build now is software: AI developer tools and automation services at work, and mobile and web apps on my own time.</p>
-          <p>I started on Zoho's in-house cloud management console (Java, Struts), did platform work at UMass Boston while finishing my MS in Computer Science, and today run CI/CD, Azure infrastructure and release engineering for business-critical .NET apps.</p>
-          <p>Being able to build a tool <em>and</em> run it in production is the edge I bring to AI and app teams.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="section section-alt" id="experience" aria-labelledby="exp-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Experience</p>
-          <h2 id="exp-title">Where I've shipped</h2>
-        </div>
-        <ol class="timeline">
-          <li class="tl-item reveal">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <article class="tl-card glass tilt" data-tilt-max="4">
-              <header class="tl-head">
-                <div>
-                  <h3>DevOps Engineer</h3>
-                  <p class="tl-org">Bright Horizons · Newton, MA (Hybrid)</p>
-                </div>
-                <p class="tl-date">Jun 2024 – Present</p>
-              </header>
-              <ul class="tl-points">
-                <li>Built production MCP servers (TypeScript) giving engineers one SSO-authenticated path into GitHub, Azure DevOps and Dynatrace, with Azure AD OAuth On-Behalf-Of and API Management; in use org-wide.</li>
-                <li>Built an AI cherry-pick workflow: a <code>/ai-cherry-pick</code> PR comment assigns the GitHub Copilot coding agent to prepare the change.</li>
-                <li>Deployed Copilot metrics tooling on Azure and PostgreSQL and built custom agents that drove Copilot adoption.</li>
-                <li>Leading the Azure DevOps → GitHub migration: 7 Python migration scripts plus GitHub Actions automation and org-wide rulesets.</li>
-                <li>99%+ of bi-weekly releases on schedule; MTTR down 30%; configuration drift down 45% with Terraform.</li>
-              </ul>
-              <ul class="chips" aria-label="Stack">
-                <li>TypeScript</li><li>Python</li><li>MCP</li><li>LangGraph</li><li>GitHub Copilot</li><li>Azure</li><li>Kubernetes</li><li>Terraform</li>
-              </ul>
-            </article>
-          </li>
-          <li class="tl-item reveal">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <article class="tl-card glass tilt" data-tilt-max="4">
-              <header class="tl-head">
-                <div>
-                  <h3>Platform Engineer (part-time)</h3>
-                  <p class="tl-org">UMass Boston, IT Services · Boston, MA</p>
-                </div>
-                <p class="tl-date">Sep 2022 – May 2024</p>
-              </header>
-              <ul class="tl-points">
-                <li>Jenkins pipelines for 15+ internal tools; deploys went from days to under 15 minutes.</li>
-                <li>Python and Bash automation for 200+ ticket workflows, cutting manual resolution time 35%.</li>
-                <li>Prometheus and Grafana alerting that cut incident detection time 40%; zero-downtime 500 GB+ migration with Ansible.</li>
-              </ul>
-              <ul class="chips" aria-label="Stack">
-                <li>Python</li><li>Docker</li><li>Azure</li><li>Jenkins</li><li>Ansible</li>
-              </ul>
-            </article>
-          </li>
-          <li class="tl-item reveal">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <article class="tl-card glass tilt" data-tilt-max="4">
-              <header class="tl-head">
-                <div>
-                  <h3>Cloud Infrastructure Engineer</h3>
-                  <p class="tl-org">Zoho Corporation · Chennai, India</p>
-                </div>
-                <p class="tl-date">Dec 2019 – Sep 2022</p>
-              </header>
-              <ul class="tl-points">
-                <li>Fixed high-priority bugs and shipped improvements in Zoho's in-house cloud management console (Java, Struts, JavaScript).</li>
-                <li>Designed a configuration-comparison system that flags drift between production and DR before a failover exposes it.</li>
-                <li>Ran Kafka pipelines, NGINX/F5 routing, VMware ESXi and quarterly DR switchovers.</li>
-              </ul>
-              <ul class="chips" aria-label="Stack">
-                <li>Java</li><li>Struts</li><li>MySQL</li><li>Kafka</li><li>VMware</li>
-              </ul>
-            </article>
-          </li>
-          <li class="tl-item reveal">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <article class="tl-card glass tilt" data-tilt-max="4">
-              <header class="tl-head">
-                <div>
-                  <h3>Software Engineer Intern</h3>
-                  <p class="tl-org">Zoho Corporation · Chennai, India</p>
-                </div>
-                <p class="tl-date">Jun – Jul 2019</p>
-              </header>
-              <ul class="tl-points">
+          <article class="entry">
+            <div class="entry-when"><span>Jun – Jul 2019</span><span class="tag tag-pass">Completed</span></div>
+            <div>
+              <h3>Software Engineer Intern</h3>
+              <p class="org">Zoho Corporation · Chennai, India</p>
+              <ul class="points">
                 <li>Built an internal full-stack tool in Java, JavaScript and MySQL for the infrastructure team.</li>
               </ul>
-            </article>
-          </li>
-        </ol>
-      </div>
-    </section>
+            </div>
+          </article>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-kicker">Skills</p>
-          <h2 id="skills-title">What I work with</h2>
-        </div>
-        <div class="skill-grid">
-          <div class="skill-group glass reveal">
-            <h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI &amp; LLM</h3>
-            <ul class="chips"><li>MCP servers</li><li>LangGraph</li><li>Multi-agent systems</li><li>RAG</li><li>GitHub Copilot agents</li><li>LLM applications</li><li>Prompt engineering</li><li>Azure AI Foundry</li><li>Fine-tuning</li></ul>
-          </div>
-          <div class="skill-group glass reveal">
-            <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3>
-            <ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>Dart</li><li>PowerShell</li><li>Bash</li><li>SQL</li></ul>
-          </div>
-          <div class="skill-group glass reveal">
-            <h3><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Apps &amp; APIs</h3>
-            <ul class="chips"><li>Flutter</li><li>Node.js</li><li>REST</li><li>GraphQL</li><li>OAuth / SSO</li><li>Supabase</li><li>Struts</li></ul>
-          </div>
-          <div class="skill-group glass reveal">
-            <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud &amp; DevOps</h3>
-            <ul class="chips"><li>Azure</li><li>AWS</li><li>GCP</li><li>Kubernetes</li><li>Docker</li><li>Terraform</li><li>GitHub Actions</li><li>Azure DevOps</li></ul>
-          </div>
-          <div class="skill-group glass reveal">
-            <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Data</h3>
-            <ul class="chips"><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>Kafka</li></ul>
-          </div>
-          <div class="skill-group glass reveal">
-            <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Observability</h3>
-            <ul class="chips"><li>Dynatrace</li><li>App Insights</li><li>Prometheus</li><li>Grafana</li></ul>
-          </div>
-        </div>
+          <article class="entry">
+            <div class="entry-when"><span>Dec 2019 – Sep 2022</span><span class="tag tag-pass">Completed</span></div>
+            <div>
+              <h3>Cloud Infrastructure Engineer</h3>
+              <p class="org">Zoho Corporation · Chennai, India</p>
+              <ul class="points">
+                <li>Fixed high-priority bugs and shipped improvements in Zoho's in-house cloud management console.</li>
+                <li>Designed a configuration-comparison system that flags drift between production and disaster recovery before a failover exposes it.</li>
+                <li>Ran Kafka pipelines, NGINX/F5 routing, VMware ESXi and quarterly disaster-recovery switchovers.</li>
+              </ul>
+              <p class="stack">Java, Struts, JavaScript, MySQL, Kafka, VMware</p>
+            </div>
+          </article>
 
-        <div class="creds">
-          <div class="cred-col reveal">
-            <h3>Certifications</h3>
-            <ul class="cred-list">
-              <li><span>HashiCorp Terraform Associate (004)</span><span class="cred-date">Aug 2026</span></li>
-              <li><span>Microsoft Azure AI Fundamentals</span><span class="cred-date">Aug 2026</span></li>
-              <li><span>AWS DevOps on AWS Specialization</span><span class="cred-date">Mar 2025</span></li>
-              <li><span>AWS Containerized Applications on AWS</span><span class="cred-date">Mar 2025</span></li>
-            </ul>
-          </div>
-          <div class="cred-col reveal">
-            <h3>Education</h3>
-            <ul class="cred-list">
-              <li><span>M.S. Computer Science, University of Massachusetts Boston</span><span class="cred-date">2022 – 2024</span></li>
-              <li><span>B.E. Computer Science, St. Joseph's College of Engineering (Anna University)</span><span class="cred-date">2016 – 2020</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+          <article class="entry">
+            <div class="entry-when"><span>Sep 2022 – May 2024</span><span class="tag tag-pass">Completed</span></div>
+            <div>
+              <h3>Platform Engineer, part-time</h3>
+              <p class="org">UMass Boston, IT Services · Boston, MA</p>
+              <ul class="points">
+                <li>Jenkins pipelines for 15+ internal tools; deploys went from days to under 15 minutes.</li>
+                <li>Python and Bash automation for 200+ ticket workflows, cutting manual resolution time 35%.</li>
+                <li>Prometheus and Grafana alerting that cut incident detection time 40%; a zero-downtime 500 GB+ migration with Ansible.</li>
+              </ul>
+              <p class="stack">Python, Docker, Azure, Jenkins, Ansible</p>
+            </div>
+          </article>
 
-    <!-- CONTACT -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-card glass reveal">
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title">Building AI tools or apps?</h2>
-          <p class="section-lead">I'd like to hear about it. Message me and I'll walk you through what I've built.</p>
-          <div class="hero-ctas contact-ctas">
-            <a class="btn btn-primary" href="mailto:prvn9021@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me</a>
-            <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-            <a class="btn btn-ghost" href="https://github.com/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <article class="entry">
+            <div class="entry-when"><span>Jun 2024 – now</span><span class="tag tag-run">Current</span></div>
+            <div>
+              <h3>DevOps Engineer</h3>
+              <p class="org">Bright Horizons · Newton, MA (hybrid)</p>
+              <ul class="points">
+                <li>Built production MCP servers in TypeScript that give engineers one SSO-authenticated path into GitHub, Azure DevOps and Dynatrace, in use across the org.</li>
+                <li>Built agent workflows on the GitHub Copilot coding agent and a LangGraph multi-agent system for releases.</li>
+                <li>Leading the Azure DevOps to GitHub migration for an engineering org.</li>
+                <li>99%+ of bi-weekly releases on schedule; recovery time down 30%; configuration drift down 45% with Terraform.</li>
+              </ul>
+              <p class="stack">TypeScript, Python, MCP, LangGraph, GitHub Copilot, Azure, Kubernetes, Terraform</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- STAGE 3 -->
+        <section class="stage" id="contributions" aria-labelledby="con-title">
+          <header>
+            <h2 id="con-title">Contributions</h2>
+            <p class="stage-note">What exists because I built it: AI systems at work, apps I run myself, and what I've written down for others.</p>
+          </header>
+
+          <h3 class="group">AI systems at work</h3>
+          <p class="stage-note">Internal to Bright Horizons, so no public links. I'm glad to walk through any of them.</p>
+          <article class="artifact">
+            <h4>MCP servers</h4>
+            <p>One sign-in gives an engineer's agent access to GitHub, Azure DevOps and Dynatrace with that engineer's own permissions, using Azure AD On-Behalf-Of and API Management.</p>
+            <span class="tag tag-pass">In production</span>
+          </article>
+          <article class="artifact">
+            <h4>AI cherry-pick agent</h4>
+            <p>A <code>/ai-cherry-pick</code> comment on a pull request hands the change to the GitHub Copilot coding agent, which prepares it for the target branch for human review.</p>
+            <span class="tag tag-pass">In production</span>
+          </article>
+          <article class="artifact">
+            <h4>Command Center</h4>
+            <p>A LangGraph multi-agent system: a release agent and an Ask agent hand work to each other, with lightweight retrieval over a JSON vector store.</p>
+            <span class="tag tag-pass">Built</span>
+          </article>
+          <article class="artifact">
+            <h4>Open-weight LLM fine-tune</h4>
+            <p>Fine-tuned Qwen on internal data on self-managed Azure GPU VMs, chosen over managed fine-tuning for cost.</p>
+            <span class="tag tag-pass">Built</span>
+          </article>
+          <article class="artifact">
+            <h4>Copilot metrics</h4>
+            <p>Adoption tooling on Azure and PostgreSQL, plus custom developer agents that drove Copilot adoption.</p>
+            <span class="tag tag-pass">In production</span>
+          </article>
+          <article class="artifact">
+            <h4>Azure DevOps to GitHub migration</h4>
+            <p>7 Python migration scripts, GitHub Actions automation for back-merges and branch locks, and org-wide rulesets.</p>
+            <span class="tag tag-run">Ongoing</span>
+          </article>
+
+          <h3 class="group">Apps I built and run</h3>
+          <article class="artifact">
+            <h4>Momentum</h4>
+            <p>A self-improvement tracker for workouts, habits, skills and mood with a GitHub-style progress graph. Supabase auth and Postgres, deployed through GitHub Actions.</p>
+            <div class="links"><a href="https://momentum.praveendhra.com" target="_blank" rel="noopener">Open app</a><a href="https://github.com/praveendhra/Momentum" target="_blank" rel="noopener">Source</a></div>
+          </article>
+          <article class="artifact">
+            <h4>Task Tracker: Step by Step</h4>
+            <p>A Flutter app for breaking work into steps and tracking progress across devices. Live on the web; the iOS release is in progress.</p>
+            <div class="links"><a href="https://task.praveendhra.com" target="_blank" rel="noopener">Open app</a><a href="https://github.com/praveendhra/task_tracker_app" target="_blank" rel="noopener">Source</a></div>
+          </article>
+          <article class="artifact">
+            <h4>Cadence: Interval Alarm</h4>
+            <p>A Flutter alarm that rings at set intervals, with custom audio import and tunes I synthesized in code. In TestFlight ahead of the App Store.</p>
+            <div class="links"><a href="https://github.com/praveendhra/interval_alarm_app" target="_blank" rel="noopener">Source</a><span class="tag tag-queue">In progress</span></div>
+          </article>
+
+          <h3 class="group">Writing</h3>
+          <p class="stage-note">Notes on AI engineering and governance, each grounded in something I built.</p>
+          <a class="artifact" href="/blog/mcp-server-never-forward-user-token/">
+            <h4>Your MCP server should never forward the user's token</h4>
+            <p>Why the spec forbids token passthrough, and the On-Behalf-Of pattern that replaces it.</p>
+          </a>
+          <a class="artifact" href="/blog/single-agent-vs-multi-agent/">
+            <h4>One agent or two?</h4>
+            <p>When multi-agent is worth several times the tokens, and when it isn't.</p>
+          </a>
+          <a class="artifact" href="/blog/tool-descriptions-are-code/">
+            <h4>Tool descriptions are code</h4>
+            <p>A governance checklist for rolling MCP out across an engineering org.</p>
+          </a>
+          <p class="more"><a class="btn btn-ghost" href="/blog/">Read all 8 articles</a></p>
+
+          <h3 class="group">What I work with</h3>
+          <dl class="toolchain">
+            <div><dt>AI and LLM</dt><dd>MCP servers, LangGraph, multi-agent systems, RAG, GitHub Copilot agents, fine-tuning, Azure AI Foundry</dd></div>
+            <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, Dart, PowerShell, Bash, SQL</dd></div>
+            <div><dt>Cloud and DevOps</dt><dd>Azure, AWS, GCP, Kubernetes, Docker, Terraform, GitHub Actions, Azure DevOps</dd></div>
+            <div><dt>Apps and APIs</dt><dd>Flutter, Node.js, REST, GraphQL, OAuth and SSO, Supabase</dd></div>
+            <div><dt>Data</dt><dd>PostgreSQL, SQL Server, MySQL, Kafka</dd></div>
+            <div><dt>Observability</dt><dd>Dynatrace, Application Insights, Prometheus, Grafana</dd></div>
+          </dl>
+        </section>
+
+        <!-- STAGE 4 -->
+        <section class="stage" id="contact" aria-labelledby="contact-title">
+          <div class="contact-box">
+            <h2 id="contact-title">The next stage is your team.</h2>
+            <p>I'm looking for AI engineering and platform roles in Greater Boston or remote. Email me and I'll walk you through anything on this page.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="mailto:prvn9021@gmail.com">Email me</a>
+              <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn btn-ghost" href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-ghost" href="res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
+      <p>© <span id="year">2026</span> Praveendhra Rajkumar, Greater Boston</p>
       <ul class="footer-links">
         <li><a href="/blog/">Blog</a></li>
-        <li><a href="https://momentum.praveendhra.com" target="_blank" rel="noopener">Momentum</a></li>
-        <li><a href="https://task.praveendhra.com" target="_blank" rel="noopener">Task Tracker</a></li>
-        <li><a href="res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="main.js?v=5" defer></script>
+  <script src="main.js?v=6" defer></script>
 </body>
 </html>

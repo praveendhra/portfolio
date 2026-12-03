@@ -12,13 +12,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://portfolio.praveendhra.com"
 AUTHOR = "Praveendhra Rajkumar"
-ASSET_V = "5"
+ASSET_V = "6"
 
 AUTH_DIAGRAM = """
 <figure class="diagram">
-<svg viewBox="0 0 760 290" role="img" aria-label="The MCP server swaps tokens and never forwards them" font-family="Inter, system-ui, sans-serif" font-size="13">
-<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98a2b8"/></marker></defs>
-<g fill="none" stroke="#98a2b8" stroke-width="1.25">
+<svg viewBox="0 0 760 290" role="img" aria-label="The MCP server swaps tokens and never forwards them" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13">
+<defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b82"/></marker></defs>
+<g fill="none" stroke="#5b6b82" stroke-width="1.25">
 <path d="M175 180H205" marker-end="url(#arw)"/><path d="M355 180H385" marker-end="url(#arw)"/>
 <path d="M100 156V66H350" marker-end="url(#arw)"/><path d="M460 156V92" marker-start="url(#arw)" marker-end="url(#arw)"/>
 <path d="M535 180L580 120" marker-end="url(#arw)"/><path d="M535 180H580" marker-end="url(#arw)"/><path d="M535 180L580 240" marker-end="url(#arw)"/>
@@ -26,12 +26,12 @@ AUTH_DIAGRAM = """
 <rect x="350" y="42" width="220" height="48" rx="8"/>
 <rect x="580" y="100" width="150" height="40" rx="8"/><rect x="580" y="160" width="150" height="40" rx="8"/><rect x="580" y="220" width="150" height="40" rx="8"/>
 </g>
-<rect x="385" y="156" width="150" height="48" rx="8" fill="rgba(56,214,245,0.14)" stroke="#38d6f5" stroke-width="2"/>
-<g fill="#eef1f7" text-anchor="middle" font-weight="600">
+<rect x="385" y="156" width="150" height="48" rx="8" fill="rgba(36,87,245,0.10)" stroke="#2457f5" stroke-width="2"/>
+<g fill="#0e1b2c" text-anchor="middle" font-weight="600">
 <text x="100" y="184">Engineer</text><text x="280" y="184">API gateway</text><text x="460" y="184">MCP server</text><text x="460" y="70">Entra ID (Azure AD)</text>
 </g>
-<g fill="#eef1f7" text-anchor="middle"><text x="655" y="124">GitHub</text><text x="655" y="184">Azure DevOps</text><text x="655" y="244">Dynatrace</text></g>
-<g fill="#b6bfd1" font-size="11.5" text-anchor="middle">
+<g fill="#0e1b2c" text-anchor="middle"><text x="655" y="124">GitHub</text><text x="655" y="184">Azure DevOps</text><text x="655" y="244">Dynatrace</text></g>
+<g fill="#42526b" font-size="11.5" text-anchor="middle">
 <text x="225" y="58">SSO sign-in</text><text x="392" y="128">On-Behalf-Of exchange</text><text x="655" y="88">separate token per API</text>
 <text x="280" y="224">groups gate access</text><text x="460" y="224">accepts only tokens</text><text x="460" y="240">issued for itself</text>
 </g>
@@ -381,7 +381,7 @@ def page(title, desc, path, og_type, json_ld, main):
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
   <meta name="author" content="{AUTHOR}">
-  <meta name="theme-color" content="#0b0f1a">
+  <meta name="theme-color" content="#eef1f6">
   <link rel="canonical" href="{url}">
   <meta property="og:site_name" content="{AUTHOR}">
   <meta property="og:title" content="{esc(title)}">
@@ -393,9 +393,7 @@ def page(title, desc, path, og_type, json_ld, main):
   <script type="application/ld+json">{json.dumps(json_ld)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
   <script>
@@ -405,25 +403,17 @@ def page(title, desc, path, og_type, json_ld, main):
     gtag('config', 'G-PFGXN2TVCC');
   </script>
 </head>
-<body class="blog-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="nav scrolled" id="top">
-    <div class="nav-inner container">
-      <a class="brand" href="/" aria-label="{AUTHOR}, home">
-        <span class="brand-mark" aria-hidden="true">PR</span>
-        <span class="brand-name">{AUTHOR}</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">{AUTHOR}</a>
       <nav aria-label="Primary">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/#projects">Projects</a></li>
-          <li><a href="/blog/" aria-current="true">Blog</a></li>
+        <ul class="top-links">
           <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#skills">Skills</a></li>
-          <li><a href="/#contact">Contact</a></li>
-          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="/res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+          <li><a href="/#contributions">Contributions</a></li>
+          <li><a class="keep" href="/blog/" aria-current="page">Blog</a></li>
+          <li><a class="keep" href="/#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -433,7 +423,7 @@ def page(title, desc, path, og_type, json_ld, main):
   </main>
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> {AUTHOR} · Greater Boston</p>
+      <p>© {POSTS[0]["date"][:4]} {AUTHOR}, Greater Boston</p>
       <ul class="footer-links">
         <li><a href="/">Home</a></li>
         <li><a href="/blog/">Blog</a></li>
@@ -442,7 +432,6 @@ def page(title, desc, path, og_type, json_ld, main):
       </ul>
     </div>
   </footer>
-  <script src="/main.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -491,12 +480,12 @@ def build_post(p, i):
         <h2>Sources</h2>
         <ul class="sources">{sources}</ul>
       </div>
-      <aside class="cta-card glass">
+      <aside class="cta-card">
         <h2>Building something like this?</h2>
         <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="/#contact">Get in touch</a>
-          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </aside>
       <p class="next-post">Next: <a href="/blog/{nxt['slug']}/">{esc(nxt['title'])}</a></p>

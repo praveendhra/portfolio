@@ -6,7 +6,7 @@
   <title>You don&#x27;t need a vector database (yet) | Praveendhra Rajkumar</title>
   <meta name="description" content="A JSON file of embeddings and brute-force search is a legitimate RAG store for small corpora. Where the limit is, and where the effort pays off instead.">
   <meta name="author" content="Praveendhra Rajkumar">
-  <meta name="theme-color" content="#0b0f1a">
+  <meta name="theme-color" content="#eef1f6">
   <link rel="canonical" href="https://portfolio.praveendhra.com/blog/you-dont-need-a-vector-database-yet/">
   <meta property="og:site_name" content="Praveendhra Rajkumar">
   <meta property="og:title" content="You don&#x27;t need a vector database (yet) | Praveendhra Rajkumar">
@@ -18,10 +18,8 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "You don't need a vector database (yet)", "description": "A JSON file of embeddings and brute-force search is a legitimate RAG store for small corpora. Where the limit is, and where the effort pays off instead.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://portfolio.praveendhra.com/blog/you-dont-need-a-vector-database-yet/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/you-dont-need-a-vector-database-yet/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "RAG, Architecture, Cost", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "publisher": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css?v=6">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -30,25 +28,17 @@
     gtag('config', 'G-PFGXN2TVCC');
   </script>
 </head>
-<body class="blog-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="nav scrolled" id="top">
-    <div class="nav-inner container">
-      <a class="brand" href="/" aria-label="Praveendhra Rajkumar, home">
-        <span class="brand-mark" aria-hidden="true">PR</span>
-        <span class="brand-name">Praveendhra Rajkumar</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
       <nav aria-label="Primary">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/#projects">Projects</a></li>
-          <li><a href="/blog/" aria-current="true">Blog</a></li>
+        <ul class="top-links">
           <li><a href="/#experience">Experience</a></li>
-          <li><a href="/#skills">Skills</a></li>
-          <li><a href="/#contact">Contact</a></li>
-          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="/res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+          <li><a href="/#contributions">Contributions</a></li>
+          <li><a class="keep" href="/blog/" aria-current="page">Blog</a></li>
+          <li><a class="keep" href="/#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -98,12 +88,12 @@ def search(q_vec, k=5):
         <h2>Sources</h2>
         <ul class="sources"><li><a href="https://arxiv.org/abs/2401.08281" target="_blank" rel="noopener">The FAISS library (Douze et al.)</a></li><li><a href="https://docs.weaviate.io/weaviate/config-refs/indexing/vector-index" target="_blank" rel="noopener">Weaviate docs: Vector index configuration</a></li><li><a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener">Anthropic: Introducing Contextual Retrieval</a></li></ul>
       </div>
-      <aside class="cta-card glass">
+      <aside class="cta-card">
         <h2>Building something like this?</h2>
         <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="/#contact">Get in touch</a>
-          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </aside>
       <p class="next-post">Next: <a href="/blog/fine-tuning-real-bill-is-the-hosting-meter/">Fine-tuning&#x27;s real bill is the hosting meter</a></p>
@@ -111,7 +101,7 @@ def search(q_vec, k=5):
   </main>
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
       <ul class="footer-links">
         <li><a href="/">Home</a></li>
         <li><a href="/blog/">Blog</a></li>
@@ -120,6 +110,5 @@ def search(q_vec, k=5):
       </ul>
     </div>
   </footer>
-  <script src="/main.js?v=5" defer></script>
 </body>
 </html>

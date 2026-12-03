@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>A coding agent in CI/CD: three permission traps | Praveendhra Rajkumar</title>
+  <meta name="description" content="Wiring GitHub&#x27;s Copilot agent into a pipeline takes more identity and governance thinking than YAML. The token, the ruleset bypass and the review.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="A coding agent in CI/CD: three permission traps | Praveendhra Rajkumar">
+  <meta property="og:description" content="Wiring GitHub&#x27;s Copilot agent into a pipeline takes more identity and governance thinking than YAML. The token, the ruleset bypass and the review.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A coding agent in CI/CD: three permission traps", "description": "Wiring GitHub's Copilot agent into a pipeline takes more identity and governance thinking than YAML. The token, the ruleset bypass and the review.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Agents, CI/CD, Governance", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "publisher": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav scrolled" id="top">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Praveendhra Rajkumar, home">
+        <span class="brand-mark" aria-hidden="true">PR</span>
+        <span class="brand-name">Praveendhra Rajkumar</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/blog/" aria-current="true">Blog</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/#skills">Skills</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li class="nav-cta-item"><a class="btn btn-ghost btn-sm" href="/res/Praveendhra_Rajkumar_CV.pdf" target="_blank" rel="noopener">Résumé <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-02">Dec 2, 2026</time> · 1 min read · Praveendhra Rajkumar</p>
+        <h1>A coding agent in CI/CD: three permission traps</h1>
+        <p class="article-lead">Wiring GitHub&#x27;s Copilot agent into a pipeline takes more identity and governance thinking than YAML. The token, the ruleset bypass and the review.</p>
+        <ul class="chips" aria-label="Topics"><li>Agents</li><li>CI/CD</li><li>Governance</li></ul>
+      </header>
+      <div class="prose">
+<p>I built a workflow where a <code>/ai-cherry-pick</code> comment on a pull request hands the change to GitHub's Copilot coding agent. A GitHub Actions workflow picks up the comment and assigns the agent through the GraphQL API; the agent prepares the change for the target branch and a human reviews the PR. The workflow file was the small part. Three permission questions took the real thought.</p>
+
+<h2>1. Whose token starts the agent?</h2>
+<p>A workflow's built-in <code>GITHUB_TOKEN</code> is deliberately limited: events it creates don't start new workflow runs, and some operations need a real user or app identity. Handing work to an agent usually means a personal access token or a GitHub App. That choice decides whose name sits on the agent's work, so make it on purpose. A GitHub App with narrow permissions ages better than one person's PAT.</p>
+
+<h2>2. Who may bypass the ruleset?</h2>
+<p>The agent's branch has to get past your branch rules. Adding a bypass actor is a governance decision, not a convenience. Scope it to the smallest set of branches, and write down why it exists so the next audit doesn't have to guess.</p>
+
+<h2>3. Who approves the result?</h2>
+<p>GitHub's defaults are sensible, and worth knowing before you fight them:</p>
+<ul>
+<li>If you asked the agent for the pull request, your approval doesn't count toward required reviews. Someone else has to approve.</li>
+<li>Workflows don't run on the agent's pushes until a person with write access clicks <strong>Approve and run workflows</strong>. A repository setting can turn that off; think hard before you do, because workflows can reach secrets.</li>
+<li>The agent pushes to a single branch and can't approve or merge its own pull request.</li>
+</ul>
+
+<h2>The governance view</h2>
+<p>Treat the agent like an outside contributor with a very fast keyboard. Give it its own identity, least privilege, a human approval gate, and an audit trail. If you can't answer "who asked for this change and who approved it" from the PR alone, the setup isn't finished.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations" target="_blank" rel="noopener">GitHub Docs: Risks and mitigations for Copilot cloud agent</a></li><li><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/review-copilot-prs" target="_blank" rel="noopener">GitHub Docs: Reviewing a pull request created by Copilot</a></li><li><a href="https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication" target="_blank" rel="noopener">GitHub Docs: Automatic token authentication</a></li></ul>
+      </div>
+      <aside class="cta-card glass">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="/#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/single-agent-vs-multi-agent/">One agent or two? When multi-agent is worth the tokens</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Praveendhra Rajkumar · Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=5" defer></script>
+</body>
+</html>

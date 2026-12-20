@@ -1,6 +1,6 @@
 # Praveendhra Rajkumar (Pravii)
 
-> DevOps Engineer at Bright Horizons Family Solutions (since June 2024), Greater Boston. Builds AI agents (LangGraph), MCP servers and CI/CD automation on Azure DevOps and GitHub. M.S. Computer Science, UMass Boston. Open to forward deployed and AI platform engineering roles, Boston/Cambridge or remote.
+> DevOps Engineer (since June 2024), Greater Boston. Builds AI agents (LangGraph), MCP servers and CI/CD automation on Azure DevOps and GitHub. M.S. Computer Science, UMass Boston. Open to forward deployed and AI platform engineering roles, Boston/Cambridge or remote.
 
 Base URL: https://portfolio.praveendhra.com/
 

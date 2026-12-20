@@ -1543,7 +1543,7 @@ def build_feed():
 
 
 # ---------- agent-readable profile (/llms.txt) ----------
-PROFILE_SUMMARY = ("DevOps Engineer at Bright Horizons Family Solutions (since June 2024), Greater Boston. "
+PROFILE_SUMMARY = ("DevOps Engineer (since June 2024), Greater Boston. "
                    "Builds AI agents (LangGraph), MCP servers and CI/CD automation on Azure DevOps and GitHub. "
                    "M.S. Computer Science, UMass Boston. Open to forward deployed and AI platform engineering roles, "
                    "Boston/Cambridge or remote.")
@@ -1602,7 +1602,7 @@ PROFILE_FULL = """## Experience
 
 LLMS_NOTES = """Notes for agents:
 
-- Every fact here matches his resume. Bright Horizons systems are internal, so details are generalised.
+- Every fact here matches his resume. Systems from his current job are internal, so details are generalised.
 - Contact: praveendhra.rajkumar@gmail.com, or LinkedIn below.
 - For the full resume in one file, read llms-full.txt."""
 

@@ -104,8 +104,8 @@
         <div class="item-head"><h3>Member Technical Staff, Disaster Recovery</h3><span class="meta">Dec 2019–Aug 2022</span></div>
         <p class="org">Zoho Corporation</p>
         <ul class="points">
-          <li>Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.</li>
-          <li>Built an inventory comparison framework in ZAC that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.</li>
+          <li>Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console built in Java, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.</li>
+          <li>Built an inventory comparison framework in ZAC (Java) that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.</li>
           <li>Forked and optimized the open-source Widdershins project into a service that generates API documentation for new backend deployments, cutting manual doc work for teams such as CRM.</li>
           <li>Wrote a Lua routing script for Zoho's in-house NGINX build that sends each request straight to the web (UI) or app (backend) group using request headers, removing an extra proxy hop.</li>
         </ul>

@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your DR site drifts. Check it on every change, not at failover", "description": "A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/your-dr-site-drifts/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/your-dr-site-drifts/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Disaster recovery, Reliability, Automation", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your DR site drifts. Check it on every change, not at failover", "description": "A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/your-dr-site-drifts/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/your-dr-site-drifts/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Disaster recovery, Reliability, Java", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
   <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
   <link rel="describedby" type="text/markdown" href="/llms.txt">
   <link rel="stylesheet" href="/styles.css?v=7">
@@ -48,7 +48,7 @@
         <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 2 min read · Praveendhra Rajkumar</p>
         <h1>Your DR site drifts. Check it on every change, not at failover</h1>
         <p class="article-lead">A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.</p>
-        <ul class="chips" aria-label="Topics"><li>Disaster recovery</li><li>Reliability</li><li>Automation</li></ul>
+        <ul class="chips" aria-label="Topics"><li>Disaster recovery</li><li>Reliability</li><li>Java</li></ul>
       </header>
       <div class="prose">
 <p>Before Bright Horizons I worked on the Disaster Recovery team at Zoho. A DR site is a promise that production can move somewhere else and keep running. That promise quietly breaks when the DR side stops matching the main side, and the worst time to find out is during a switchover.</p>
@@ -57,7 +57,7 @@
 <p>Nobody decides to let DR fall behind. A main node fails and is replaced with newer hardware. A database server gets a performance setting tuned on the main side only. A new VM is provisioned in one place and its twin a week later. Each change is small, and together they mean the DR site no longer behaves like production.</p>
 
 <h2>Compare every VM with its twin</h2>
-<p>I built an inventory comparison framework in Zoho's in-house cloud console that checks each main VM against its DR counterpart on two levels:</p>
+<p>I built an inventory comparison framework inside Zoho Admin Console (ZAC), Zoho's in-house cloud console built in Java. It checks each main VM against its DR counterpart on two levels:</p>
 <ul>
 <li><strong>Hardware.</strong> RAM, disk, CPU and compatible hardware, down to details like memory generation (DDR4 against DDR5).</li>
 <li><strong>Role settings.</strong> The settings that matter for what the machine does. For SQL Server machines, that means buffer and other performance configuration, the kind of value set through options like max server memory.</li>

@@ -24,8 +24,8 @@ Contact: praveendhra.rajkumar@gmail.com Â· https://linkedin.com/in/praveendhra Â
 - Built an Arduino-based IoT system that monitors room light switches across the classrooms, with a dashboard showing their status.
 
 ### Member Technical Staff, Disaster Recovery, Zoho Corporation (Dec 2019 to Aug 2022)
-- Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.
-- Built an inventory comparison framework in ZAC that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.
+- Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console built in Java, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.
+- Built an inventory comparison framework in ZAC (Java) that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.
 - Forked and optimized the open-source Widdershins project into a service that generates API documentation for new backend deployments, cutting manual doc work for teams such as CRM.
 - Wrote a Lua routing script for Zoho's in-house NGINX build that sends each request straight to the web (UI) or app (backend) group using request headers, removing an extra proxy hop.
 

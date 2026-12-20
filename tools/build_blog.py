@@ -112,7 +112,7 @@ POSTS = [
         "title": "Your DR site drifts. Check it on every change, not at failover",
         "desc": "A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.",
         "date": "2026-12-20",
-        "tags": ["Disaster recovery", "Reliability", "Automation"],
+        "tags": ["Disaster recovery", "Reliability", "Java"],
         "body": """
 <p>Before Bright Horizons I worked on the Disaster Recovery team at Zoho. A DR site is a promise that production can move somewhere else and keep running. That promise quietly breaks when the DR side stops matching the main side, and the worst time to find out is during a switchover.</p>
 
@@ -120,7 +120,7 @@ POSTS = [
 <p>Nobody decides to let DR fall behind. A main node fails and is replaced with newer hardware. A database server gets a performance setting tuned on the main side only. A new VM is provisioned in one place and its twin a week later. Each change is small, and together they mean the DR site no longer behaves like production.</p>
 
 <h2>Compare every VM with its twin</h2>
-<p>I built an inventory comparison framework in Zoho's in-house cloud console that checks each main VM against its DR counterpart on two levels:</p>
+<p>I built an inventory comparison framework inside Zoho Admin Console (ZAC), Zoho's in-house cloud console built in Java. It checks each main VM against its DR counterpart on two levels:</p>
 <ul>
 <li><strong>Hardware.</strong> RAM, disk, CPU and compatible hardware, down to details like memory generation (DDR4 against DDR5).</li>
 <li><strong>Role settings.</strong> The settings that matter for what the machine does. For SQL Server machines, that means buffer and other performance configuration, the kind of value set through options like max server memory.</li>
@@ -890,8 +890,8 @@ PROFILE_FULL = """## Experience
 - Built an Arduino-based IoT system that monitors room light switches across the classrooms, with a dashboard showing their status.
 
 ### Member Technical Staff, Disaster Recovery, Zoho Corporation (Dec 2019 to Aug 2022)
-- Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.
-- Built an inventory comparison framework in ZAC that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.
+- Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console built in Java, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.
+- Built an inventory comparison framework in ZAC (Java) that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.
 - Forked and optimized the open-source Widdershins project into a service that generates API documentation for new backend deployments, cutting manual doc work for teams such as CRM.
 - Wrote a Lua routing script for Zoho's in-house NGINX build that sends each request straight to the web (UI) or app (backend) group using request headers, removing an extra proxy hop.
 

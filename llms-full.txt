@@ -52,7 +52,7 @@ Contact: praveendhra.rajkumar@gmail.com Â· https://linkedin.com/in/praveendhra Â
 - AWS DevOps and Containerized Applications specializations (2025)
 
 ## Skills
-- AI and agents: MCP, LangGraph, RAG, GitHub Copilot
+- AI and agents: AI agents, LLMOps, MCP, LangGraph, RAG, GitHub Copilot
 - DevOps and cloud: CI/CD, Azure DevOps, GitHub Actions, Azure AD (SSO, On-Behalf-Of), Azure API Management, Dynatrace, Power Automate, Firebase App Distribution, NuGet
 - Languages and frameworks: Python, Django, Java, Struts, .NET, Lua, PowerShell
 - Systems: Linux, Windows Server, IIS, NGINX, MySQL/JDBC, Arduino/IoT

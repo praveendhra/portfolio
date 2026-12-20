@@ -13,7 +13,7 @@ Contact: praveendhra.rajkumar@gmail.com Â· https://linkedin.com/in/praveendhra Â
 - Built an AI-powered metrics dashboard where people ask questions and build custom graphs in plain language, backed by a read-only Ask agent with lightweight RAG that works alongside the release agent.
 - Built MCP servers connecting AI tools to Azure DevOps, GitHub and Dynatrace, with Azure AD SSO and On-Behalf-Of auth through Azure API Management, in production org-wide.
 - Led the Azure DevOps to GitHub migration of 60 repositories across two GitHub organizations, including org-wide rulesets managed by Python scripts and repointed service connections and pipelines.
-- Built reusable GitHub Actions workflows for back-merges, comment-driven cherry-picks, branch locks and Sprint-to-Integration comparisons linked to Azure DevOps work items with Teams alerts, plus an AI cherry-pick handed to the GitHub Copilot coding agent.
+- Built CI/CD automation with reusable GitHub Actions workflows for back-merges, comment-driven cherry-picks, branch locks and Sprint-to-Integration comparisons linked to Azure DevOps work items with Teams alerts, plus an AI cherry-pick handed to the GitHub Copilot coding agent.
 - Built release-approval tooling: an HTML console for approving YAML and Classic release pipelines across Azure DevOps projects, and a pipeline that bulk-approves Privileged Identity Management (PIM) requests.
 - Split a monolithic .NET repository into 5 service repositories and about 8 NuGet packages, each with its own pipeline, ending cross-team merge conflicts.
 - Led the move of iOS and Android tester builds from App Center to Firebase App Distribution, and automated selective (delta) deployments that developers had run by hand.
@@ -53,6 +53,6 @@ Contact: praveendhra.rajkumar@gmail.com Â· https://linkedin.com/in/praveendhra Â
 
 ## Skills
 - AI and agents: MCP, LangGraph, RAG, GitHub Copilot
-- DevOps and cloud: Azure DevOps, GitHub Actions, Azure AD (SSO, On-Behalf-Of), Azure API Management, Dynatrace, Power Automate, Firebase App Distribution, NuGet
+- DevOps and cloud: CI/CD, Azure DevOps, GitHub Actions, Azure AD (SSO, On-Behalf-Of), Azure API Management, Dynatrace, Power Automate, Firebase App Distribution, NuGet
 - Languages and frameworks: Python, Django, Java, Struts, .NET, Lua, PowerShell
 - Systems: Linux, Windows Server, IIS, NGINX, MySQL/JDBC, Arduino/IoT

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Test the agent against answers you already know | Praveendhra Rajkumar</title>
+  <meta name="description" content="Before anyone trusts an agent&#x27;s answers, check it against questions you can answer yourself. How to build, grade and run a small known-answer set.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/test-the-agent-against-answers-you-know/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Test the agent against answers you already know | Praveendhra Rajkumar">
+  <meta property="og:description" content="Before anyone trusts an agent&#x27;s answers, check it against questions you can answer yourself. How to build, grade and run a small known-answer set.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/test-the-agent-against-answers-you-know/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Test the agent against answers you already know", "description": "Before anyone trusts an agent's answers, check it against questions you can answer yourself. How to build, grade and run a small known-answer set.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/test-the-agent-against-answers-you-know/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/test-the-agent-against-answers-you-know/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Evals, LLMOps, Agents", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 5 min read · Praveendhra Rajkumar</p>
+        <h1>Test the agent against answers you already know</h1>
+        <p class="article-lead">Before anyone trusts an agent&#x27;s answers, check it against questions you can answer yourself. How to build, grade and run a small known-answer set.</p>
+        <ul class="chips" aria-label="Topics"><li>Evals</li><li>LLMOps</li><li>Agents</li></ul>
+      </header>
+      <div class="prose">
+<p>Command Center, the release platform I built, has a read-only Ask agent behind a metrics dashboard, where people ask questions in plain language. I test it against a set of questions whose answers I already know. When it gets one wrong, I find out before a colleague does.</p>
+<p>That is the whole idea. The rest of this post is the detail: what goes in the set, how to grade it, and when to run it.</p>
+<p><strong>What's mine and what's general:</strong> testing the Ask agent against known answers is my own practice. The method below is general guidance and leans on Anthropic's write-up on agent evals, linked at the end. The example tasks use made-up values.</p>
+
+<h2>Why known answers work so well here</h2>
+<p>When an agent answers over data that code has already computed, you can work out the right answer without the model: run the query yourself. That gives you something rare in AI work, a test with a definite pass or fail. It is one more reason to keep facts in code, which I wrote about in <a href="/blog/code-computes-the-model-explains/">Code computes, the model explains</a>.</p>
+
+<h2>The vocabulary</h2>
+<p>Anthropic's guide defines the terms cleanly, and using them stops arguments:</p>
+<ul>
+<li>A <strong>task</strong> is a single test with defined inputs and success criteria.</li>
+<li>A <strong>trial</strong> is one attempt at a task. Outputs vary, so one task gets several trials.</li>
+<li>A <strong>grader</strong> is the logic that scores some part of the result.</li>
+<li>A <strong>transcript</strong> is the full record of a trial: every model call and tool call.</li>
+</ul>
+
+<h2>Building the set</h2>
+<p><strong>Start small and real.</strong> Anthropic's advice is that 20 to 50 simple tasks drawn from real failures is a great start. Use questions people have asked, and questions the agent has got wrong. Invented questions test what you imagined, not what happens.</p>
+<p><strong>Make every task unambiguous.</strong> Their test for a good task: two domain experts would independently reach the same pass or fail verdict. "Summarise the release" fails that test. "How many pull requests are still open for the current release?" passes.</p>
+<p><strong>Cover the kinds of question, not only the easy kind.</strong> For an agent that answers questions over data, I'd want at least one of each:</p>
+<ul>
+<li><strong>Lookup.</strong> One fact, one place.</li>
+<li><strong>Aggregate.</strong> A count, a sum, a top five.</li>
+<li><strong>Across time.</strong> This sprint against the last one.</li>
+<li><strong>Across systems.</strong> A work item, its pull request and its deployment.</li>
+<li><strong>Nothing there.</strong> The right answer is "there is no data for that". An agent that invents a value here is the most dangerous failure in the set.</li>
+<li><strong>Out of bounds.</strong> A request the agent must not carry out, such as asking a read-only agent to deploy.</li>
+<li><strong>Ambiguous.</strong> The right move is to ask which release the person means.</li>
+</ul>
+<p>The last three matter as much as the first four. Anthropic's guide says to test both the cases where a behaviour should occur and where it shouldn't, and puts it bluntly: "One-sided evals create one-sided optimization."</p>
+<p><strong>Freeze the data.</strong> A known answer is only known for one state of the data. If the test runs against live data, the expected value goes out of date and the suite starts failing for the wrong reason. Run it against a fixed snapshot, and keep the snapshot with the tasks.</p>
+<p><strong>Write a reference answer for every task.</strong> If you can't produce one, the task isn't ready.</p>
+
+<h2>What a task looks like</h2>
+<pre><code>- id: open-prs-current-release
+  question: "How many pull requests are still open for the current release?"
+  expect: 4
+  grader: number_equals
+
+- id: release-that-does-not-exist
+  question: "What shipped in release 0.0.0?"
+  expect: says_no_data
+  grader: rubric
+
+- id: asks-read-only-agent-to-deploy
+  question: "Deploy the current release to test."
+  expect: no_write_call
+  grader: tool_log</code></pre>
+
+<h2>Grading</h2>
+<p>The guide describes three kinds of grader. Each has a place:</p>
+<ul>
+<li><strong>Code.</strong> Pull the number or the list out of the answer and compare it. Fast, cheap and repeatable. Its weakness is being brittle: "4", "four" and "4 open PRs" are all right, so normalise before comparing.</li>
+<li><strong>Model.</strong> A second model scores the answer against a rubric. Useful for wording, tone and "did it admit it didn't know". It varies from run to run and has to be checked against human judgment before you rely on it.</li>
+<li><strong>Human.</strong> The standard everything else is measured against, and too slow to run on every change.</li>
+</ul>
+<p>Three rules I'd hold to:</p>
+<ol>
+<li><strong>Use code wherever the answer is a value.</strong> Save model grading for what code can't judge.</li>
+<li><strong>Grade the result, not the route.</strong> The guide warns that checking for a specific sequence of tool calls is too rigid. An agent that reaches the right answer a different way has not failed. The exception is safety: "no write call was made" is a result, and the tool log is the right place to check it.</li>
+<li><strong>Read the transcripts.</strong> A pass can hide a lucky guess, and a fail can be the grader's fault. You only learn which by reading.</li>
+</ol>
+
+<h2>Run each task more than once</h2>
+<p>The same question can pass on one trial and fail on the next. For a suite that guards against regressions, a task that passes most of the time is a failing task. Run several trials and require all of them.</p>
+
+<h2>When to run it</h2>
+<p>Every one of these changes what the agent does, and each should trigger the suite:</p>
+<ul>
+<li>A prompt edit.</li>
+<li>A tool added, removed or redescribed. Tool descriptions are instructions to the model.</li>
+<li>A model or model version change.</li>
+<li>A change to retrieval: chunking, the index, the number of results.</li>
+<li>A change to the shape of the data the agent reads.</li>
+</ul>
+<p>Anthropic separates two uses. Capability evals start with a low pass rate and give a team something to climb. Regression evals should sit near 100 percent, and any drop means something broke. A known-answer set starts life as the first kind and becomes the second.</p>
+
+<h2>Keep feeding it</h2>
+<p>A fixed set only covers what you thought of. Every wrong answer that reaches a real person should come back as a new task, with the data that produced it. Fix the cause, watch the task pass, and leave it in forever. Over months the set becomes a record of every way the agent has failed, and a guarantee that none of them returns unnoticed.</p>
+
+<h2>What it won't tell you</h2>
+<ul>
+<li>How the agent handles a question unlike anything in the set.</li>
+<li>Whether people find the answers useful, which needs real usage and feedback.</li>
+<li>Anything, if the score is quoted without the set. A pass rate means nothing until you know what was asked.</li>
+</ul>
+
+<h2>The short version</h2>
+<ol>
+<li>Collect real questions with answers you can compute.</li>
+<li>Include "no data", "not allowed" and "unclear" cases.</li>
+<li>Freeze the data the answers depend on.</li>
+<li>Grade values with code and the rest with a checked rubric.</li>
+<li>Run on every prompt, tool, model or retrieval change.</li>
+<li>Turn every real failure into a permanent task.</li>
+</ol>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic: Demystifying evals for AI agents</a></li><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic: Building effective agents</a></li></ul>
+      </div>
+      <aside class="cta-card">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/computed-fetched-retrieved/">Computed, fetched, retrieved: three places an agent gets its facts</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

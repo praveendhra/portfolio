@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Computed, fetched, retrieved: three places an agent gets its facts | Praveendhra Rajkumar</title>
+  <meta name="description" content="RAG is one of three ways to put facts in front of a model. When to precompute, when to call a live API as the user, and when retrieval earns its place.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/computed-fetched-retrieved/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Computed, fetched, retrieved: three places an agent gets its facts | Praveendhra Rajkumar">
+  <meta property="og:description" content="RAG is one of three ways to put facts in front of a model. When to precompute, when to call a live API as the user, and when retrieval earns its place.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/computed-fetched-retrieved/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Computed, fetched, retrieved: three places an agent gets its facts", "description": "RAG is one of three ways to put facts in front of a model. When to precompute, when to call a live API as the user, and when retrieval earns its place.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/computed-fetched-retrieved/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/computed-fetched-retrieved/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Architecture, RAG, MCP", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 6 min read · Praveendhra Rajkumar</p>
+        <h1>Computed, fetched, retrieved: three places an agent gets its facts</h1>
+        <p class="article-lead">RAG is one of three ways to put facts in front of a model. When to precompute, when to call a live API as the user, and when retrieval earns its place.</p>
+        <ul class="chips" aria-label="Topics"><li>Architecture</li><li>RAG</li><li>MCP</li></ul>
+      </header>
+      <div class="prose">
+<p>"Should we use RAG?" is usually the wrong first question. A model answers from whatever is in its context, and there are three different ways to put a fact there. I've built all three:</p>
+<ul>
+<li><strong>Computed.</strong> In Command Center, my release platform, a collector reads the GitHub and Azure DevOps APIs on a schedule and works out release facts ahead of time. The agents read the results.</li>
+<li><strong>Fetched.</strong> My MCP servers call Azure DevOps, GitHub and Dynatrace live, at question time, as the engineer who asked.</li>
+<li><strong>Retrieved.</strong> Command Center's Ask agent uses lightweight RAG over a JSON-backed vector store.</li>
+</ul>
+<p>Each one suits a different kind of fact. Trouble starts when one lane is asked to carry everything.</p>
+<p><strong>What's mine and what's general:</strong> the three systems above are my own work. The comparison and the rules that follow are general guidance, with sources at the end.</p>
+<figure class="diagram">
+<svg viewBox="0 0 760 230" role="img" aria-label="Computed, fetched and retrieved facts all arrive in the same context window before the answer" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="13">
+<defs><marker id="cf1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b82"/></marker></defs>
+<g fill="none" stroke="#5b6b82" stroke-width="1.25">
+<path d="M280 45L358 92" marker-end="url(#cf1)"/><path d="M280 115H358" marker-end="url(#cf1)"/><path d="M280 185L358 138" marker-end="url(#cf1)"/><path d="M540 115H598" marker-end="url(#cf1)"/>
+<rect x="20" y="20" width="260" height="50" rx="8"/><rect x="20" y="90" width="260" height="50" rx="8"/><rect x="20" y="160" width="260" height="50" rx="8"/><rect x="600" y="90" width="140" height="50" rx="8"/>
+</g>
+<rect x="360" y="70" width="180" height="90" rx="8" fill="rgba(15,107,69,0.12)" stroke="#0f6b45" stroke-width="2"/>
+<g fill="#16181d" text-anchor="middle" font-weight="700">
+<text x="150" y="42">Computed</text><text x="150" y="112">Fetched</text><text x="150" y="182">Retrieved</text><text x="450" y="108">Context window</text><text x="670" y="120">Answer</text>
+</g>
+<g fill="#50555f" font-size="11.5" text-anchor="middle">
+<text x="150" y="59">by code, ahead of time</text><text x="150" y="129">live API call, as the user</text><text x="150" y="199">search over text</text>
+<text x="450" y="128">small, and every fact</text><text x="450" y="144">carries source and time</text>
+</g>
+</svg>
+<figcaption>Three lanes in, one finite space. Choose the lane by the kind of fact.</figcaption>
+</figure>
+
+<h2>Lane 1: computed</h2>
+<p><strong>What belongs here:</strong> facts that follow from rules and need data from more than one system. Which pipelines a release must deploy. Which hotfixes still need a back-merge. How a work item travelled to production.</p>
+<ul>
+<li><strong>Freshness:</strong> as old as the last run. Store the time and show it.</li>
+<li><strong>Cost per question:</strong> low. The work was done once, for everyone.</li>
+<li><strong>How it fails:</strong> it goes stale without saying so. An answer that is correct as of this morning and presented as current is a wrong answer.</li>
+<li><strong>Permissions:</strong> this is the trap. You have made a new copy of the data, and the source systems no longer guard it. If the sources show different things to different people, either the copy holds only what everyone may see, or the copy needs access rules of its own.</li>
+</ul>
+
+<h2>Lane 2: fetched</h2>
+<p><strong>What belongs here:</strong> facts that live in a system of record, change by the minute, or depend on who is asking. The current state of a pull request. An error trend right now. Anything a person might not be allowed to see.</p>
+<ul>
+<li><strong>Freshness:</strong> live.</li>
+<li><strong>Cost per question:</strong> a network call each time, plus the tokens of whatever comes back.</li>
+<li><strong>How it fails:</strong> slowly or loudly. Rate limits, timeouts, and responses large enough to bury the useful part.</li>
+<li><strong>Permissions:</strong> the strongest of the three, if the call is made as the user. My MCP servers exchange the engineer's sign-in for a separate token per API with On-Behalf-Of, so a result can only contain what that engineer is allowed to see. The source system stays the authority.</li>
+</ul>
+<p>Two design rules make this lane work:</p>
+<ol>
+<li><strong>Shape the response for a model.</strong> Raw API payloads are written for programs. Return the fields that answer the question, filtered and paged. Anthropic's context engineering guide describes agents that hold lightweight identifiers and load data only when they need it, and calls the approach "just in time". A tool that returns ten useful lines and an ID for more follows that advice. A tool that returns four thousand lines of JSON does not.</li>
+<li><strong>Keep the tool set small.</strong> The same guide says that if a human engineer can't say for certain which tool fits a situation, an agent can't be expected to do better. I wrote about the limit in <a href="/blog/128-tools-is-a-cliff/">128 tools is a cliff, not a budget</a>.</li>
+</ol>
+
+<h2>Lane 3: retrieved</h2>
+<p><strong>What belongs here:</strong> prose that changes slowly, where the question won't use the same words as the answer. Documentation, runbooks, decisions and the reasons behind them.</p>
+<ul>
+<li><strong>Freshness:</strong> as old as the last time the text was indexed.</li>
+<li><strong>Cost per question:</strong> an embedding and a search. Small.</li>
+<li><strong>How it fails:</strong> quietly. It returns a passage that sounds right and is about something else, or one that was true last year. The model then answers with confidence.</li>
+<li><strong>Permissions:</strong> none, unless you store who may see each chunk and filter on it.</li>
+</ul>
+<p>At the size of a small corpus, the store can be very plain. Mine is a JSON file, and I explained why in <a href="/blog/you-dont-need-a-vector-database-yet/">You don't need a vector database (yet)</a>.</p>
+
+<h2>Choosing a lane</h2>
+<p>Take one kind of fact at a time and ask, in this order:</p>
+<ol>
+<li><strong>Does it depend on who is asking, or change faster than you could refresh a copy?</strong> Fetch it, as the user.</li>
+<li><strong>Is it a number, a list or a status that follows from rules?</strong> Compute it in code.</li>
+<li><strong>Is it written explanation?</strong> Retrieve it.</li>
+</ol>
+<p>Some worked examples:</p>
+<ul>
+<li>"Is this pull request approved?" Changes by the minute. <strong>Fetched.</strong></li>
+<li>"Which pipelines does this release need?" A rule over a diff. <strong>Computed.</strong></li>
+<li>"Why do we lock the branch before a release?" A written reason. <strong>Retrieved.</strong></li>
+<li>"How many errors did the service log in the last hour?" Live and numeric. <strong>Fetched</strong>, with the counting done by the monitoring system, not by the model.</li>
+</ul>
+
+<h2>The common mistakes</h2>
+<ul>
+<li><strong>Retrieval over data that is really a table.</strong> Embedding rows of numbers and hoping similarity search finds the right ones. A query would be exact. This belongs in the computed or fetched lane.</li>
+<li><strong>Fetching what could be computed once.</strong> Having the agent make twenty live calls and join the results on every question. Slow, expensive, and the same answer for everyone.</li>
+<li><strong>Computing what is private.</strong> Collecting per-user data into one shared store, then serving it to anyone who asks.</li>
+<li><strong>Retrieving what is live.</strong> Indexing status pages or ticket states. The index is out of date as soon as it is built.</li>
+</ul>
+
+<h2>One owner per fact</h2>
+<p>If the same fact can arrive by two lanes, one day they will disagree: an indexed document says the release process has four steps, and the computed data shows five. The model will pick one and won't mention the other.</p>
+<p>So name the lane for each kind of fact and keep it out of the others. Where overlap can't be avoided, decide the order up front. Mine would be: live beats computed, and computed beats retrieved. State that order where the model can see it, in the system prompt and in the tool descriptions.</p>
+
+<h2>Whatever the lane, the budget is shared</h2>
+<p>All three lanes empty into the same context window. Anthropic's guide treats context as a finite resource with diminishing returns and sets the target as the smallest possible set of high-signal tokens. In practice:</p>
+<ul>
+<li>Return five good passages, not twenty.</li>
+<li>Return the computed answer, not the rows it came from.</li>
+<li>Return the fields that matter from an API, not the whole object.</li>
+</ul>
+<p>The guide also notes that the most effective agents may use a hybrid: some context loaded up front for speed, and the rest fetched when needed. The three lanes split the same way. Computed and retrieved facts are cheap to load early. Fetched facts can wait for the question.</p>
+
+<h2>Send the label with the fact</h2>
+<p>Every fact should reach the model with its source and its time: "from Azure DevOps, live", "computed at 2:00 PM", "from the release runbook, last updated in March". Then the answer can say where it came from, a person approving an action can judge what it rests on, and a test can tell a stale answer from a wrong one. The approval side of that is in <a href="/blog/designing-the-approval-gate/">The approval gate is the product</a>.</p>
+
+<h2>The short version</h2>
+<ol>
+<li>List the kinds of fact the system needs.</li>
+<li>Give each one a lane: computed, fetched or retrieved.</li>
+<li>Fetch as the user, so permissions stay with the source.</li>
+<li>Keep one owner per fact, and an order for conflicts.</li>
+<li>Send source and time with every fact.</li>
+</ol>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic: Effective context engineering for AI agents</a></li><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic: Building effective agents</a></li></ul>
+      </div>
+      <aside class="cta-card">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/azure-devops-to-github-the-repos-are-the-easy-part/">Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

@@ -23,6 +23,12 @@ Notes for agents:
 
 ## Writing
 
+- [How I design an AI system: eight questions before the first prompt](blog/how-i-design-an-ai-system/): The model is the last thing I choose. Eight questions on actions, facts, identity, state, approval and evals that shape an AI system's architecture.
+- [Code computes, the model explains: where to draw the line in an agent](blog/code-computes-the-model-explains/): An agent that guesses a fact your code could compute will be wrong on the day it matters. How I split work between deterministic code and the model.
+- [The approval gate is the product: human-in-the-loop for agents that act](blog/designing-the-approval-gate/): An agent that can start a pipeline needs a person in the loop. What the approver must see, how a run pauses and resumes, and why retries need idempotency.
+- [Split agents by what they can do, not by what they know](blog/split-agents-by-what-they-can-do/): Command Center has a read-only Ask agent and a release agent that can propose actions. Why the line between agents should be a permission boundary.
+- [Test the agent against answers you already know](blog/test-the-agent-against-answers-you-know/): Before anyone trusts an agent's answers, check it against questions you can answer yourself. How to build, grade and run a small known-answer set.
+- [Computed, fetched, retrieved: three places an agent gets its facts](blog/computed-fetched-retrieved/): RAG is one of three ways to put facts in front of a model. When to precompute, when to call a live API as the user, and when retrieval earns its place.
 - [Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part](blog/azure-devops-to-github-the-repos-are-the-easy-part/): Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.
 - [Splitting a .NET monolith into packages ended our merge conflicts](blog/splitting-a-dotnet-monolith-into-packages/): One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.
 - [Your DR site drifts. Check it on every change, not at failover](blog/your-dr-site-drifts/): A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.

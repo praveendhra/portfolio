@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How I design an AI system: eight questions before the first prompt | Praveendhra Rajkumar</title>
+  <meta name="description" content="The model is the last thing I choose. Eight questions on actions, facts, identity, state, approval and evals that shape an AI system&#x27;s architecture.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/how-i-design-an-ai-system/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="How I design an AI system: eight questions before the first prompt | Praveendhra Rajkumar">
+  <meta property="og:description" content="The model is the last thing I choose. Eight questions on actions, facts, identity, state, approval and evals that shape an AI system&#x27;s architecture.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/how-i-design-an-ai-system/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How I design an AI system: eight questions before the first prompt", "description": "The model is the last thing I choose. Eight questions on actions, facts, identity, state, approval and evals that shape an AI system's architecture.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/how-i-design-an-ai-system/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/how-i-design-an-ai-system/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Architecture, Agents, Design", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 6 min read · Praveendhra Rajkumar</p>
+        <h1>How I design an AI system: eight questions before the first prompt</h1>
+        <p class="article-lead">The model is the last thing I choose. Eight questions on actions, facts, identity, state, approval and evals that shape an AI system&#x27;s architecture.</p>
+        <ul class="chips" aria-label="Topics"><li>Architecture</li><li>Agents</li><li>Design</li></ul>
+      </header>
+      <div class="prose">
+<p>Most AI projects start with a model and a prompt. The two systems I've built at work started with a different question: what is this thing allowed to do, and for whom?</p>
+<p>One is a set of MCP servers that let an engineer's AI agent reach Azure DevOps, GitHub and Dynatrace as that engineer. The other is Command Center, a multi-agent platform on LangGraph that tracks every pull request and feature to its sprint release. Building them taught me that the model is the last thing to choose. These are the eight questions I answer first, in this order.</p>
+<p><strong>What's mine and what's general:</strong> the examples from the MCP servers and Command Center are my own work. The method around them is how I'd approach any AI system, and the sources are at the end.</p>
+
+<h2>1. What can a person do after this runs?</h2>
+<p>Write one sentence: "After this runs, a person can ___." For Command Center the sentence is: a person can see which pipelines a release must deploy, and can ask for that deployment in plain language.</p>
+<p>If you can't finish the sentence, you have a demo. If you can, list every action hiding behind it and label each one:</p>
+<ul>
+<li><strong>Read.</strong> Look something up and report it.</li>
+<li><strong>Propose.</strong> Prepare a change for someone to approve.</li>
+<li><strong>Act.</strong> Change something in a real system.</li>
+</ul>
+<p>Every later answer depends on these labels. Most of the risk, and most of the design work, sits in the last two.</p>
+
+<h2>2. Which steps need a model at all?</h2>
+<p>Anthropic's guide to building agents separates two shapes. Workflows are "systems where LLMs and tools are orchestrated through predefined code paths". Agents are systems where the model directs its own process and its own tool use. Their advice is to find the simplest solution possible and only add complexity when needed. I treat that as a ladder:</p>
+<ol>
+<li><strong>Plain code.</strong> No model. Rules, queries, diffs.</li>
+<li><strong>One model call.</strong> Language in, language or a small structured answer out.</li>
+<li><strong>A workflow.</strong> Several model calls on a path that code controls.</li>
+<li><strong>An agent.</strong> The model picks the next step and the next tool.</li>
+</ol>
+<p>Climb a rung only when the one below fails on real examples. In Command Center, working out which pipelines a release needs is rung one: code reads the git diff and the pipeline triggers. The model's job starts where language starts, in understanding a request and explaining a result. I wrote that split up in <a href="/blog/code-computes-the-model-explains/">Code computes, the model explains</a>.</p>
+
+<h2>3. Where does each fact come from?</h2>
+<p>A model only knows what you put in front of it. I've used three ways to do that, and each suits a different kind of fact:</p>
+<ul>
+<li><strong>Computed.</strong> Code works the fact out ahead of time and stores it.</li>
+<li><strong>Fetched.</strong> A tool calls a live API at question time.</li>
+<li><strong>Retrieved.</strong> A search over text returns the passages that look relevant.</li>
+</ul>
+<p>Give every kind of fact one owner. If the same fact can arrive two ways, sooner or later the two will disagree and the model will pick one without telling you. More in <a href="/blog/computed-fetched-retrieved/">Computed, fetched, retrieved</a>.</p>
+
+<h2>4. Who is the system acting as?</h2>
+<p>Decide this before you write a single tool, because it is painful to retrofit. A shared service account wired into ten tools is a rewrite.</p>
+<p>My MCP servers act as the person asking. The engineer signs in once through Azure AD. For each downstream system the server runs an On-Behalf-Of exchange and gets a separate token for that API, and it never forwards the token it received. AD security groups decide who can reach the tools at all. The result is a property I can state in one line: the agent can never see or change more than the person can. The details are in <a href="/blog/mcp-server-never-forward-user-token/">Your MCP server should never forward the user's token</a>.</p>
+
+<h2>5. What can it touch, and what happens when it's wrong?</h2>
+<p>Assume the model will be wrong sometimes, or will read text that tries to steer it. OWASP's Top 10 for LLM applications calls the resulting damage Excessive Agency and gives three root causes: excessive functionality, excessive permissions and excessive autonomy. That gives three questions for every tool:</p>
+<ul>
+<li>Does the system need this tool at all, and does the tool do more than the job needs?</li>
+<li>Are the credentials behind it as narrow as the job?</li>
+<li>Can it run without anyone checking?</li>
+</ul>
+<p>Command Center answers them with two agents. The Ask agent can only read. The release agent can propose actions. The question-answering path has no way to start anything. I explain why in <a href="/blog/split-agents-by-what-they-can-do/">Split agents by what they can do, not by what they know</a>.</p>
+
+<h2>6. Where does a person step in?</h2>
+<p>Not everywhere. A system that asks permission for everything trains people to click yes. Gate by two things: whether the action can be undone, and who it reaches. A read needs no gate. A change that reaches other people or a shared environment does.</p>
+<p>In Command Center a request becomes a pipeline run only after a human approves it. That pause deserves more design thought than any prompt. See <a href="/blog/designing-the-approval-gate/">The approval gate is the product</a>.</p>
+
+<h2>7. What has to be remembered, and where?</h2>
+<p>There are three kinds of state, and each needs a home chosen on purpose:</p>
+<ul>
+<li><strong>The conversation.</strong> What was asked and answered in this session.</li>
+<li><strong>A run in progress.</strong> A paused approval has to survive a restart and an hour's wait.</li>
+<li><strong>Long-lived facts.</strong> Anything that should still be true next week.</li>
+</ul>
+<p>None of those homes is the context window. Anthropic's context engineering guide treats context as a finite resource with diminishing returns, and sets the goal as the smallest possible set of high-signal tokens for the step at hand. So state lives outside the model, and each step gets only the slice it needs.</p>
+
+<h2>8. How will I know it still works next month?</h2>
+<ul>
+<li><strong>Known answers.</strong> I test Command Center's Ask agent against questions whose answers I already know. The method is in <a href="/blog/test-the-agent-against-answers-you-know/">Test the agent against answers you already know</a>.</li>
+<li><strong>Traces.</strong> One request should be easy to follow across every model call and tool call it caused.</li>
+<li><strong>Cost.</strong> Tokens and time per request are measured, not guessed.</li>
+</ul>
+<p>A model upgrade, a reworded tool description and a changed prompt are all deployments. They should pass the same checks as a code change.</p>
+
+<h2>The picture the answers draw</h2>
+<figure class="diagram">
+<svg viewBox="0 0 760 310" role="img" aria-label="Five layers of an AI system, from people down to systems of record, with evals and traces alongside" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="13">
+<defs><marker id="dz1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b82"/></marker></defs>
+<g fill="none" stroke="#5b6b82" stroke-width="1.25">
+<path d="M300 64V74" marker-end="url(#dz1)"/><path d="M300 120V130" marker-end="url(#dz1)"/><path d="M300 176V186" marker-end="url(#dz1)"/><path d="M300 232V242" marker-end="url(#dz1)"/>
+<rect x="20" y="20" width="560" height="44" rx="8"/><rect x="20" y="76" width="560" height="44" rx="8"/><rect x="20" y="188" width="560" height="44" rx="8"/><rect x="20" y="244" width="560" height="44" rx="8"/>
+<rect x="610" y="20" width="130" height="268" rx="8"/>
+</g>
+<rect x="20" y="132" width="560" height="44" rx="8" fill="rgba(15,107,69,0.12)" stroke="#0f6b45" stroke-width="2"/>
+<g fill="#16181d" font-weight="700">
+<text x="36" y="47">People</text><text x="36" y="103">Agent</text><text x="36" y="159">Control</text><text x="36" y="215">Facts</text><text x="36" y="271">Systems of record</text>
+<text x="675" y="150" text-anchor="middle">Evals</text><text x="675" y="168" text-anchor="middle">and traces</text>
+</g>
+<g fill="#50555f" font-size="12" text-anchor="end">
+<text x="564" y="47">chat, dashboard, editor</text><text x="564" y="103">model, prompt, tools</text><text x="564" y="159">identity, permissions, approval</text><text x="564" y="215">computed, fetched, retrieved</text><text x="564" y="271">GitHub, Azure DevOps, Dynatrace</text>
+</g>
+</svg>
+<figcaption>Requests travel down. The control layer is code, and it sits between the model and everything real.</figcaption>
+</figure>
+<p>Most of the design time belongs in the highlighted layer, and none of it is prompt writing. Identity, permissions and approvals are enforced by code and by the systems underneath. A sentence in a prompt asking the model to behave is not a control.</p>
+
+<h2>A one-page design note</h2>
+<p>Before any code, I'd fill this in:</p>
+<pre><code>System:
+After this runs, a person can:
+Actions (read / propose / act):
+Steps that need a model, and why code can't do them:
+Facts and their source (computed / fetched / retrieved):
+Acts as (whose identity, how tokens are obtained):
+Tools (read or write, reversible or not, who is affected):
+Approval points (who approves, what they see):
+State (conversation / run / long-lived, and where each lives):
+Evals (questions with known answers, how they are graded):
+Cost and latency budget per request:</code></pre>
+<p>A blank line is the next thing to design. Notice that the model isn't on the page. By the time the rest is filled in, picking one is the easy part.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic: Building effective agents</a></li><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications: LLM06:2025 Excessive Agency</a></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic: Effective context engineering for AI agents</a></li><li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic: Demystifying evals for AI agents</a></li></ul>
+      </div>
+      <aside class="cta-card">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/code-computes-the-model-explains/">Code computes, the model explains: where to draw the line in an agent</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

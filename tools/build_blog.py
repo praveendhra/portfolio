@@ -787,7 +787,7 @@ graph.invoke(Command(resume=True), config=config, version="v2")</code></pre>
         "date": "2026-12-20",
         "tags": ["Disaster recovery", "Reliability", "Java"],
         "body": """
-<p>Before Bright Horizons I worked on the Disaster Recovery team at Zoho. A DR site is a promise that production can move somewhere else and keep running. That promise quietly breaks when the DR side stops matching the main side, and the worst time to find out is during a switchover.</p>
+<p>Before my current role I worked on the Disaster Recovery team at Zoho. A DR site is a promise that production can move somewhere else and keep running. That promise quietly breaks when the DR side stops matching the main side, and the worst time to find out is during a switchover.</p>
 
 <h2>How drift creeps in</h2>
 <p>Nobody decides to let DR fall behind. A main node fails and is replaced with newer hardware. A database server gets a performance setting tuned on the main side only. A new VM is provisioned in one place and its twin a week later. Each change is small, and together they mean the DR site no longer behaves like production.</p>
@@ -1346,7 +1346,7 @@ WORK = [
 <h2>Summary</h2>
 <ul>
 <li><strong>What:</strong> MCP servers that give an engineer's AI agent one authenticated path into GitHub, Azure DevOps and Dynatrace.</li>
-<li><strong>My role:</strong> I built them at Bright Horizons, including the sign-in and token exchange.</li>
+<li><strong>My role:</strong> I built them at work, including the sign-in and token exchange.</li>
 <li><strong>Status:</strong> in production, in use across the org.</li>
 </ul>
 
@@ -1385,7 +1385,7 @@ WORK = [
 <h2>Summary</h2>
 <ul>
 <li><strong>What:</strong> a <code>/ai-cherry-pick</code> comment on a pull request hands the change to the GitHub Copilot coding agent, which prepares it for the target branch.</li>
-<li><strong>My role:</strong> I built the workflow at Bright Horizons as part of moving an engineering org from Azure DevOps to GitHub.</li>
+<li><strong>My role:</strong> I built the workflow at work as part of moving an engineering org from Azure DevOps to GitHub.</li>
 </ul>
 
 <h2>Context</h2>
@@ -1422,7 +1422,7 @@ WORK = [
 <h2>Summary</h2>
 <ul>
 <li><strong>What:</strong> an agentic automation platform that tracks every pull request and feature through the branching strategy to each sprint's release, with two LangGraph agents on top of its data.</li>
-<li><strong>My role:</strong> I built it at Bright Horizons.</li>
+<li><strong>My role:</strong> I built it at work.</li>
 </ul>
 
 <h2>Context</h2>
@@ -1484,7 +1484,7 @@ def build_work(w):
     main = f"""    <article class="container article">
       <p class="crumbs"><a href="/#work">← All work</a></p>
       <header class="article-head">
-        <p class="post-meta">Case study · Bright Horizons</p>
+        <p class="post-meta">Case study</p>
         <h1>{esc(w['title'])}</h1>
         <p class="article-lead">{esc(w['desc'].split(': ', 1)[1])}</p>
         {tags_html(w['tags'])}

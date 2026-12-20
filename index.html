@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
   <meta property="og:type" content="profile">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","@id":"https://portfolio.praveendhra.com/#me","name":"Praveendhra Rajkumar","alternateName":"Pravii","description":"DevOps engineer building production MCP servers, multi-agent workflows and LLM tooling.","url":"https://portfolio.praveendhra.com/","image":"https://portfolio.praveendhra.com/res/profile.jpg","jobTitle":"DevOps Engineer","worksFor":{"@type":"Organization","name":"Bright Horizons"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Massachusetts Boston"},{"@type":"CollegeOrUniversity","name":"Anna University"}],"address":{"@type":"PostalAddress","addressRegion":"MA","addressCountry":"US"},"sameAs":["https://linkedin.com/in/praveendhra","https://github.com/praveendhra"],"knowsAbout":["Model Context Protocol","AI agents","LangGraph","Retrieval-augmented generation","LLM fine-tuning","GitHub Copilot","AI governance","Azure","Kubernetes","Terraform","CI/CD"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","@id":"https://portfolio.praveendhra.com/#me","name":"Praveendhra Rajkumar","alternateName":"Pravii","description":"DevOps engineer building production MCP servers, multi-agent workflows and LLM tooling.","url":"https://portfolio.praveendhra.com/","image":"https://portfolio.praveendhra.com/res/profile.jpg","jobTitle":"DevOps Engineer","worksFor":{"@type":"Organization","name":"Bright Horizons Family Solutions"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Massachusetts Boston"}],"address":{"@type":"PostalAddress","addressRegion":"MA","addressCountry":"US"},"sameAs":["https://linkedin.com/in/praveendhra","https://github.com/praveendhra"],"knowsAbout":["Model Context Protocol","AI agents","LangGraph","Retrieval-augmented generation","GitHub Copilot","Azure DevOps","GitHub Actions","CI/CD"]}}</script>
   <link rel="preload" as="font" type="font/woff2" href="/res/fonts/bricolage-grotesque-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/res/fonts/atkinson-hyperlegible-latin-400-normal.woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=7">
@@ -38,7 +38,8 @@
       <a class="brand" href="/">Praveendhra Rajkumar</a>
       <nav aria-label="Primary">
         <ul class="top-links">
-          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#writing">Writing</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -60,8 +61,8 @@
 
       <nav class="proof" aria-label="Selected work">
         <a href="/work/mcp-servers-oauth-on-behalf-of/"><b>Production MCP servers with OAuth On-Behalf-Of</b><span class="live">In production</span></a>
-        <a href="/work/ai-cherry-pick-copilot-agent/"><b>A coding agent wired into CI/CD, with a human gate</b><span class="live">In production</span></a>
-        <a href="/work/command-center-langgraph-release-agents/"><b>Command Center: LangGraph agents for releases across 60 repos</b><span class="meta">34/34 on its eval set</span></a>
+        <a href="/work/ai-cherry-pick-copilot-agent/"><b>A coding agent wired into CI/CD, with a human gate</b></a>
+        <a href="/work/command-center-langgraph-release-agents/"><b>Command Center: LangGraph agents for sprint releases</b></a>
       </nav>
 
       <div class="actions">
@@ -73,87 +74,106 @@
       <p class="avail">Open to forward deployed and AI platform engineering roles, Boston/Cambridge or remote.</p>
     </section>
 
-    <section class="section" id="education" aria-labelledby="edu-title">
-      <h2 id="edu-title">Education</h2>
-      <article class="item">
-        <div class="item-head"><h3>M.S. Computer Science</h3><span class="meta">2022–2024</span></div>
-        <p class="org">University of Massachusetts Boston</p>
-      </article>
-      <article class="item">
-        <div class="item-head"><h3>B.E. Computer Science</h3><span class="meta">2016–2020</span></div>
-        <p class="org">St. Joseph's College of Engineering, Anna University, Chennai</p>
-        <p>Published research on heart disease prediction with a Random Forest model at 96% accuracy. <a href="https://drive.google.com/file/d/1ZRPt7LMR6alSG_GPH1cDCgwEGZjAzL2j/view" target="_blank" rel="noopener">Read the paper</a></p>
-      </article>
-      <p class="section-note">Certifications: HashiCorp Terraform Associate (2026), Microsoft Azure AI Fundamentals (2026), AWS DevOps and Containerized Applications specializations (2025).</p>
-    </section>
-
     <section class="section" id="experience" aria-labelledby="exp-title">
       <h2 id="exp-title">Experience</h2>
       <article class="item">
         <div class="item-head"><h3>DevOps Engineer</h3><span class="meta">Jun 2024–now</span></div>
-        <p class="org">Bright Horizons, Newton, MA</p>
+        <p class="org">Bright Horizons Family Solutions</p>
         <ul class="points">
-          <li>Built production MCP servers in TypeScript that give engineers one SSO-authenticated path into GitHub, Azure DevOps and Dynatrace, in use across the org. <a href="/work/mcp-servers-oauth-on-behalf-of/">Case study</a></li>
-          <li>Built the DevOps Command Center: a release dashboard for 60 repositories with LangGraph agents that turn plain-words requests into approval-gated pipeline runs. <a href="/work/command-center-langgraph-release-agents/">Case study</a></li>
-          <li>Built an AI cherry-pick workflow on the GitHub Copilot coding agent. <a href="/work/ai-cherry-pick-copilot-agent/">Case study</a></li>
-          <li>Fine-tuned an open-weight LLM (Qwen 3.7 9B) on internal data on self-managed Azure GPU VMs.</li>
-          <li>Leading the Azure DevOps to GitHub migration for an engineering org.</li>
-          <li>Run Kubernetes for 10+ services; 99%+ of bi-weekly releases on schedule; recovery time down 30%; configuration drift down 45% with Terraform.</li>
+          <li>Built Command Center, an agentic automation platform on LangGraph that tracks every PR and feature through the branching strategy to each sprint's release. Its release agent turns plain-language requests into approval-gated pipeline runs, and Dynatrace issues reach the team in Teams via Power Automate. <a href="/work/command-center-langgraph-release-agents/">Case study</a></li>
+          <li>Built an AI-powered metrics dashboard where people ask questions and build custom graphs in plain language, backed by a read-only Ask agent with lightweight RAG that works alongside the release agent.</li>
+          <li>Built MCP servers connecting AI tools to Azure DevOps, GitHub and Dynatrace, with Azure AD SSO and On-Behalf-Of auth through Azure API Management, in production org-wide. <a href="/work/mcp-servers-oauth-on-behalf-of/">Case study</a></li>
+          <li>Led the Azure DevOps to GitHub migration of 60 repositories across two GitHub organizations, including org-wide rulesets managed by Python scripts and repointed service connections and pipelines.</li>
+          <li>Built reusable GitHub Actions workflows for back-merges, comment-driven cherry-picks, branch locks and Sprint-to-Integration comparisons linked to Azure DevOps work items with Teams alerts, plus an AI cherry-pick handed to the GitHub Copilot coding agent. <a href="/work/ai-cherry-pick-copilot-agent/">Case study</a></li>
+          <li>Built release-approval tooling: an HTML console for approving YAML and Classic release pipelines across Azure DevOps projects, and a pipeline that bulk-approves Privileged Identity Management (PIM) requests.</li>
+          <li>Split a monolithic .NET repository into 5 service repositories and about 8 NuGet packages, each with its own pipeline, ending cross-team merge conflicts.</li>
+          <li>Led the move of iOS and Android tester builds from App Center to Firebase App Distribution, and automated selective (delta) deployments that developers had run by hand.</li>
         </ul>
       </article>
       <article class="item">
-        <div class="item-head"><h3>Platform Engineer, part-time</h3><span class="meta">Sep 2022–May 2024</span></div>
-        <p class="org">UMass Boston, IT Services</p>
+        <div class="item-head"><h3>Teaching Assistant, CS 341 Computer Architecture and Organization</h3><span class="meta">Aug 2022–May 2024</span></div>
+        <p class="org">University of Massachusetts Boston (every semester)</p>
         <ul class="points">
-          <li>Jenkins pipelines for 15+ internal tools; deploys went from days to under 15 minutes.</li>
-          <li>Python and Bash automation for 200+ ticket workflows, cutting manual resolution time 35%.</li>
-          <li>Prometheus and Grafana alerting that cut incident detection time 40%.</li>
+          <li>Ran Arduino and IoT circuit labs, and taught bit-level operations and Arduino programming.</li>
+          <li>Guided students through IoT projects and assignments, and supported the professor with exams, including proctoring.</li>
+          <li>Built an Arduino-based IoT system that monitors room light switches across the classrooms, with a dashboard showing their status.</li>
         </ul>
       </article>
       <article class="item">
-        <div class="item-head"><h3>Cloud Infrastructure Engineer</h3><span class="meta">Dec 2019–Sep 2022</span></div>
-        <p class="org">Zoho Corporation, Chennai (intern, Jun–Jul 2019)</p>
+        <div class="item-head"><h3>Member Technical Staff, Disaster Recovery</h3><span class="meta">Dec 2019–Aug 2022</span></div>
+        <p class="org">Zoho Corporation</p>
         <ul class="points">
-          <li>Shipped fixes and features in Zoho's in-house cloud management console (Java, Struts).</li>
-          <li>Ran Kafka event-streaming pipelines, VMware and Linux virtual machines, and quarterly disaster-recovery switchovers.</li>
-          <li>Designed a system that flags configuration drift between production and disaster recovery before a failover exposes it.</li>
+          <li>Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.</li>
+          <li>Built an inventory comparison framework in ZAC that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.</li>
+          <li>Forked and optimized the open-source Widdershins project into a service that generates API documentation for new backend deployments, cutting manual doc work for teams such as CRM.</li>
+          <li>Wrote a Lua routing script for Zoho's in-house NGINX build that sends each request straight to the web (UI) or app (backend) group using request headers, removing an extra proxy hop.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <div class="item-head"><h3>Summer Intern</h3><span class="meta">Summer 2019 (about 1 month)</span></div>
+        <p class="org">Zoho Corporation</p>
+        <ul class="points">
+          <li>Built a learning project on Zoho's stack: HTML/JS frontend, Java and Struts backend, MySQL over JDBC (Connector/J).</li>
+          <li>Wrote an analysis of how NGINX handles requests as a reverse proxy and load balancer.</li>
         </ul>
       </article>
     </section>
 
     <section class="section" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Contributions</h2>
+      <h2 id="work-title">Case studies</h2>
       <p class="section-note">The work systems are internal to Bright Horizons. Details are generalised, with no proprietary code or data.</p>
 
+      <article class="item">
+        <div class="item-head"><h3><a href="/work/command-center-langgraph-release-agents/">Command Center: LangGraph agents for releases</a></h3></div>
+        <p>Tracks every pull request and feature through the branching strategy to each sprint's release. A release agent turns plain-language requests into pipeline runs that start only after a person approves, and a read-only Ask agent answers questions behind a metrics dashboard.</p>
+        <p class="read"><a href="/work/command-center-langgraph-release-agents/">Read the case study</a></p>
+      </article>
       <article class="item">
         <div class="item-head"><h3><a href="/work/mcp-servers-oauth-on-behalf-of/">MCP servers with OAuth On-Behalf-Of</a></h3><span class="live">In production</span></div>
         <p>An engineer's agent reaches GitHub, Azure DevOps and Dynatrace as that engineer, from one sign-in, with no shared secrets. Includes a step-through replay of a tool call crossing the auth boundary.</p>
         <p class="read"><a href="/work/mcp-servers-oauth-on-behalf-of/">Read the case study and step through a tool call</a></p>
       </article>
       <article class="item">
-        <div class="item-head"><h3><a href="/work/ai-cherry-pick-copilot-agent/">/ai-cherry-pick: a coding agent in CI/CD</a></h3><span class="live">In production</span></div>
+        <div class="item-head"><h3><a href="/work/ai-cherry-pick-copilot-agent/">/ai-cherry-pick: a coding agent in CI/CD</a></h3></div>
         <p>A pull-request comment hands a merged change to the GitHub Copilot coding agent. The decisions that mattered were about identity, branch rules and who approves.</p>
         <p class="read"><a href="/work/ai-cherry-pick-copilot-agent/">Read the case study</a></p>
       </article>
-      <article class="item">
-        <div class="item-head"><h3><a href="/work/command-center-langgraph-release-agents/">Command Center: LangGraph agents for releases</a></h3><span class="meta">34/34 on its eval set</span></div>
-        <p>A release dashboard for 60 repositories across two GitHub orgs. A release agent turns plain-words requests into pipeline runs that start only after a person approves, and a read-only Ask agent answers questions over the data.</p>
-        <p class="read"><a href="/work/command-center-langgraph-release-agents/">Read the case study</a></p>
-      </article>
-      <article class="item">
-        <div class="item-head"><h3><a href="/blog/fine-tuning-real-bill-is-the-hosting-meter/">Fine-tuning an open-weight model on self-managed GPUs</a></h3></div>
-        <p>Fine-tuned Qwen on internal data on Azure GPU VMs I managed myself, chosen over managed fine-tuning for cost.</p>
-        <p class="read"><a href="/blog/fine-tuning-real-bill-is-the-hosting-meter/">The cost reasoning</a></p>
-      </article>
+    </section>
 
-      <h3 class="sub">Also built</h3>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <article class="item">
+        <div class="item-head"><h3>Grace Church web app</h3><span class="meta">Spring 2024</span></div>
+        <p class="org">Class project for a real client</p>
+        <p>Turned the church's static webpage into a full Python/Django web app where members create groups and join meetings, with document OCR and Stripe payments.</p>
+      </article>
+      <h3 class="sub">Personal projects</h3>
       <ul class="plain">
-        <li><b>Copilot metrics tooling</b> <span class="d">on Azure and PostgreSQL, used to drive Copilot adoption.</span></li>
-        <li><b>Azure DevOps to GitHub migration</b> <span class="d">7 Python migration scripts, GitHub Actions automation and org-wide rulesets.</span></li>
-        <li><b><a href="https://momentum.praveendhra.com" target="_blank" rel="noopener">Momentum</a></b> <span class="d">a self-improvement tracker on Supabase. <a href="https://github.com/praveendhra/Momentum" target="_blank" rel="noopener">Source</a></span></li>
-        <li><b><a href="https://task.praveendhra.com" target="_blank" rel="noopener">Task Tracker: Step by Step</a></b> <span class="d">a Flutter task app, live on the web. <a href="https://github.com/praveendhra/task_tracker_app" target="_blank" rel="noopener">Source</a></span></li>
-        <li><b>Cadence: Interval Alarm</b> <span class="d">a Flutter alarm app, in TestFlight. <a href="https://github.com/praveendhra/interval_alarm_app" target="_blank" rel="noopener">Source</a></span></li>
+        <li><b><a href="https://momentum.praveendhra.com" target="_blank" rel="noopener">Momentum</a></b> <span class="d">a self-improvement tracker with a GitHub Pages frontend and Supabase for data and sign-in, built for iOS with GitHub Actions macOS runners. <a href="https://github.com/praveendhra/Momentum" target="_blank" rel="noopener">Source</a></span></li>
+        <li><b>Cadence: Interval Alarm</b> <span class="d">a Flutter alarm app with interval scheduling, custom audio import and local notifications. <a href="https://github.com/praveendhra/interval_alarm_app" target="_blank" rel="noopener">Source</a></span></li>
+        <li><b><a href="https://task.praveendhra.com" target="_blank" rel="noopener">Task Tracker: Step by Step</a></b> <span class="d">a task app with a deployed web version, prepared for the App Store. <a href="https://github.com/praveendhra/task_tracker_app" target="_blank" rel="noopener">Source</a></span></li>
+        <li><b>How to Drive</b> <span class="d">interactive 3D demos of driving maneuvers such as parallel parking and three-point turns.</span></li>
+        <li><b>Gamezone</b> <span class="d">a collection of browser games with a shared home page.</span></li>
+        <li><b>This site</b> <span class="d">portfolio.praveendhra.com on GitHub Pages, with an AI blog.</span></li>
       </ul>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <ul class="plain">
+        <li><b>AI and agents</b> <span class="d">MCP, LangGraph, RAG, GitHub Copilot</span></li>
+        <li><b>DevOps and cloud</b> <span class="d">Azure DevOps, GitHub Actions, Azure AD (SSO, On-Behalf-Of), Azure API Management, Dynatrace, Power Automate, Firebase App Distribution, NuGet</span></li>
+        <li><b>Languages and frameworks</b> <span class="d">Python, Django, Java, Struts, .NET, Lua, PowerShell</span></li>
+        <li><b>Systems</b> <span class="d">Linux, Windows Server, IIS, NGINX, MySQL/JDBC, Arduino/IoT</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="edu-title">
+      <h2 id="edu-title">Education</h2>
+      <article class="item">
+        <div class="item-head"><h3>M.S. Computer Science</h3><span class="meta">Aug 2022–May 2024</span></div>
+        <p class="org">University of Massachusetts Boston</p>
+      </article>
     </section>
 
     <section class="section" id="writing" aria-labelledby="writing-title">

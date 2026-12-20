@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Command Center: LangGraph agents for releases — Case study | Praveendhra Rajkumar</title>
-  <meta name="description" content="Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.">
+  <meta name="description" content="Case study: LangGraph agents that track every PR and feature to each sprint&#x27;s release, with human-approved pipeline runs.">
   <meta name="author" content="Praveendhra Rajkumar">
   <meta name="theme-color" content="#f6f6f2">
   <link rel="canonical" href="https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/">
   <meta property="og:site_name" content="Praveendhra Rajkumar">
   <meta property="og:title" content="Command Center: LangGraph agents for releases — Case study | Praveendhra Rajkumar">
-  <meta property="og:description" content="Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.">
+  <meta property="og:description" content="Case study: LangGraph agents that track every PR and feature to each sprint&#x27;s release, with human-approved pipeline runs.">
   <meta property="og:url" content="https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/">
   <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Command Center: LangGraph agents for releases", "description": "Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.", "datePublished": "2026-12-02", "url": "https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/", "mainEntityOfPage": "https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/", "author": {"@id": "https://portfolio.praveendhra.com/#me"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Command Center: LangGraph agents for releases", "description": "Case study: LangGraph agents that track every PR and feature to each sprint's release, with human-approved pipeline runs.", "datePublished": "2026-12-02", "url": "https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/", "mainEntityOfPage": "https://portfolio.praveendhra.com/work/command-center-langgraph-release-agents/", "author": {"@id": "https://portfolio.praveendhra.com/#me"}}</script>
   <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
   <link rel="stylesheet" href="/styles.css?v=7">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
@@ -46,19 +46,18 @@
       <header class="article-head">
         <p class="post-meta">Case study · Bright Horizons</p>
         <h1>Command Center: LangGraph agents for releases</h1>
-        <p class="article-lead">a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.</p>
-        <ul class="chips" aria-label="Topics"><li>LangGraph</li><li>Agents</li><li>Evals</li></ul>
+        <p class="article-lead">LangGraph agents that track every PR and feature to each sprint&#x27;s release, with human-approved pipeline runs.</p>
+        <ul class="chips" aria-label="Topics"><li>LangGraph</li><li>Agents</li><li>RAG</li></ul>
       </header>
       <div class="prose">
 <h2>Summary</h2>
 <ul>
-<li><strong>What:</strong> a release dashboard for 60 repositories across two GitHub orgs, with two LangGraph agents on top of its data.</li>
-<li><strong>My role:</strong> I built it at Bright Horizons: the collector, the dashboard and both agents.</li>
-<li><strong>Evaluation:</strong> the read-only "Ask" agent passes 34 of 34 questions in its golden set.</li>
+<li><strong>What:</strong> an agentic automation platform that tracks every pull request and feature through the branching strategy to each sprint's release, with two LangGraph agents on top of its data.</li>
+<li><strong>My role:</strong> I built it at Bright Horizons.</li>
 </ul>
 
 <h2>Context</h2>
-<p>The org ships a production release every two weeks. Each release touches a different set of repositories, and someone has to work out which pipelines it must deploy, which hotfixes still need back-merging and which approvals are pending. That was manual work spread across GitHub and Azure DevOps.</p>
+<p>Each sprint ends in a release. Each release touches a different set of repositories, and someone has to work out which pipelines it must deploy, which hotfixes still need back-merging and which approvals are pending. That was manual work spread across GitHub and Azure DevOps.</p>
 
 <h2>Design</h2>
 <figure class="diagram">
@@ -73,14 +72,15 @@
 <g fill="#16181d" text-anchor="middle" font-weight="700">
 <text x="70" y="52">GitHub and</text><text x="70" y="68">Azure DevOps</text><text x="235" y="60">Collector + data</text><text x="395" y="60">Release agent</text><text x="555" y="60">Human approval</text><text x="685" y="60">Run</text><text x="395" y="160">Ask agent</text>
 </g>
-<g fill="#50555f" font-size="11.5" text-anchor="middle"><text x="235" y="100">every 2 hours</text><text x="430" y="110">hand-off</text><text x="395" y="196">read-only</text></g>
+<g fill="#50555f" font-size="11.5" text-anchor="middle"><text x="235" y="100">on a schedule</text><text x="430" y="110">hand-off</text><text x="395" y="196">read-only</text></g>
 </svg>
 <figcaption>Code works out the facts. Agents answer and propose. A person approves every run.</figcaption>
 </figure>
 <ol>
-<li><strong>Collector.</strong> A Python job reads the GitHub and Azure DevOps APIs every 2 hours. From the git diff and the pipeline triggers it works out which pipelines a release must deploy, and it tracks hotfix back-merges, each work item's path to production and pending approvals.</li>
-<li><strong>Release agent.</strong> A LangGraph agent on Azure AI Foundry answers release questions over that data and turns a plain-words request, such as "deploy this release to the test environment", into a pipeline run. A scheduled run posts a briefing and back-merge proposals to the team every 2 hours through Power Automate.</li>
-<li><strong>Ask agent.</strong> A read-only LangGraph agent over a KPI dashboard covering code, pull requests, delivery metrics, work items and Copilot spend. The two agents hand work to each other.</li>
+<li><strong>Collector.</strong> A job reads the GitHub and Azure DevOps APIs on a schedule. From the git diff and the pipeline triggers it works out which pipelines a release must deploy, and it tracks hotfix back-merges, each work item's path to production and pending approvals.</li>
+<li><strong>Release agent.</strong> A LangGraph agent answers release questions over that data and turns a plain-language request, such as "deploy this release to the test environment", into a pipeline run that waits for approval.</li>
+<li><strong>Alerts.</strong> Dynatrace issues reach the team in Microsoft Teams through Power Automate.</li>
+<li><strong>Ask agent.</strong> A read-only agent behind an AI-powered metrics dashboard, where people ask questions and build custom graphs in plain language. The two agents hand work to each other.</li>
 <li><strong>Retrieval.</strong> Lightweight RAG over a JSON-backed vector store.</li>
 </ol>
 
@@ -89,7 +89,6 @@
 <li><strong>Code computes, the model explains.</strong> Which pipelines a release needs comes from the git diff and pipeline triggers, worked out by the collector. The agent reads that result; it doesn't guess it.</li>
 <li><strong>Nothing runs without a person.</strong> A request becomes a pipeline run only after a human approves it.</li>
 <li><strong>Two agents with different powers.</strong> The Ask agent can only read. The release agent can propose actions. Keeping them separate keeps the question-answering path unable to start anything.</li>
-<li><strong>An evaluation set before trust.</strong> The Ask agent is scored against a golden set of 34 questions and passes all 34.</li>
 <li><strong>No vector database.</strong> At this scale a JSON-backed store is cheap and effective.</li>
 </ol>
 

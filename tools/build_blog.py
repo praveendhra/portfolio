@@ -572,8 +572,8 @@ WORK = [
 <h2>Summary</h2>
 <ul>
 <li><strong>What:</strong> MCP servers that give an engineer's AI agent one authenticated path into GitHub, Azure DevOps and Dynatrace.</li>
-<li><strong>My role:</strong> I built them, in TypeScript, at Bright Horizons, including the sign-in and token exchange.</li>
-<li><strong>Status:</strong> in production and in use across the engineering org. Tools diagnose failed pipelines, audit who approved production deployments and query Dynatrace logs.</li>
+<li><strong>My role:</strong> I built them at Bright Horizons, including the sign-in and token exchange.</li>
+<li><strong>Status:</strong> in production, in use across the org.</li>
 </ul>
 
 <h2>Context</h2>
@@ -589,7 +589,7 @@ WORK = [
 <li><strong>Never forward the incoming token.</strong> Passing the client's token straight to a downstream API is the quickest build, and the MCP specification forbids it. The server accepts only tokens issued for itself and requests a new one for each API.</li>
 <li><strong>A gateway in front.</strong> Putting API Management ahead of the servers gives one place for access checks and logging, instead of repeating them in every server.</li>
 <li><strong>Groups decide access.</strong> Access is managed where the organisation already manages it, in AD security groups, not in a list inside the server.</li>
-<li><strong>Watch the tool count.</strong> VS Code allows 128 tools per chat request and agents pick worse long before that, so the team guide I wrote covers switching tools on per task.</li>
+<li><strong>Watch the tool count.</strong> VS Code allows 128 tools per chat request and agents pick worse long before that, so it pays to switch tools on per task.</li>
 </ol>
 
 <h2>Related writing</h2>
@@ -612,7 +612,6 @@ WORK = [
 <ul>
 <li><strong>What:</strong> a <code>/ai-cherry-pick</code> comment on a pull request hands the change to the GitHub Copilot coding agent, which prepares it for the target branch.</li>
 <li><strong>My role:</strong> I built the workflow at Bright Horizons as part of moving an engineering org from Azure DevOps to GitHub.</li>
-<li><strong>Status:</strong> in production.</li>
 </ul>
 
 <h2>Context</h2>
@@ -642,19 +641,18 @@ WORK = [
     {
         "slug": "command-center-langgraph-release-agents",
         "title": "Command Center: LangGraph agents for releases",
-        "desc": "Case study: a release dashboard for 60 repositories with two LangGraph agents, human-approved pipeline runs and a 34-question evaluation set.",
+        "desc": "Case study: LangGraph agents that track every PR and feature to each sprint's release, with human-approved pipeline runs.",
         "date": "2026-12-02",
-        "tags": ["LangGraph", "Agents", "Evals"],
+        "tags": ["LangGraph", "Agents", "RAG"],
         "body": """
 <h2>Summary</h2>
 <ul>
-<li><strong>What:</strong> a release dashboard for 60 repositories across two GitHub orgs, with two LangGraph agents on top of its data.</li>
-<li><strong>My role:</strong> I built it at Bright Horizons: the collector, the dashboard and both agents.</li>
-<li><strong>Evaluation:</strong> the read-only "Ask" agent passes 34 of 34 questions in its golden set.</li>
+<li><strong>What:</strong> an agentic automation platform that tracks every pull request and feature through the branching strategy to each sprint's release, with two LangGraph agents on top of its data.</li>
+<li><strong>My role:</strong> I built it at Bright Horizons.</li>
 </ul>
 
 <h2>Context</h2>
-<p>The org ships a production release every two weeks. Each release touches a different set of repositories, and someone has to work out which pipelines it must deploy, which hotfixes still need back-merging and which approvals are pending. That was manual work spread across GitHub and Azure DevOps.</p>
+<p>Each sprint ends in a release. Each release touches a different set of repositories, and someone has to work out which pipelines it must deploy, which hotfixes still need back-merging and which approvals are pending. That was manual work spread across GitHub and Azure DevOps.</p>
 
 <h2>Design</h2>
 <figure class="diagram">
@@ -669,14 +667,15 @@ WORK = [
 <g fill="#16181d" text-anchor="middle" font-weight="700">
 <text x="70" y="52">GitHub and</text><text x="70" y="68">Azure DevOps</text><text x="235" y="60">Collector + data</text><text x="395" y="60">Release agent</text><text x="555" y="60">Human approval</text><text x="685" y="60">Run</text><text x="395" y="160">Ask agent</text>
 </g>
-<g fill="#50555f" font-size="11.5" text-anchor="middle"><text x="235" y="100">every 2 hours</text><text x="430" y="110">hand-off</text><text x="395" y="196">read-only</text></g>
+<g fill="#50555f" font-size="11.5" text-anchor="middle"><text x="235" y="100">on a schedule</text><text x="430" y="110">hand-off</text><text x="395" y="196">read-only</text></g>
 </svg>
 <figcaption>Code works out the facts. Agents answer and propose. A person approves every run.</figcaption>
 </figure>
 <ol>
-<li><strong>Collector.</strong> A Python job reads the GitHub and Azure DevOps APIs every 2 hours. From the git diff and the pipeline triggers it works out which pipelines a release must deploy, and it tracks hotfix back-merges, each work item's path to production and pending approvals.</li>
-<li><strong>Release agent.</strong> A LangGraph agent on Azure AI Foundry answers release questions over that data and turns a plain-words request, such as "deploy this release to the test environment", into a pipeline run. A scheduled run posts a briefing and back-merge proposals to the team every 2 hours through Power Automate.</li>
-<li><strong>Ask agent.</strong> A read-only LangGraph agent over a KPI dashboard covering code, pull requests, delivery metrics, work items and Copilot spend. The two agents hand work to each other.</li>
+<li><strong>Collector.</strong> A job reads the GitHub and Azure DevOps APIs on a schedule. From the git diff and the pipeline triggers it works out which pipelines a release must deploy, and it tracks hotfix back-merges, each work item's path to production and pending approvals.</li>
+<li><strong>Release agent.</strong> A LangGraph agent answers release questions over that data and turns a plain-language request, such as "deploy this release to the test environment", into a pipeline run that waits for approval.</li>
+<li><strong>Alerts.</strong> Dynatrace issues reach the team in Microsoft Teams through Power Automate.</li>
+<li><strong>Ask agent.</strong> A read-only agent behind an AI-powered metrics dashboard, where people ask questions and build custom graphs in plain language. The two agents hand work to each other.</li>
 <li><strong>Retrieval.</strong> Lightweight RAG over a JSON-backed vector store.</li>
 </ol>
 
@@ -685,7 +684,6 @@ WORK = [
 <li><strong>Code computes, the model explains.</strong> Which pipelines a release needs comes from the git diff and pipeline triggers, worked out by the collector. The agent reads that result; it doesn't guess it.</li>
 <li><strong>Nothing runs without a person.</strong> A request becomes a pipeline run only after a human approves it.</li>
 <li><strong>Two agents with different powers.</strong> The Ask agent can only read. The release agent can propose actions. Keeping them separate keeps the question-answering path unable to start anything.</li>
-<li><strong>An evaluation set before trust.</strong> The Ask agent is scored against a golden set of 34 questions and passes all 34.</li>
 <li><strong>No vector database.</strong> At this scale a JSON-backed store is cheap and effective.</li>
 </ol>
 

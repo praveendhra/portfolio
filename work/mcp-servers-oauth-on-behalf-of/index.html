@@ -53,8 +53,8 @@
 <h2>Summary</h2>
 <ul>
 <li><strong>What:</strong> MCP servers that give an engineer's AI agent one authenticated path into GitHub, Azure DevOps and Dynatrace.</li>
-<li><strong>My role:</strong> I built them, in TypeScript, at Bright Horizons, including the sign-in and token exchange.</li>
-<li><strong>Status:</strong> in production and in use across the engineering org. Tools diagnose failed pipelines, audit who approved production deployments and query Dynatrace logs.</li>
+<li><strong>My role:</strong> I built them at Bright Horizons, including the sign-in and token exchange.</li>
+<li><strong>Status:</strong> in production, in use across the org.</li>
 </ul>
 
 <h2>Context</h2>
@@ -101,7 +101,7 @@ Authorization: Bearer &lt;new token, audience = Azure DevOps&gt;</code></pre></l
 <li><strong>Never forward the incoming token.</strong> Passing the client's token straight to a downstream API is the quickest build, and the MCP specification forbids it. The server accepts only tokens issued for itself and requests a new one for each API.</li>
 <li><strong>A gateway in front.</strong> Putting API Management ahead of the servers gives one place for access checks and logging, instead of repeating them in every server.</li>
 <li><strong>Groups decide access.</strong> Access is managed where the organisation already manages it, in AD security groups, not in a list inside the server.</li>
-<li><strong>Watch the tool count.</strong> VS Code allows 128 tools per chat request and agents pick worse long before that, so the team guide I wrote covers switching tools on per task.</li>
+<li><strong>Watch the tool count.</strong> VS Code allows 128 tools per chat request and agents pick worse long before that, so it pays to switch tools on per task.</li>
 </ol>
 
 <h2>Related writing</h2>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Splitting a .NET monolith into packages ended our merge conflicts | Praveendhra Rajkumar</title>
+  <meta name="description" content="One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/splitting-a-dotnet-monolith-into-packages/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Splitting a .NET monolith into packages ended our merge conflicts | Praveendhra Rajkumar">
+  <meta property="og:description" content="One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/splitting-a-dotnet-monolith-into-packages/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Splitting a .NET monolith into packages ended our merge conflicts", "description": "One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/splitting-a-dotnet-monolith-into-packages/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/splitting-a-dotnet-monolith-into-packages/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": ".NET, NuGet, CI/CD", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 1 min read · Praveendhra Rajkumar</p>
+        <h1>Splitting a .NET monolith into packages ended our merge conflicts</h1>
+        <p class="article-lead">One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.</p>
+        <ul class="chips" aria-label="Topics"><li>.NET</li><li>NuGet</li><li>CI/CD</li></ul>
+      </header>
+      <div class="prose">
+<p>We had one .NET repository that several teams worked in at once. Every team touched the same solution file and the same shared projects, so merge conflicts were part of everyone's week. I split it into 5 service repositories and about 8 NuGet packages, each with its own build pipeline. The merge conflicts across teams stopped.</p>
+
+<h2>Find the seams first</h2>
+<p>The work started with the <code>.sln</code> and <code>.csproj</code> files, not the code. Project references show what really depends on what. Shared code that several services used became a package. Each service became its own repository that consumes those packages instead of referencing the projects directly.</p>
+
+<h2>A package is an ownership boundary</h2>
+<p>Once shared code ships as a NuGet package, one team owns it and everyone else consumes a version. That changes the conversation. A change to shared code is a new package version, not an edit that lands in everyone's branch at the same moment. Services stop depending on each other's internals and just communicate.</p>
+
+<h2>Versions carry the meaning</h2>
+<p>NuGet follows Semantic Versioning: a major version for breaking changes, a minor version for new features, a patch for fixes. When packages are versioned that way, a consumer can tell from the number whether an upgrade is safe. Pinning versions in each project file keeps builds repeatable.</p>
+
+<h2>One repository, one pipeline</h2>
+<p>Each repository got its own build pipeline, and each package is built and published on its own. A change to one package no longer rebuilds everything, and a broken build stays with the team that broke it.</p>
+
+<h2>What it cost</h2>
+<p>More repositories means more pipelines to keep healthy and more versions to keep track of. For us that was a good trade: the cost is visible and owned, where merge conflicts were a cost that everyone paid and nobody owned.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://learn.microsoft.com/en-us/nuget/create-packages/creating-a-package-dotnet-cli" target="_blank" rel="noopener">Microsoft Learn: Create a NuGet package with the dotnet CLI</a></li><li><a href="https://learn.microsoft.com/en-us/nuget/concepts/package-versioning" target="_blank" rel="noopener">Microsoft Learn: NuGet package versioning</a></li></ul>
+      </div>
+      <aside class="cta-card">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/your-dr-site-drifts/">Your DR site drifts. Check it on every change, not at failover</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

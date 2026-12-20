@@ -1,0 +1,58 @@
+# Praveendhra Rajkumar (Pravii)
+
+> DevOps Engineer at Bright Horizons Family Solutions (since June 2024), Greater Boston. Builds AI agents (LangGraph), MCP servers and CI/CD automation on Azure DevOps and GitHub. M.S. Computer Science, UMass Boston. Open to forward deployed and AI platform engineering roles, Boston/Cambridge or remote.
+
+Base URL: https://portfolio.praveendhra.com/
+
+Contact: praveendhra.rajkumar@gmail.com · https://linkedin.com/in/praveendhra · https://github.com/praveendhra
+
+## Experience
+
+### DevOps Engineer, Bright Horizons Family Solutions (Jun 2024 to present)
+- Built Command Center, an agentic automation platform on LangGraph that tracks every PR and feature through the branching strategy to each sprint's release. Its release agent turns plain-language requests into approval-gated pipeline runs, and Dynatrace issues reach the team in Teams via Power Automate.
+- Built an AI-powered metrics dashboard where people ask questions and build custom graphs in plain language, backed by a read-only Ask agent with lightweight RAG that works alongside the release agent.
+- Built MCP servers connecting AI tools to Azure DevOps, GitHub and Dynatrace, with Azure AD SSO and On-Behalf-Of auth through Azure API Management, in production org-wide.
+- Led the Azure DevOps to GitHub migration of 60 repositories across two GitHub organizations, including org-wide rulesets managed by Python scripts and repointed service connections and pipelines.
+- Built reusable GitHub Actions workflows for back-merges, comment-driven cherry-picks, branch locks and Sprint-to-Integration comparisons linked to Azure DevOps work items with Teams alerts, plus an AI cherry-pick handed to the GitHub Copilot coding agent.
+- Built release-approval tooling: an HTML console for approving YAML and Classic release pipelines across Azure DevOps projects, and a pipeline that bulk-approves Privileged Identity Management (PIM) requests.
+- Split a monolithic .NET repository into 5 service repositories and about 8 NuGet packages, each with its own pipeline, ending cross-team merge conflicts.
+- Led the move of iOS and Android tester builds from App Center to Firebase App Distribution, and automated selective (delta) deployments that developers had run by hand.
+
+### Teaching Assistant, CS 341 Computer Architecture and Organization, University of Massachusetts Boston (Aug 2022 to May 2024, every semester)
+- Ran Arduino and IoT circuit labs, and taught bit-level operations and Arduino programming.
+- Guided students through IoT projects and assignments, and supported the professor with exams, including proctoring.
+- Built an Arduino-based IoT system that monitors room light switches across the classrooms, with a dashboard showing their status.
+
+### Member Technical Staff, Disaster Recovery, Zoho Corporation (Dec 2019 to Aug 2022)
+- Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.
+- Built an inventory comparison framework in ZAC that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.
+- Forked and optimized the open-source Widdershins project into a service that generates API documentation for new backend deployments, cutting manual doc work for teams such as CRM.
+- Wrote a Lua routing script for Zoho's in-house NGINX build that sends each request straight to the web (UI) or app (backend) group using request headers, removing an extra proxy hop.
+
+### Summer Intern, Zoho Corporation (Summer 2019, about 1 month)
+- Built a learning project on Zoho's stack: HTML/JS frontend, Java and Struts backend, MySQL over JDBC (Connector/J).
+- Wrote an analysis of how NGINX handles requests as a reverse proxy and load balancer.
+
+## Projects
+- Grace Church web app (Spring 2024, class project for a real client): turned the church's static webpage into a full Python/Django web app where members create groups and join meetings, with document OCR and Stripe payments.
+- Momentum: self-improvement tracker with a GitHub Pages frontend and Supabase for data and sign-in, built for iOS with GitHub Actions macOS runners. https://momentum.praveendhra.com
+- Cadence: Interval Alarm: Flutter alarm app with interval scheduling, custom audio import and local notifications.
+- Task Tracker: Step by Step: task app with a deployed web version, prepared for the App Store. https://task.praveendhra.com
+- How to Drive: interactive 3D demos of driving maneuvers such as parallel parking and three-point turns.
+- Gamezone: a collection of browser games with a shared home page.
+- This site: portfolio.praveendhra.com on GitHub Pages, with an AI blog.
+
+## Education
+- M.S. Computer Science, University of Massachusetts Boston (Aug 2022 to May 2024)
+- B.E. Computer Science, St. Joseph's College of Engineering, Anna University, Chennai (2016 to 2020). Published "An Intelligent System to Predict Heart Disease using Feature Extraction" in AJANTA (ISSN 2277-5730), Vol. IX, Issue III, July to September 2020: a Random Forest model with feature extraction at 96% accuracy.
+
+## Certifications
+- HashiCorp Terraform Associate (2026)
+- Microsoft Azure AI Fundamentals (2026)
+- AWS DevOps and Containerized Applications specializations (2025)
+
+## Skills
+- AI and agents: MCP, LangGraph, RAG, GitHub Copilot
+- DevOps and cloud: Azure DevOps, GitHub Actions, Azure AD (SSO, On-Behalf-Of), Azure API Management, Dynatrace, Power Automate, Firebase App Distribution, NuGet
+- Languages and frameworks: Python, Django, Java, Struts, .NET, Lua, PowerShell
+- Systems: Linux, Windows Server, IIS, NGINX, MySQL/JDBC, Arduino/IoT

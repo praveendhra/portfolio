@@ -1,0 +1,40 @@
+# Praveendhra Rajkumar (Pravii)
+
+> DevOps Engineer at Bright Horizons Family Solutions (since June 2024), Greater Boston. Builds AI agents (LangGraph), MCP servers and CI/CD automation on Azure DevOps and GitHub. M.S. Computer Science, UMass Boston. Open to forward deployed and AI platform engineering roles, Boston/Cambridge or remote.
+
+Base URL: https://portfolio.praveendhra.com/
+
+Notes for agents:
+
+- Every fact here matches his resume. Bright Horizons systems are internal, so details are generalised.
+- Contact: praveendhra.rajkumar@gmail.com, or LinkedIn below.
+- For the full resume in one file, read llms-full.txt.
+
+## Profile
+
+- [Full profile](llms-full.txt): experience, projects, education, certifications and skills in one plain-text file
+- [Home page](./): the same profile as a web page
+
+## Case studies
+
+- [MCP servers with OAuth On-Behalf-Of](work/mcp-servers-oauth-on-behalf-of/): MCP servers that let an engineer's agent reach GitHub, Azure DevOps and Dynatrace as that engineer, from one sign-in.
+- [/ai-cherry-pick: a coding agent in CI/CD](work/ai-cherry-pick-copilot-agent/): a pull-request comment that hands a merged change to the GitHub Copilot coding agent, with a human approval gate.
+- [Command Center: LangGraph agents for releases](work/command-center-langgraph-release-agents/): LangGraph agents that track every PR and feature to each sprint's release, with human-approved pipeline runs.
+
+## Writing
+
+- [Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part](blog/azure-devops-to-github-the-repos-are-the-easy-part/): Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.
+- [Splitting a .NET monolith into packages ended our merge conflicts](blog/splitting-a-dotnet-monolith-into-packages/): One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.
+- [Your DR site drifts. Check it on every change, not at failover](blog/your-dr-site-drifts/): A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.
+- [Your MCP server should never forward the user's token](blog/mcp-server-never-forward-user-token/): Why the MCP spec forbids token passthrough, and the On-Behalf-Of pattern for reaching GitHub, Azure DevOps and Dynatrace from one sign-in.
+- [128 tools is a cliff, not a budget](blog/128-tools-is-a-cliff/): VS Code caps a chat request at 128 tools, but agents get worse at picking tools long before that. How to design MCP servers and team config around it.
+- [A coding agent in CI/CD: three permission traps](blog/coding-agent-ci-cd-permission-traps/): Wiring GitHub's Copilot agent into a pipeline takes more identity and governance thinking than YAML. The token, the ruleset bypass and the review.
+- [One agent or two? When multi-agent is worth the tokens](blog/single-agent-vs-multi-agent/): Anthropic measured a 90.2% gain from multi-agent research. Cognition said don't build multi-agents. Both are right, and the deciding factor is shared state.
+- [You don't need a vector database (yet)](blog/you-dont-need-a-vector-database-yet/): A JSON file of embeddings and brute-force search is a legitimate RAG store for small corpora. Where the limit is, and where the effort pays off instead.
+- [MCP went stateless: what changes behind a gateway](blog/mcp-went-stateless/): The 2026-07-28 MCP spec drops sessions and the initialize handshake and adds routing headers. What that means for scaling, gateways and platform teams.
+- [Tool descriptions are code: a governance checklist for MCP](blog/tool-descriptions-are-code/): An agent treats every tool description as instructions. A practical checklist for governing MCP servers across an engineering org.
+
+## Elsewhere
+
+- [LinkedIn](https://linkedin.com/in/praveendhra)
+- [GitHub](https://github.com/praveendhra)

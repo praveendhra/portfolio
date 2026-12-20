@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Your DR site drifts. Check it on every change, not at failover | Praveendhra Rajkumar</title>
+  <meta name="description" content="A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/your-dr-site-drifts/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Your DR site drifts. Check it on every change, not at failover | Praveendhra Rajkumar">
+  <meta property="og:description" content="A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/your-dr-site-drifts/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your DR site drifts. Check it on every change, not at failover", "description": "A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/your-dr-site-drifts/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/your-dr-site-drifts/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "Disaster recovery, Reliability, Automation", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 2 min read · Praveendhra Rajkumar</p>
+        <h1>Your DR site drifts. Check it on every change, not at failover</h1>
+        <p class="article-lead">A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.</p>
+        <ul class="chips" aria-label="Topics"><li>Disaster recovery</li><li>Reliability</li><li>Automation</li></ul>
+      </header>
+      <div class="prose">
+<p>Before Bright Horizons I worked on the Disaster Recovery team at Zoho. A DR site is a promise that production can move somewhere else and keep running. That promise quietly breaks when the DR side stops matching the main side, and the worst time to find out is during a switchover.</p>
+
+<h2>How drift creeps in</h2>
+<p>Nobody decides to let DR fall behind. A main node fails and is replaced with newer hardware. A database server gets a performance setting tuned on the main side only. A new VM is provisioned in one place and its twin a week later. Each change is small, and together they mean the DR site no longer behaves like production.</p>
+
+<h2>Compare every VM with its twin</h2>
+<p>I built an inventory comparison framework in Zoho's in-house cloud console that checks each main VM against its DR counterpart on two levels:</p>
+<ul>
+<li><strong>Hardware.</strong> RAM, disk, CPU and compatible hardware, down to details like memory generation (DDR4 against DDR5).</li>
+<li><strong>Role settings.</strong> The settings that matter for what the machine does. For SQL Server machines, that means buffer and other performance configuration, the kind of value set through options like max server memory.</li>
+</ul>
+
+<h2>Run it when things change</h2>
+<p>A check that runs once a quarter finds drift a quarter late. The framework runs on a schedule and also on the events that cause drift: provisioning a new VM and replacing a failed node. Gaps go straight to the dev and VM teams that can fix them.</p>
+
+<h2>Then automate the switchover itself</h2>
+<p>The same thinking applied to the switchover. An existing Python script chained the main-to-DR steps but still needed many manual ones. I automated all of it inside the console, including IP discovery and matching resources across the main and DR networks. A switchover with fewer manual steps has fewer places to go wrong.</p>
+
+<h2>The takeaway</h2>
+<p>Recovery time and recovery point objectives are only real if the recovery site is ready. Checking parity continuously, and on every change that can break it, turns DR from a hope into something you can show.</p>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html" target="_blank" rel="noopener">AWS: Disaster Recovery of Workloads on AWS</a></li><li><a href="https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/server-memory-server-configuration-options" target="_blank" rel="noopener">Microsoft Learn: SQL Server memory configuration options</a></li></ul>
+      </div>
+      <aside class="cta-card">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/mcp-server-never-forward-user-token/">Your MCP server should never forward the user&#x27;s token</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part | Praveendhra Rajkumar</title>
+  <meta name="description" content="Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.">
+  <meta name="author" content="Praveendhra Rajkumar">
+  <meta name="theme-color" content="#f6f6f2">
+  <link rel="canonical" href="https://portfolio.praveendhra.com/blog/azure-devops-to-github-the-repos-are-the-easy-part/">
+  <meta property="og:site_name" content="Praveendhra Rajkumar">
+  <meta property="og:title" content="Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part | Praveendhra Rajkumar">
+  <meta property="og:description" content="Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.">
+  <meta property="og:url" content="https://portfolio.praveendhra.com/blog/azure-devops-to-github-the-repos-are-the-easy-part/">
+  <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part", "description": "Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://portfolio.praveendhra.com/blog/azure-devops-to-github-the-repos-are-the-easy-part/", "mainEntityOfPage": "https://portfolio.praveendhra.com/blog/azure-devops-to-github-the-repos-are-the-easy-part/", "image": "https://portfolio.praveendhra.com/res/profile.jpg", "keywords": "GitHub, Azure DevOps, Migration", "author": {"@id": "https://portfolio.praveendhra.com/#me", "@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}}</script>
+  <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <link rel="stylesheet" href="/styles.css?v=7">
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PFGXN2TVCC');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner container">
+      <a class="brand" href="/">Praveendhra Rajkumar</a>
+      <nav aria-label="Primary">
+        <ul class="top-links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/blog/">Writing</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="blog-main">
+    <article class="container article">
+      <p class="crumbs"><a href="/blog/">← All posts</a></p>
+      <header class="article-head">
+        <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 2 min read · Praveendhra Rajkumar</p>
+        <h1>Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part</h1>
+        <p class="article-lead">Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.</p>
+        <ul class="chips" aria-label="Topics"><li>GitHub</li><li>Azure DevOps</li><li>Migration</li></ul>
+      </header>
+      <div class="prose">
+<p>I led an Azure DevOps to GitHub migration of 60 repositories across two GitHub organizations. Moving the code was the smallest part of it. What took the thought was everything that sits around the code: the rules that protect branches, the connections pipelines use to reach the code, and the workflows people rely on every day.</p>
+
+<h2>1. Treat rulesets as code</h2>
+<p>Branch protection set by hand drifts. One repository ends up stricter than the next, and nobody remembers why. GitHub rulesets can live at the organization level and target many repositories at once, and the REST API can create, update and read the history of each one. I managed our org-wide rulesets with Python scripts, so the rules are reviewed like any other change and every repository gets the same baseline.</p>
+<ul>
+<li><strong>One source of truth.</strong> The script holds the intended rules. The org shows what is applied.</li>
+<li><strong>Bypass is a decision.</strong> Who may skip a rule is written down in the script, not granted ad hoc.</li>
+<li><strong>History for free.</strong> Ruleset history in the API shows who changed what, which helps when someone asks why a push was blocked.</li>
+</ul>
+
+<h2>2. Pipelines don't move just because the code did</h2>
+<p>Azure Pipelines can keep building code that now lives in GitHub, but every pipeline has to be pointed at the new repository through a GitHub service connection. I repointed service connections and pipelines as part of the move, so builds and releases kept working while teams switched where they push.</p>
+<p>The details that bite are triggers and status checks. CI and pull request triggers behave differently for GitHub repositories, and a required check that never reports back blocks every pull request. Test one pipeline end to end before you repoint the rest.</p>
+
+<h2>3. Replace the habits, not just the features</h2>
+<p>Teams had daily routines built around the old system. I built reusable GitHub Actions workflows for the ones that mattered: back-merges, comment-driven cherry-picks, branch locks, and comparisons between sprint and integration branches linked to Azure DevOps work items, with Teams alerts. A migration feels finished to people when their routine still works on day one.</p>
+
+<h2>What I'd tell the next team</h2>
+<ol>
+<li>Script the rules before you move the first repository.</li>
+<li>Repoint and test one pipeline end to end, then do the rest.</li>
+<li>List the daily habits and give each one a home in GitHub before cutover.</li>
+</ol>
+
+        <h2>Sources</h2>
+        <ul class="sources"><li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets" target="_blank" rel="noopener">GitHub Docs: About rulesets</a></li><li><a href="https://docs.github.com/en/rest/orgs/rules" target="_blank" rel="noopener">GitHub Docs: REST API endpoints for rules</a></li><li><a href="https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github" target="_blank" rel="noopener">Microsoft Learn: Build GitHub repositories with Azure Pipelines</a></li></ul>
+      </div>
+      <aside class="cta-card">
+        <h2>Building something like this?</h2>
+        <p>I build MCP servers, agent workflows and the platform around them. Happy to compare notes or talk about a role.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="mailto:praveendhra.rajkumar@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+      <p class="next-post">Next: <a href="/blog/splitting-a-dotnet-monolith-into-packages/">Splitting a .NET monolith into packages ended our merge conflicts</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Praveendhra Rajkumar, Greater Boston</p>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="/main.js?v=7" defer></script>
+</body>
+</html>

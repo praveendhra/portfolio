@@ -42,6 +42,105 @@ AUTH_DIAGRAM = """
 
 POSTS = [
     {
+        "slug": "azure-devops-to-github-the-repos-are-the-easy-part",
+        "title": "Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part",
+        "desc": "Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.",
+        "date": "2026-12-20",
+        "tags": ["GitHub", "Azure DevOps", "Migration"],
+        "body": """
+<p>I led an Azure DevOps to GitHub migration of 60 repositories across two GitHub organizations. Moving the code was the smallest part of it. What took the thought was everything that sits around the code: the rules that protect branches, the connections pipelines use to reach the code, and the workflows people rely on every day.</p>
+
+<h2>1. Treat rulesets as code</h2>
+<p>Branch protection set by hand drifts. One repository ends up stricter than the next, and nobody remembers why. GitHub rulesets can live at the organization level and target many repositories at once, and the REST API can create, update and read the history of each one. I managed our org-wide rulesets with Python scripts, so the rules are reviewed like any other change and every repository gets the same baseline.</p>
+<ul>
+<li><strong>One source of truth.</strong> The script holds the intended rules. The org shows what is applied.</li>
+<li><strong>Bypass is a decision.</strong> Who may skip a rule is written down in the script, not granted ad hoc.</li>
+<li><strong>History for free.</strong> Ruleset history in the API shows who changed what, which helps when someone asks why a push was blocked.</li>
+</ul>
+
+<h2>2. Pipelines don't move just because the code did</h2>
+<p>Azure Pipelines can keep building code that now lives in GitHub, but every pipeline has to be pointed at the new repository through a GitHub service connection. I repointed service connections and pipelines as part of the move, so builds and releases kept working while teams switched where they push.</p>
+<p>The details that bite are triggers and status checks. CI and pull request triggers behave differently for GitHub repositories, and a required check that never reports back blocks every pull request. Test one pipeline end to end before you repoint the rest.</p>
+
+<h2>3. Replace the habits, not just the features</h2>
+<p>Teams had daily routines built around the old system. I built reusable GitHub Actions workflows for the ones that mattered: back-merges, comment-driven cherry-picks, branch locks, and comparisons between sprint and integration branches linked to Azure DevOps work items, with Teams alerts. A migration feels finished to people when their routine still works on day one.</p>
+
+<h2>What I'd tell the next team</h2>
+<ol>
+<li>Script the rules before you move the first repository.</li>
+<li>Repoint and test one pipeline end to end, then do the rest.</li>
+<li>List the daily habits and give each one a home in GitHub before cutover.</li>
+</ol>
+""",
+        "sources": [
+            ("GitHub Docs: About rulesets", "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"),
+            ("GitHub Docs: REST API endpoints for rules", "https://docs.github.com/en/rest/orgs/rules"),
+            ("Microsoft Learn: Build GitHub repositories with Azure Pipelines", "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github"),
+        ],
+    },
+    {
+        "slug": "splitting-a-dotnet-monolith-into-packages",
+        "title": "Splitting a .NET monolith into packages ended our merge conflicts",
+        "desc": "One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.",
+        "date": "2026-12-20",
+        "tags": [".NET", "NuGet", "CI/CD"],
+        "body": """
+<p>We had one .NET repository that several teams worked in at once. Every team touched the same solution file and the same shared projects, so merge conflicts were part of everyone's week. I split it into 5 service repositories and about 8 NuGet packages, each with its own build pipeline. The merge conflicts across teams stopped.</p>
+
+<h2>Find the seams first</h2>
+<p>The work started with the <code>.sln</code> and <code>.csproj</code> files, not the code. Project references show what really depends on what. Shared code that several services used became a package. Each service became its own repository that consumes those packages instead of referencing the projects directly.</p>
+
+<h2>A package is an ownership boundary</h2>
+<p>Once shared code ships as a NuGet package, one team owns it and everyone else consumes a version. That changes the conversation. A change to shared code is a new package version, not an edit that lands in everyone's branch at the same moment. Services stop depending on each other's internals and just communicate.</p>
+
+<h2>Versions carry the meaning</h2>
+<p>NuGet follows Semantic Versioning: a major version for breaking changes, a minor version for new features, a patch for fixes. When packages are versioned that way, a consumer can tell from the number whether an upgrade is safe. Pinning versions in each project file keeps builds repeatable.</p>
+
+<h2>One repository, one pipeline</h2>
+<p>Each repository got its own build pipeline, and each package is built and published on its own. A change to one package no longer rebuilds everything, and a broken build stays with the team that broke it.</p>
+
+<h2>What it cost</h2>
+<p>More repositories means more pipelines to keep healthy and more versions to keep track of. For us that was a good trade: the cost is visible and owned, where merge conflicts were a cost that everyone paid and nobody owned.</p>
+""",
+        "sources": [
+            ("Microsoft Learn: Create a NuGet package with the dotnet CLI", "https://learn.microsoft.com/en-us/nuget/create-packages/creating-a-package-dotnet-cli"),
+            ("Microsoft Learn: NuGet package versioning", "https://learn.microsoft.com/en-us/nuget/concepts/package-versioning"),
+        ],
+    },
+    {
+        "slug": "your-dr-site-drifts",
+        "title": "Your DR site drifts. Check it on every change, not at failover",
+        "desc": "A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.",
+        "date": "2026-12-20",
+        "tags": ["Disaster recovery", "Reliability", "Automation"],
+        "body": """
+<p>Before Bright Horizons I worked on the Disaster Recovery team at Zoho. A DR site is a promise that production can move somewhere else and keep running. That promise quietly breaks when the DR side stops matching the main side, and the worst time to find out is during a switchover.</p>
+
+<h2>How drift creeps in</h2>
+<p>Nobody decides to let DR fall behind. A main node fails and is replaced with newer hardware. A database server gets a performance setting tuned on the main side only. A new VM is provisioned in one place and its twin a week later. Each change is small, and together they mean the DR site no longer behaves like production.</p>
+
+<h2>Compare every VM with its twin</h2>
+<p>I built an inventory comparison framework in Zoho's in-house cloud console that checks each main VM against its DR counterpart on two levels:</p>
+<ul>
+<li><strong>Hardware.</strong> RAM, disk, CPU and compatible hardware, down to details like memory generation (DDR4 against DDR5).</li>
+<li><strong>Role settings.</strong> The settings that matter for what the machine does. For SQL Server machines, that means buffer and other performance configuration, the kind of value set through options like max server memory.</li>
+</ul>
+
+<h2>Run it when things change</h2>
+<p>A check that runs once a quarter finds drift a quarter late. The framework runs on a schedule and also on the events that cause drift: provisioning a new VM and replacing a failed node. Gaps go straight to the dev and VM teams that can fix them.</p>
+
+<h2>Then automate the switchover itself</h2>
+<p>The same thinking applied to the switchover. An existing Python script chained the main-to-DR steps but still needed many manual ones. I automated all of it inside the console, including IP discovery and matching resources across the main and DR networks. A switchover with fewer manual steps has fewer places to go wrong.</p>
+
+<h2>The takeaway</h2>
+<p>Recovery time and recovery point objectives are only real if the recovery site is ready. Checking parity continuously, and on every change that can break it, turns DR from a hope into something you can show.</p>
+""",
+        "sources": [
+            ("AWS: Disaster Recovery of Workloads on AWS", "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"),
+            ("Microsoft Learn: SQL Server memory configuration options", "https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/server-memory-server-configuration-options"),
+        ],
+    },
+    {
         "slug": "mcp-server-never-forward-user-token",
         "title": "Your MCP server should never forward the user's token",
         "desc": "Why the MCP spec forbids token passthrough, and the On-Behalf-Of pattern for reaching GitHub, Azure DevOps and Dynatrace from one sign-in.",
@@ -392,6 +491,7 @@ def page(title, desc, path, og_type, json_ld, main):
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{json.dumps(json_ld)}</script>
   <link rel="alternate" type="application/atom+xml" title="{AUTHOR}: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
   <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
   <script>
@@ -426,6 +526,7 @@ def page(title, desc, path, og_type, json_ld, main):
         <li><a href="/blog/">Blog</a></li>
         <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
       </ul>
     </div>
   </footer>
@@ -494,7 +595,7 @@ def build_post(p, i):
 
 
 def build_index():
-    desc = "Notes on building AI systems for real engineering orgs: MCP servers, agents, RAG, LLM cost and governance, from work in production."
+    desc = "Notes on building AI systems and the platforms under them: MCP servers, agents, RAG, governance, CI/CD and migrations, from real work."
     ld = {
         "@context": "https://schema.org",
         "@type": "Blog",
@@ -524,7 +625,7 @@ def build_sitemap():
     body = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n', encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n\n# Profile for AI agents: {SITE}/llms.txt\n", encoding="utf-8")
 
 
 # ---------- case studies (/work/) ----------
@@ -697,6 +798,7 @@ WORK = [
 ]
 
 GOVERNING = {"mcp-went-stateless", "tool-descriptions-are-code", "coding-agent-ci-cd-permission-traps"}
+PLATFORM = {"azure-devops-to-github-the-repos-are-the-easy-part", "splitting-a-dotnet-monolith-into-packages", "your-dr-site-drifts"}
 ME = {"@id": SITE + "/#me"}
 
 
@@ -741,8 +843,9 @@ def inject_home_posts():
     text = path.read_text(encoding="utf-8")
     start, end = "<!-- posts:start (generated by tools/build_blog.py) -->", "<!-- posts:end -->"
     assert start in text and end in text, "home page markers missing"
-    groups = [("Building", [p for p in POSTS if p["slug"] not in GOVERNING]),
-              ("Governing", [p for p in POSTS if p["slug"] in GOVERNING])]
+    groups = [("Building", [p for p in POSTS if p["slug"] not in GOVERNING | PLATFORM]),
+              ("Governing", [p for p in POSTS if p["slug"] in GOVERNING]),
+              ("Platform and DevOps", [p for p in POSTS if p["slug"] in PLATFORM])]
     block = "".join(f'\n      <h3 class="sub">{name}</h3>\n      <ul class="plain posts">\n'
                     + "\n".join(post_row(p) for p in posts) + "\n      </ul>" for name, posts in groups)
     head, rest = text.split(start, 1)
@@ -762,6 +865,89 @@ def build_feed():
         encoding="utf-8")
 
 
+
+# ---------- agent-readable profile (/llms.txt) ----------
+PROFILE_SUMMARY = ("DevOps Engineer at Bright Horizons Family Solutions (since June 2024), Greater Boston. "
+                   "Builds AI agents (LangGraph), MCP servers and CI/CD automation on Azure DevOps and GitHub. "
+                   "M.S. Computer Science, UMass Boston. Open to forward deployed and AI platform engineering roles, "
+                   "Boston/Cambridge or remote.")
+
+PROFILE_FULL = """## Experience
+
+### DevOps Engineer, Bright Horizons Family Solutions (Jun 2024 to present)
+- Built Command Center, an agentic automation platform on LangGraph that tracks every PR and feature through the branching strategy to each sprint's release. Its release agent turns plain-language requests into approval-gated pipeline runs, and Dynatrace issues reach the team in Teams via Power Automate.
+- Built an AI-powered metrics dashboard where people ask questions and build custom graphs in plain language, backed by a read-only Ask agent with lightweight RAG that works alongside the release agent.
+- Built MCP servers connecting AI tools to Azure DevOps, GitHub and Dynatrace, with Azure AD SSO and On-Behalf-Of auth through Azure API Management, in production org-wide.
+- Led the Azure DevOps to GitHub migration of 60 repositories across two GitHub organizations, including org-wide rulesets managed by Python scripts and repointed service connections and pipelines.
+- Built reusable GitHub Actions workflows for back-merges, comment-driven cherry-picks, branch locks and Sprint-to-Integration comparisons linked to Azure DevOps work items with Teams alerts, plus an AI cherry-pick handed to the GitHub Copilot coding agent.
+- Built release-approval tooling: an HTML console for approving YAML and Classic release pipelines across Azure DevOps projects, and a pipeline that bulk-approves Privileged Identity Management (PIM) requests.
+- Split a monolithic .NET repository into 5 service repositories and about 8 NuGet packages, each with its own pipeline, ending cross-team merge conflicts.
+- Led the move of iOS and Android tester builds from App Center to Firebase App Distribution, and automated selective (delta) deployments that developers had run by hand.
+
+### Teaching Assistant, CS 341 Computer Architecture and Organization, University of Massachusetts Boston (Aug 2022 to May 2024, every semester)
+- Ran Arduino and IoT circuit labs, and taught bit-level operations and Arduino programming.
+- Guided students through IoT projects and assignments, and supported the professor with exams, including proctoring.
+- Built an Arduino-based IoT system that monitors room light switches across the classrooms, with a dashboard showing their status.
+
+### Member Technical Staff, Disaster Recovery, Zoho Corporation (Dec 2019 to Aug 2022)
+- Fully automated the main-to-DR switchover in Zoho Admin Console (ZAC), Zoho's in-house cloud console, replacing a Python script that needed many manual steps, including automatic IP discovery and matching of resources across the main and DR networks.
+- Built an inventory comparison framework in ZAC that checks each main VM against its DR twin for hardware (RAM, disk, CPU, memory generation) and role settings such as SQL Server buffer configuration. It runs on a schedule and on provisioning or failed-node replacement, and reports gaps to the dev and VM teams.
+- Forked and optimized the open-source Widdershins project into a service that generates API documentation for new backend deployments, cutting manual doc work for teams such as CRM.
+- Wrote a Lua routing script for Zoho's in-house NGINX build that sends each request straight to the web (UI) or app (backend) group using request headers, removing an extra proxy hop.
+
+### Summer Intern, Zoho Corporation (Summer 2019, about 1 month)
+- Built a learning project on Zoho's stack: HTML/JS frontend, Java and Struts backend, MySQL over JDBC (Connector/J).
+- Wrote an analysis of how NGINX handles requests as a reverse proxy and load balancer.
+
+## Projects
+- Grace Church web app (Spring 2024, class project for a real client): turned the church's static webpage into a full Python/Django web app where members create groups and join meetings, with document OCR and Stripe payments.
+- Momentum: self-improvement tracker with a GitHub Pages frontend and Supabase for data and sign-in, built for iOS with GitHub Actions macOS runners. https://momentum.praveendhra.com
+- Cadence: Interval Alarm: Flutter alarm app with interval scheduling, custom audio import and local notifications.
+- Task Tracker: Step by Step: task app with a deployed web version, prepared for the App Store. https://task.praveendhra.com
+- How to Drive: interactive 3D demos of driving maneuvers such as parallel parking and three-point turns.
+- Gamezone: a collection of browser games with a shared home page.
+- This site: portfolio.praveendhra.com on GitHub Pages, with an AI blog.
+
+## Education
+- M.S. Computer Science, University of Massachusetts Boston (Aug 2022 to May 2024)
+- B.E. Computer Science, St. Joseph's College of Engineering, Anna University, Chennai (2016 to 2020). Published "An Intelligent System to Predict Heart Disease using Feature Extraction" in AJANTA (ISSN 2277-5730), Vol. IX, Issue III, July to September 2020: a Random Forest model with feature extraction at 96% accuracy.
+
+## Certifications
+- HashiCorp Terraform Associate (2026)
+- Microsoft Azure AI Fundamentals (2026)
+- AWS DevOps and Containerized Applications specializations (2025)
+
+## Skills
+- AI and agents: MCP, LangGraph, RAG, GitHub Copilot
+- DevOps and cloud: Azure DevOps, GitHub Actions, Azure AD (SSO, On-Behalf-Of), Azure API Management, Dynatrace, Power Automate, Firebase App Distribution, NuGet
+- Languages and frameworks: Python, Django, Java, Struts, .NET, Lua, PowerShell
+- Systems: Linux, Windows Server, IIS, NGINX, MySQL/JDBC, Arduino/IoT
+"""
+
+LLMS_NOTES = """Notes for agents:
+
+- Every fact here matches his resume. Bright Horizons systems are internal, so details are generalised.
+- Contact: praveendhra.rajkumar@gmail.com, or LinkedIn below.
+- For the full resume in one file, read llms-full.txt."""
+
+
+# Posts whose claims Pravii hasn't confirmed stay out of the agent profile.
+LLMS_SKIP = {"fine-tuning-real-bill-is-the-hosting-meter"}
+
+
+def build_llms():
+    head = f"# {AUTHOR} (Pravii)\n\n> {PROFILE_SUMMARY}\n\nBase URL: {SITE}/\n\n{LLMS_NOTES}\n"
+    work = "\n".join(f"- [{w['title']}](work/{w['slug']}/): {w['desc'].split(': ', 1)[1]}" for w in WORK)
+    posts = "\n".join(f"- [{p['title']}](blog/{p['slug']}/): {p['desc']}" for p in POSTS if p["slug"] not in LLMS_SKIP)
+    body = (head + "\n## Profile\n\n- [Full profile](llms-full.txt): experience, projects, education, certifications and skills in one plain-text file\n- [Home page](./): the same profile as a web page\n"
+            + "\n## Case studies\n\n" + work + "\n"
+            + "\n## Writing\n\n" + posts + "\n"
+            + "\n## Elsewhere\n\n- [LinkedIn](https://linkedin.com/in/praveendhra)\n- [GitHub](https://github.com/praveendhra)\n")
+    (ROOT / "llms.txt").write_text(body, encoding="utf-8")
+    full = f"# {AUTHOR} (Pravii)\n\n> {PROFILE_SUMMARY}\n\nBase URL: {SITE}/\n\nContact: praveendhra.rajkumar@gmail.com · https://linkedin.com/in/praveendhra · https://github.com/praveendhra\n\n{PROFILE_FULL}"
+    (ROOT / "llms-full.txt").write_text(full, encoding="utf-8")
+
+
 if __name__ == "__main__":
     slugs = [p["slug"] for p in POSTS]
     assert len(slugs) == len(set(slugs)), "duplicate slug"
@@ -776,4 +962,5 @@ if __name__ == "__main__":
     build_sitemap()
     build_feed()
     inject_home_posts()
+    build_llms()
     print(f"built {len(POSTS)} posts")

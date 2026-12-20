@@ -4,19 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>AI engineering blog: MCP, agents, RAG and governance | Praveendhra Rajkumar</title>
-  <meta name="description" content="Notes on building AI systems for real engineering orgs: MCP servers, agents, RAG, LLM cost and governance, from work in production.">
+  <meta name="description" content="Notes on building AI systems and the platforms under them: MCP servers, agents, RAG, governance, CI/CD and migrations, from real work.">
   <meta name="author" content="Praveendhra Rajkumar">
   <meta name="theme-color" content="#f6f6f2">
   <link rel="canonical" href="https://portfolio.praveendhra.com/blog/">
   <meta property="og:site_name" content="Praveendhra Rajkumar">
   <meta property="og:title" content="AI engineering blog: MCP, agents, RAG and governance | Praveendhra Rajkumar">
-  <meta property="og:description" content="Notes on building AI systems for real engineering orgs: MCP servers, agents, RAG, LLM cost and governance, from work in production.">
+  <meta property="og:description" content="Notes on building AI systems and the platforms under them: MCP servers, agents, RAG, governance, CI/CD and migrations, from real work.">
   <meta property="og:url" content="https://portfolio.praveendhra.com/blog/">
   <meta property="og:image" content="https://portfolio.praveendhra.com/res/profile.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Praveendhra Rajkumar: AI engineering notes", "description": "Notes on building AI systems for real engineering orgs: MCP servers, agents, RAG, LLM cost and governance, from work in production.", "url": "https://portfolio.praveendhra.com/blog/", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "blogPost": [{"@type": "BlogPosting", "headline": "Your MCP server should never forward the user's token", "url": "https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "128 tools is a cliff, not a budget", "url": "https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "A coding agent in CI/CD: three permission traps", "url": "https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "One agent or two? When multi-agent is worth the tokens", "url": "https://portfolio.praveendhra.com/blog/single-agent-vs-multi-agent/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "You don't need a vector database (yet)", "url": "https://portfolio.praveendhra.com/blog/you-dont-need-a-vector-database-yet/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "Fine-tuning's real bill is the hosting meter", "url": "https://portfolio.praveendhra.com/blog/fine-tuning-real-bill-is-the-hosting-meter/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "MCP went stateless: what changes behind a gateway", "url": "https://portfolio.praveendhra.com/blog/mcp-went-stateless/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "Tool descriptions are code: a governance checklist for MCP", "url": "https://portfolio.praveendhra.com/blog/tool-descriptions-are-code/", "datePublished": "2026-12-02"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Praveendhra Rajkumar: AI engineering notes", "description": "Notes on building AI systems and the platforms under them: MCP servers, agents, RAG, governance, CI/CD and migrations, from real work.", "url": "https://portfolio.praveendhra.com/blog/", "author": {"@type": "Person", "name": "Praveendhra Rajkumar", "url": "https://portfolio.praveendhra.com/"}, "blogPost": [{"@type": "BlogPosting", "headline": "Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part", "url": "https://portfolio.praveendhra.com/blog/azure-devops-to-github-the-repos-are-the-easy-part/", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "Splitting a .NET monolith into packages ended our merge conflicts", "url": "https://portfolio.praveendhra.com/blog/splitting-a-dotnet-monolith-into-packages/", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "Your DR site drifts. Check it on every change, not at failover", "url": "https://portfolio.praveendhra.com/blog/your-dr-site-drifts/", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "Your MCP server should never forward the user's token", "url": "https://portfolio.praveendhra.com/blog/mcp-server-never-forward-user-token/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "128 tools is a cliff, not a budget", "url": "https://portfolio.praveendhra.com/blog/128-tools-is-a-cliff/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "A coding agent in CI/CD: three permission traps", "url": "https://portfolio.praveendhra.com/blog/coding-agent-ci-cd-permission-traps/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "One agent or two? When multi-agent is worth the tokens", "url": "https://portfolio.praveendhra.com/blog/single-agent-vs-multi-agent/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "You don't need a vector database (yet)", "url": "https://portfolio.praveendhra.com/blog/you-dont-need-a-vector-database-yet/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "Fine-tuning's real bill is the hosting meter", "url": "https://portfolio.praveendhra.com/blog/fine-tuning-real-bill-is-the-hosting-meter/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "MCP went stateless: what changes behind a gateway", "url": "https://portfolio.praveendhra.com/blog/mcp-went-stateless/", "datePublished": "2026-12-02"}, {"@type": "BlogPosting", "headline": "Tool descriptions are code: a governance checklist for MCP", "url": "https://portfolio.praveendhra.com/blog/tool-descriptions-are-code/", "datePublished": "2026-12-02"}]}</script>
   <link rel="alternate" type="application/atom+xml" title="Praveendhra Rajkumar: AI engineering notes" href="/feed.xml">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
   <link rel="stylesheet" href="/styles.css?v=7">
   <script defer src="https://www.googletagmanager.com/gtag/js?id=G-PFGXN2TVCC"></script>
   <script>
@@ -44,10 +45,28 @@
     <section class="container blog-head">
       <p class="section-kicker">Blog</p>
       <h1>AI engineering notes</h1>
-      <p class="section-lead">Notes on building AI systems for real engineering orgs: MCP servers, agents, RAG, LLM cost and governance, from work in production.</p>
+      <p class="section-lead">Notes on building AI systems and the platforms under them: MCP servers, agents, RAG, governance, CI/CD and migrations, from real work.</p>
     </section>
     <section class="container" aria-label="Posts">
       <div class="post-grid">
+        <article class="post-card">
+          <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 2 min read</p>
+          <h3><a href="/blog/azure-devops-to-github-the-repos-are-the-easy-part/">Moving 60 repos from Azure DevOps to GitHub: the repos are the easy part</a></h3>
+          <p>Copying git history is quick. Rulesets, service connections and pipelines decide whether a migration lands. Notes from moving 60 repos across two orgs.</p>
+          <ul class="chips" aria-label="Topics"><li>GitHub</li><li>Azure DevOps</li><li>Migration</li></ul>
+        </article>
+        <article class="post-card">
+          <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 1 min read</p>
+          <h3><a href="/blog/splitting-a-dotnet-monolith-into-packages/">Splitting a .NET monolith into packages ended our merge conflicts</a></h3>
+          <p>One .NET repository, several teams, constant merge conflicts. Splitting it into 5 service repos and about 8 NuGet packages gave each team its own lane.</p>
+          <ul class="chips" aria-label="Topics"><li>.NET</li><li>NuGet</li><li>CI/CD</li></ul>
+        </article>
+        <article class="post-card">
+          <p class="post-meta"><time datetime="2026-12-20">Dec 20, 2026</time> · 2 min read</p>
+          <h3><a href="/blog/your-dr-site-drifts/">Your DR site drifts. Check it on every change, not at failover</a></h3>
+          <p>A disaster recovery site only helps if it still matches production. How an inventory comparison catches hardware and config drift before a failover does.</p>
+          <ul class="chips" aria-label="Topics"><li>Disaster recovery</li><li>Reliability</li><li>Automation</li></ul>
+        </article>
         <article class="post-card">
           <p class="post-meta"><time datetime="2026-12-02">Dec 2, 2026</time> · 2 min read</p>
           <h3><a href="/blog/mcp-server-never-forward-user-token/">Your MCP server should never forward the user&#x27;s token</a></h3>
@@ -107,6 +126,7 @@
         <li><a href="/blog/">Blog</a></li>
         <li><a href="https://linkedin.com/in/praveendhra" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/praveendhra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/llms.txt">For AI agents</a></li>
       </ul>
     </div>
   </footer>

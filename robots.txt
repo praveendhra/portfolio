@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://portfolio.praveendhra.com/sitemap.xml
+
+# Profile for AI agents: https://portfolio.praveendhra.com/llms.txt
